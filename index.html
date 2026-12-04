@@ -3517,8 +3517,8 @@ async function aiAsk(q){
   try{r=aiOn()?await aiSmart(q):await aiLocal(q)}
   catch(e){
     const s=e&&e.status;
-    const why=s===400||s===403?'مفتاح المساعد الذكي غير صحيح أو غير مفعّل. راجعه من «الإعدادات».':s===429?'وصل المساعد الذكي إلى حدّه المجاني الآن. حاول بعد دقيقة.':'تعذّر الاتصال بالمساعد الذكي.';
-    if(s!==429&&s!==400&&s!==403)aiHist.pop();
+    const why=s===400||s===401||s===403?'مفتاح المساعد الذكي غير صحيح أو غير مفعّل. راجعه من «الإعدادات».':s===429?'وصل المساعد الذكي إلى حدّه المجاني الآن. حاول بعد دقيقة.':'تعذّر الاتصال بالمساعد الذكي.';
+    if(s!==429&&s!==400&&s!==401&&s!==403)aiHist.pop();
     r=await aiLocal(q);r.text=why+'\n\n'+r.text;
   }
   aiBusy=false;aiLog.push({who:'ai',text:r.text,acts:r.acts||[],go:r.go||[]});if(aiLog.length>60)aiLog.splice(0,aiLog.length-60);aiRender();
@@ -3548,11 +3548,11 @@ if(!(window.SpeechRecognition||window.webkitSpeechRecognition))$('aiMic').hidden
 function aiSetBox(dis){
   return '<section class="pg" id="aiSet"><h2><svg class="ic"><use href="#i-spark"/></svg>المساعد الذكي</h2>'
     +'<p class="hint">'+(aiOn()?'مفعّل. يفهم طلباتك بالكلام ويضيف المهام والمنبّهات والمواد.':'المساعد يعمل الآن بالإجابات الجاهزة. ولكي يفهم أي طلب بالكلام، أضف مفتاح Gemini المجاني من Google.')+'</p>'
-    +'<label class="sfield">مفتاح Gemini<input id="aiKey" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…" value="'+esc(aiCfg.key||'')+'"'+dis+'></label>'
+    +'<label class="sfield">مفتاح Gemini<input id="aiKey" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AQ.… أو AIza…" value="'+esc(aiCfg.key||'')+'"'+dis+'></label>'
     +'<div class="sbt"><a class="ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>احصل على مفتاح مجاني</a>'+(aiCfg.key&&!dis?'<button type="button" class="ghost dang" data-aikeydel="1">حذف المفتاح</button>':'')+'</div>'
     +'<p class="hint">يُحفظ المفتاح في حسابك فقط. والخطة المجانية لها حدّ يومي، وقد تستخدم Google ما يُرسل إليها لتحسين خدماتها، فلا تكتب للمساعد أسرارًا.</p></section>';
 }
-document.addEventListener('change',e=>{if(e.target.id!=='aiKey')return;const v=String(e.target.value||'').trim();if(v&&!/^[A-Za-z0-9_-]{30,60}$/.test(v)){toast('هذا لا يشبه مفتاح Gemini. انسخه كما هو من الصفحة.');return}setForce=true;put('settings/ai',r=>r.set({key:v})).then(ok=>{if(ok){aiModel='';toast(v?'فُعّل المساعد الذكي.':'حُذف المفتاح.')}})});
+document.addEventListener('change',e=>{if(e.target.id!=='aiKey')return;const v=String(e.target.value||'').trim();if(v&&!/^[A-Za-z0-9._-]{30,200}$/.test(v)){toast('هذا لا يشبه مفتاح Gemini. انسخه كما هو من الصفحة بزر Copy key.');return}setForce=true;put('settings/ai',r=>r.set({key:v})).then(ok=>{if(ok){aiModel='';toast(v?'فُعّل المساعد الذكي.':'حُذف المفتاح.')}})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aikeydel]');if(!b||!sure(b))return;setForce=true;put('settings/ai',r=>r.set({key:''})).then(ok=>{if(ok)toast('حُذف المفتاح.')})});
 
 try{freshPicks()}catch(e){}
