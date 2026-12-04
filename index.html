@@ -2752,7 +2752,10 @@ async function runAdd(){
   for(const t of ts){const o=Object.assign({},t);delete o.id;(await put('tasks/'+t.id,r=>r.set(o)))?ok++:bad++}
   for(const id of del)(await put('tasks/'+id,r=>r.delete()))?ok++:bad++;
   if(st)(await put('settings/main',r=>r.set(Object.assign({},cfg,st))))?ok++:bad++;
-  for(const r of rt){const o=Object.assign({gen:{}},r);delete o.id;const old=routines.find(x=>x.id===r.id);if(old&&old.gen)o.gen=old.gen;(await put('routines/'+r.id,x=>x.set(o)))?ok++:bad++}
+  for(const r of rt){const o=Object.assign({gen:{}},r);delete o.id;const old=routines.find(x=>x.id===r.id);
+    if(old&&old.gen){const same=JSON.stringify(old.days||[])===JSON.stringify(r.days)&&old.start===r.start&&(old.end||'')===(r.end||'')&&old.title===r.title&&old.on!==false;
+      if(same)o.gen=old.gen;else{const T=today();for(const t of tasks.filter(x=>x.rid===r.id&&x.by==='routine'&&x.date>=T&&!isDone(x)))await put('tasks/'+t.id,x=>x.delete());const g={};for(const k in old.gen)if(k<T)g[k]=1;o.gen=g}}
+    (await put('routines/'+r.id,x=>x.set(o)))?ok++:bad++}
   if(sjp)(await put('settings/subjects',x=>x.set(Object.assign({},subjCfg,sjp))))?ok++:bad++;
   if(rt.length)setTimeout(()=>genRoutines(true),1500);
   clear();
