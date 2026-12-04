@@ -2254,9 +2254,10 @@ function beat(){tick();setTimeout(beat,1010-Date.now()%1000)}
 // ---------- tasks sent by Claude as a link: #add=<deflate+base64url JSON> ----------
 let pendAdd='';
 function grabAdd(){
-  const m=/^#add=([A-Za-z0-9_-]{8,})$/.exec(location.hash);
-  if(!m)return false;
-  pendAdd=m[1];try{sessionStorage.setItem('mh-add',m[1])}catch(e){}
+  // #k=<id>-<key>: short link; the update itself sits encrypted in add/<id>.txt beside this page
+  const k=/^#k=([a-z0-9]{6,16})-([0-9a-f]{32})$/.exec(location.hash),m=k?null:/^#add=([A-Za-z0-9_-]{8,})$/.exec(location.hash);
+  if(!k&&!m)return false;
+  pendAdd=k?'k:'+k[1]+':'+k[2]:m[1];try{sessionStorage.setItem('mh-add',pendAdd)}catch(e){}
   history.replaceState(null,'',location.pathname+location.search);
   return true;
 }
@@ -2268,12 +2269,25 @@ async function unpackAdd(s){
   const txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
   return JSON.parse(txt);
 }
+async function openSealed(id,hex){
+  const r=await fetch('add/'+id+'.txt',{cache:'no-store'});
+  if(r.status===404){const e=new Error('not yet');e.code='later';throw e}
+  if(!r.ok)throw new Error('http '+r.status);
+  const all=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},key,all.slice(12));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
 async function runAdd(){
   if(!pendAdd||!db||ro)return;
   const raw=pendAdd;pendAdd='';
   const clear=()=>{try{sessionStorage.removeItem('mh-add')}catch(e){}};
   let p;
-  try{p=await unpackAdd(raw)}catch(e){clear();toast('تعذّرت قراءة الرابط، اطلب من Claude رابطًا جديدًا.',6000);return}
+  try{p=raw.startsWith('k:')?await openSealed(...raw.slice(2).split(':')):await unpackAdd(raw)}
+  catch(e){
+    if(e&&e.code==='later'){toast('التحديث لم يصل إلى الموقع بعد. انتظر دقيقة ثم أعد تحميل الصفحة.',8000);return}
+    clear();toast('تعذّرت قراءة الرابط، اطلب من Claude رابطًا جديدًا.',6000);return
+  }
   const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,60}$/.test(x);
   const ts=(Array.isArray(p&&p.t)?p.t:[]).filter(t=>t&&okId(t.id)&&/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')&&typeof t.title==='string');
   const del=(Array.isArray(p&&p.d)?p.d:[]).filter(okId);
