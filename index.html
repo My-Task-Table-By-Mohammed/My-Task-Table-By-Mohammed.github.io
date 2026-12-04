@@ -2234,6 +2234,7 @@ function bootFire(){
       if(u&&u.email&&ALLOWED.includes(u.email.toLowerCase())){
         const b=$('gLogin');if(b)b.hidden=true;
         if(!db){db=firebase.firestore();ro=false;listen()}
+        runAdd();
       }else{
         db=null;
         showLogin(u?'هذا الحساب غير مصرّح له بفتح الجدول.':'سجّل الدخول للمتابعة.');
@@ -2243,12 +2244,57 @@ function bootFire(){
 }
 function boot(n){
   const cl=window.claude;
-  if(!cl||typeof cl.use!=='function'){if(n<20)setTimeout(()=>boot(n+1),300);else bootFire();return}
+  // on its own address (GitHub Pages) there is no Claude to wait for
+  if(!cl||typeof cl.use!=='function'){if(n<20&&!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))setTimeout(()=>boot(n+1),300);else bootFire();return}
   cl.use('db').then(d=>{if(!d)return noDb();db=d;listen()},noDb);
   cl.use('tts').then(t=>{tts=t||null;opts()},()=>{});
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(soundOn)wake();tick()}});
 function beat(){tick();setTimeout(beat,1010-Date.now()%1000)}
+// ---------- tasks sent by Claude as a link: #add=<deflate+base64url JSON> ----------
+let pendAdd='';
+function grabAdd(){
+  const m=/^#add=([A-Za-z0-9_-]{8,})$/.exec(location.hash);
+  if(!m)return false;
+  pendAdd=m[1];try{sessionStorage.setItem('mh-add',m[1])}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);
+  return true;
+}
+if(!grabAdd()){try{pendAdd=sessionStorage.getItem('mh-add')||''}catch(e){}}
+// a link opened while the site is already open in this tab changes only the hash
+window.addEventListener('hashchange',()=>{if(grabAdd()){route();runAdd()}});
+async function unpackAdd(s){
+  const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),u=Uint8Array.from(b,c=>c.charCodeAt(0));
+  const txt=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
+  return JSON.parse(txt);
+}
+async function runAdd(){
+  if(!pendAdd||!db||ro)return;
+  const raw=pendAdd;pendAdd='';
+  const clear=()=>{try{sessionStorage.removeItem('mh-add')}catch(e){}};
+  let p;
+  try{p=await unpackAdd(raw)}catch(e){clear();toast('تعذّرت قراءة الرابط، اطلب من Claude رابطًا جديدًا.',6000);return}
+  const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,60}$/.test(x);
+  const ts=(Array.isArray(p&&p.t)?p.t:[]).filter(t=>t&&okId(t.id)&&/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')&&typeof t.title==='string');
+  const del=(Array.isArray(p&&p.d)?p.d:[]).filter(okId);
+  const st=p&&p.s&&typeof p.s==='object'&&!Array.isArray(p.s)?p.s:null;
+  if(!ts.length&&!del.length&&!st){clear();toast('لا يحتوي الرابط على مهام.');return}
+  const fmt=d=>{try{return new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}catch(e){return d}};
+  const days=[...new Set(ts.map(t=>t.date))].sort().map(fmt).join('، ');
+  let msg='أرسل Claude تحديثًا للجدول:';
+  if(ts.length)msg+='\n• '+ts.length+(ts.length>2&&ts.length<11?' مهام':' مهمة')+(days?' ('+days+')':'');
+  if(del.length)msg+='\n• حذف '+del.length+(del.length>2&&del.length<11?' مهام':' مهمة');
+  if(st)msg+='\n• إعدادات المظهر';
+  msg+='\n\nهل تريد إضافته؟';
+  if(!confirm(msg)){clear();return}
+  let ok=0,bad=0;
+  for(const t of ts){const o=Object.assign({},t);delete o.id;(await put('tasks/'+t.id,r=>r.set(o)))?ok++:bad++}
+  for(const id of del)(await put('tasks/'+id,r=>r.delete()))?ok++:bad++;
+  if(st)(await put('settings/main',r=>r.set(Object.assign({},cfg,st))))?ok++:bad++;
+  clear();
+  toast(bad?'حُفظ '+ok+' وتعذّر حفظ '+bad+'، افتح الرابط مرة أخرى.':'أُضيف التحديث إلى الجدول.',6000);
+  if(ts.length){sel=ts.map(t=>t.date).sort()[0];picked=true;if(ready)render()}
+}
 applyLook(look.bg,look.clock);setMode(tmode,true);buildDials();buildTD();fillDays();fillBg();opts();route();boot(0);beat();
 }
 </script>
