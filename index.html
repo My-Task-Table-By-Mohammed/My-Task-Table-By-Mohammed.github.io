@@ -121,6 +121,14 @@ button:disabled{cursor:default;opacity:.4}
 .dclock .ds{font-size:clamp(22px,6vw,30px);font-weight:600;opacity:.8}
 .dclock .dap{margin-left:8px;font-size:clamp(15px,4vw,19px);font-weight:600;letter-spacing:.06em}
 .ddate{margin:4px 0 0;text-align:center;color:var(--mute);font-size:15px}
+.hgreet{margin:6px 0 0;text-align:center;font-size:clamp(17px,4.6vw,21px);font-weight:700;color:var(--acc)}
+.hgreet[hidden],.namec[hidden]{display:none}
+.brand .bs bdi{font-family:"Cairo","Tajawal",system-ui,sans-serif;font-style:normal;font-weight:700;font-size:.95em}
+.namec{display:grid;gap:8px;margin:14px 0 0;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1.5px solid var(--acc)}
+.namec b{font-size:18px;color:var(--acc)}.namec span{color:var(--mute);font-size:14px}
+.namer{display:flex;gap:8px}.namer input{flex:1;min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.namer button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:var(--paper);font:inherit;font-weight:700}
+.namel{justify-self:start;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;padding:4px 0}
 .homebtn{display:flex;align-items:center;gap:16px;width:100%;max-width:560px;margin:20px auto 0;padding:16px 18px;border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:24px;background:var(--paper);text-align:start;box-shadow:0 10px 26px rgba(70,48,12,.13)}
 .hbi{flex:none;width:60px;height:60px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 40% 35%,#21705a,#062219);color:#ecd28d;box-shadow:inset 0 0 0 2px #c99b46}
 .hbi .ic{width:30px;height:30px}
@@ -165,12 +173,14 @@ button:disabled{cursor:default;opacity:.4}
  <div class="wrap home">
   <div class="hbar">
     <button type="button" class="hb" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="drw"><svg class="ic"><use href="#i-menu"/></svg></button>
-    <div class="brand" dir="ltr"><span class="bt">Time Management</span><span class="bs">for Mohamed</span></div>
+    <div class="brand" dir="ltr"><span class="bt">Time Management</span><span class="bs" id="brandFor">for Mohamed</span></div>
     <button type="button" class="hb" id="lookBtn" data-m="look" aria-label="المظهر: الخلفية والساعة"><svg class="ic"><use href="#i-brush"/></svg></button>
   </div>
   <div class="orn ornc"><i></i><button type="button" class="luxb" id="luxBtn" aria-label="الساعة بتوقيت القاهرة، اضغط لعرضها بملء الشاشة"><span class="lux" id="lux"></span></button><i></i></div>
   <div class="dclock" dir="ltr" aria-hidden="true"><span id="dcHM">--:--</span><span class="ds" id="dcS">:--</span><span class="dap" id="dcAP"></span></div>
   <p class="ddate" id="dcDate">بتوقيت القاهرة</p>
+  <p class="hgreet" id="hGreet" hidden></p>
+  <form class="namec" id="nameCard" hidden autocomplete="off"><b>بماذا نناديك؟</b><span>اكتب اسمك، فيناديك به المنبّه ويظهر في أعلى الصفحة.</span><div class="namer"><input id="nameIn" type="text" maxlength="24" placeholder="مثلًا: محمد" aria-label="اسمك" enterkeyhint="done"><button type="submit">حفظ</button></div><button type="button" class="namel" id="nameLater">لاحقًا</button></form>
   <section class="ayah" id="ayah" aria-label="آية وذكر"></section>
   <button type="button" class="homebtn" data-go="tasks"><span class="hbi"><svg class="ic"><use href="#i-list"/></svg></span><span class="hbt"><b>المهام</b><span id="homeSub">جارٍ تحميل المهام…</span></span><svg class="ic fw"><use href="#i-fwd"/></svg></button>
   <div class="tiles"><button type="button" class="tile" data-go="prayer"><span class="tic"><svg class="ic"><use href="#i-mosque"/></svg></span><b>مواقيت الصلاة</b><span class="ts" id="praySub">الجيزة</span></button><button type="button" class="tile rep" data-go="report"><span class="tic"><svg class="ic"><use href="#i-chart"/></svg></span><b>التقرير الأسبوعي</b><span class="ts" id="repSub">ساعات المذاكرة والمهام</span></button></div>
@@ -732,6 +742,8 @@ button:disabled{cursor:default;opacity:.4}
 <div class="panel">
 <div class="ph"><h2 id="optH">إعدادات المنبّه</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div>
 <div class="opts">
+<label for="oName"><b>اسمك</b></label><input id="oName" type="text" maxlength="24" placeholder="محمد" autocomplete="off">
+<p class="hint">يناديك به المنبّه: «حان الآن وقت المهمة يا …»، ويظهر في أعلى الصفحة. يُحفظ على هذا الجهاز فقط، فلكل جوال اسم صاحبه.</p>
 <p class="hint" id="sndState">المنبّه متوقف.</p>
 <fieldset class="seg"><legend>نغمة التنبيه</legend><label><input type="radio" name="tone" value="soft"> هادئة</label><label><input type="radio" name="tone" value="loud"> عالية</label></fieldset>
 <button type="button" class="ghost" id="tryTone">استمع إلى النغمة</button>
@@ -862,6 +874,22 @@ const okUrl=u=>typeof u==='string'&&u.startsWith('https://');
 const keep={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DEV=(()=>{let d=keep.get('mh-dev','');if(!d){d=Math.random().toString(36).slice(2,10);keep.put('mh-dev',d)}return d})();
 const pref=Object.assign({voice:true,tone:'soft'},keep.get('mh-pref',{}));
+// the name the reminders call out and the home page shows (this device only); the schedule was made for Mohamed
+const cleanName=v=>String(v||'').replace(/[<>"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
+const NM=()=>cleanName(pref.name)||'محمد';
+const forName=x=>NM()==='محمد'?x:String(x||'').replace(/يا محمد/g,'يا '+NM());
+function setName(v){pref.name=cleanName(v);pref.nameAsked=true;keep.put('mh-pref',pref);applyName()}
+function applyName(){
+  const n=cleanName(pref.name),bf=$('brandFor');
+  if(bf){if(n&&!/^mohamed$/i.test(n))bf.innerHTML='for <bdi>'+esc(n)+'</bdi>';else bf.textContent='for Mohamed'}
+  document.title='Time Management for '+(n&&/^[A-Za-z .'-]+$/.test(n)?n:(n||'Mohamed'));
+  greet();
+  const c=$('nameCard');if(c)c.hidden=!!(n||pref.nameAsked);
+  if(typeof builtClock!=='undefined'&&builtClock)buildClock();
+  const o=$('oName');if(o&&document.activeElement!==o)o.value=n;
+}
+// a greeting by the time of day, as the well-known apps do
+function greet(){const g=$('hGreet');if(!g)return;const n=cleanName(pref.name);if(!n){g.hidden=true;return}const h=Math.floor(cairo().min/60);g.textContent=(h>=4&&h<12?'صباح الخير يا ':'مساء الخير يا ')+n;g.hidden=false}
 let fired=keep.get('mh-fired',{}),swReset=keep.get('mh-swr',{}),laps=keep.get('mh-laps',{});
 let cd=Object.assign({total:0,endAt:0,left:0},keep.get('mh-cd',{}));
 const saveCd=()=>keep.put('mh-cd',cd);
@@ -1040,38 +1068,38 @@ function ring(s){
     if(!t)return;
     time=hm12(toMin(t.start));h=t.kind==='study'?'حان وقت '+t.title:t.title;
     b=(Array.isArray(t.items)?t.items:[]).map(x=>x.text).filter(Boolean).join(' · ')||t.note||'';
-    say=t.remindText||('يا محمد، حان الآن وقت '+t.title);
+    say=forName(t.remindText)||('يا '+NM()+'، حان الآن وقت '+t.title);
     bt=t.kind==='study'?[['go','بدء المهمة الآن',1],['snz','ذكّرني بعد 5 دقائق'],['ok','حسنًا']]:[['ok','حسنًا',1],['snz','ذكّرني بعد 5 دقائق']];
   }else if(s.type==='plan'){
     const n=dayT(addDays(s.d,1)).length;h='جهّز مهام الغد';
     b=n?'في الغد '+nTasks(n)+'، راجعها وتأكد منها.':'لا توجد مهام للغد بعد، أضفها الآن.';
-    say='يا محمد، '+h+'. '+b;
+    say='يا '+NM()+'، '+h+'. '+b;
     bt=[[n?'see':'add',n?'اعرض مهام الغد':'أضف مهام الغد',1],['plan','أنجزتها'],['snz','ذكّرني بعد 5 دقائق']];
   }else if(s.type==='bstart'){
-    h='استراحة 5 دقائق';b='ذاكرت نصف ساعة. قم وتحرّك واشرب ماءً، وسأنبّهك عند انتهاء الاستراحة.';say='أحسنت يا محمد، ذاكرت نصف ساعة. خذ استراحة خمس دقائق.';
+    h='استراحة 5 دقائق';b='ذاكرت نصف ساعة. قم وتحرّك واشرب ماءً، وسأنبّهك عند انتهاء الاستراحة.';say='أحسنت يا '+NM()+'، ذاكرت نصف ساعة. خذ استراحة خمس دقائق.';
     bt=[['ok','حسنًا',1],['res','أكمل المذاكرة دون استراحة']];
   }else if(s.type==='ended'){
     if(!t||isDone(t))return;
-    time=hm12(s.end);h='انتهى وقت '+t.title;b='هل أنهيت هذه المهمة؟ إن لم تنتهِ فأكملها ثم ضع علامة الإنجاز، أو انقلها إلى الغد من صفحتها.';say='يا محمد، انتهى الوقت المخصص لـ '+t.title+'. هل أنهيتها؟';
+    time=hm12(s.end);h='انتهى وقت '+t.title;b='هل أنهيت هذه المهمة؟ إن لم تنتهِ فأكملها ثم ضع علامة الإنجاز، أو انقلها إلى الغد من صفحتها.';say='يا '+NM()+'، انتهى الوقت المخصص لـ '+t.title+'. هل أنهيتها؟';
     bt=[['finish','نعم، أنهيتها',1],['later','لم أنتهِ بعد']];
   }else if(s.type==='focdone'){
     const n=pomo[today()]||0;
-    h='أحسنت! أنهيت جلسة تركيز';b='ركّزت '+dur(foc.len)+(t?' في '+t.title:'')+'. هذه جلستك رقم '+n+' اليوم. خذ استراحة قصيرة ثم ابدأ جلسة جديدة.';say='أحسنت يا محمد، أنهيت جلسة التركيز. خذ استراحة خمس دقائق.';
+    h='أحسنت! أنهيت جلسة تركيز';b='ركّزت '+dur(foc.len)+(t?' في '+t.title:'')+'. هذه جلستك رقم '+n+' اليوم. خذ استراحة قصيرة ثم ابدأ جلسة جديدة.';say='أحسنت يا '+NM()+'، أنهيت جلسة التركيز. خذ استراحة خمس دقائق.';
     bt=[['fbrk','استراحة 5 دقائق',1],['fagain','جلسة أخرى الآن'],['fend','إنهاء التركيز']];
   }else if(s.type==='focbreak'){
-    h='انتهت الاستراحة';b='هل أنت جاهز لجلسة تركيز جديدة؟';say='انتهت الاستراحة يا محمد. هيا نبدأ جلسة تركيز جديدة.';
+    h='انتهت الاستراحة';b='هل أنت جاهز لجلسة تركيز جديدة؟';say='انتهت الاستراحة يا '+NM()+'. هيا نبدأ جلسة تركيز جديدة.';
     bt=[['fagain','ابدأ جلسة جديدة',1],['fend','لاحقًا']];
   }else if(s.type==='pray'){
     const name=prName(s.k,s.d),left=Math.round((s.at-Date.now())/60e3);
     time=hm12(cairo(s.at).min);
-    if(left>0){h='اقترب أذان '+name;b='الأذان الساعة '+time+'، بعد '+dur(left*60e3,1)+'. توضّأ واستعدّ للصلاة.';say='يا محمد، بقي '+dur(left*60e3)+' على أذان '+name+'.'}
-    else{h='حان وقت صلاة '+name;b='حان الآن وقت صلاة '+name+'. تقبّل الله منك.';say='يا محمد، حان الآن وقت صلاة '+name+'.'}
+    if(left>0){h='اقترب أذان '+name;b='الأذان الساعة '+time+'، بعد '+dur(left*60e3,1)+'. توضّأ واستعدّ للصلاة.';say='يا '+NM()+'، بقي '+dur(left*60e3)+' على أذان '+name+'.'}
+    else{h='حان وقت صلاة '+name;b='حان الآن وقت صلاة '+name+'. تقبّل الله منك.';say='يا '+NM()+'، حان الآن وقت صلاة '+name+'.'}
     bt=[['ok','حسنًا',1],['prayp','مواقيت الصلاة']];
   }else if(s.type==='cd'){
-    h='انتهى المؤقّت';b='انتهى المؤقّت '+hms(s.total)+'.';say='انتهى الوقت يا محمد.';
+    h='انتهى المؤقّت';b='انتهى المؤقّت '+hms(s.total)+'.';say='انتهى الوقت يا '+NM()+'.';
     bt=[['ok','حسنًا',1],['again','تشغيله مرة أخرى']];
   }else{
-    h='انتهت الاستراحة';b=t?'هيا نكمل '+t.title+'.':'هيا نعود إلى المذاكرة.';say='انتهت الاستراحة يا محمد، هيا نعود إلى المذاكرة.';
+    h='انتهت الاستراحة';b=t?'هيا نكمل '+t.title+'.':'هيا نعود إلى المذاكرة.';say='انتهت الاستراحة يا '+NM()+'، هيا نعود إلى المذاكرة.';
     bt=[['res','أكمل المذاكرة',1],['ok','لاحقًا']];
   }
   spec=s;ringOpen=true;
@@ -1507,7 +1535,7 @@ au.addEventListener('error',()=>{
   auDrop();toast('تعذّر تشغيل هذا الملف.',4000);nowUI();audUI();
 });
 document.addEventListener('securitypolicyviolation',e=>{if(/mp3quran/i.test(e.blockedURI||'')&&!streamBlocked){streamBlocked=true;if(auCur&&auCur.kind==='quran'){auDrop();toast('لا يمكن تشغيل التلاوة داخل الموقع هنا، فافتحها في المتصفح.',5000)}nowUI();audUI()}});
-function medMeta(){try{if(!auCur||!('mediaSession' in navigator)||!window.MediaMetadata)return;navigator.mediaSession.metadata=new MediaMetadata({title:auCur.kind==='quran'?'سورة '+SUWAR[auCur.s-1]:auCur.name,artist:auCur.kind==='quran'?qOf(auCur.q)[1]:'من جهازي',album:'Time Management for Mohamed'})}catch(e){}}
+function medMeta(){try{if(!auCur||!('mediaSession' in navigator)||!window.MediaMetadata)return;navigator.mediaSession.metadata=new MediaMetadata({title:auCur.kind==='quran'?'سورة '+SUWAR[auCur.s-1]:auCur.name,artist:auCur.kind==='quran'?qOf(auCur.q)[1]:'من جهازي',album:'Time Management for '+NM()})}catch(e){}}
 try{const ms=navigator.mediaSession;if(ms){ms.setActionHandler('play',()=>auPlay());ms.setActionHandler('pause',()=>auPause());ms.setActionHandler('nexttrack',()=>auSkip(1));ms.setActionHandler('previoustrack',()=>auSkip(-1))}}catch(e){}
 function nowUI(){
   const el=$('audNow');if(!el)return;
@@ -1973,14 +2001,14 @@ function clockParts(st,ids,fixed){
   if(st==='classic'){
     b+='<circle cx="120" cy="120" r="104" fill="url(#cFace)"/><circle cx="120" cy="120" r="106.6" fill="none" stroke="url(#gChamp)" stroke-width="4.4"/><circle cx="120" cy="120" r="101" fill="none" stroke="var(--mk)" stroke-width=".6"/><circle cx="120" cy="120" r="94" fill="none" stroke="var(--mk)" stroke-width=".6"/>';
     for(let i=0;i<60;i++){const big=i%5===0;b+='<line x1="120" y1="'+(big?17:19)+'" x2="120" y2="'+(big?28:26)+'" stroke="'+(big?'var(--gold)':'var(--mk)')+'" stroke-width="'+(big?1.8:.7)+'" transform="rotate('+i*6+' 120 120)"/>'}
-    b+='<g font-weight="600">';for(let n=1;n<=12;n++)b+=num(n,79,16,'var(--num)');b+='</g><text x="120" y="70" font-size="7" letter-spacing="2.4" fill="var(--mk)" text-anchor="middle">MOHAMED</text>';
+    b+='<g font-weight="600">';for(let n=1;n<=12;n++)b+=num(n,79,16,'var(--num)');b+='</g>'+dialName(70,7,2.4)+'';
     hand='lance';
   }else if(st==='arabesque'){
     b+='<g mask="url(#cStarMask)"><rect x="40.8" y="40.8" width="158.4" height="158.4" fill="none" stroke="url(#gChamp)" stroke-width="1.5"/><rect x="40.8" y="40.8" width="158.4" height="158.4" fill="none" stroke="url(#gChamp)" stroke-width="1.5" transform="rotate(45 120 120)"/></g>';
     for(let i=0;i<8;i++){const [x,y]=pt(112,i*45);b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="2.2" fill="var(--gold)"/>'}
     b+='<circle cx="120" cy="120" r="96.5" fill="url(#cFace)"/><circle cx="120" cy="120" r="98" fill="none" stroke="url(#gChamp)" stroke-width="3"/><circle cx="120" cy="120" r="64" fill="none" stroke="var(--mk)" stroke-width=".5" opacity=".6"/>';
     for(let h=1;h<=12;h++)if(h%3)b+=rot(h*30,'<path d="M120 26 122.6 33.5 120 41 117.4 33.5Z" fill="url(#gChamp)"/>');
-    b+='<g font-weight="700">'+[12,3,6,9].map(n=>num(n,78,18,'url(#gChamp)',' stroke="#6a4e1c" stroke-width=".25"')).join('')+'</g><text x="120" y="152" font-size="7" letter-spacing="2.4" fill="var(--mk)" text-anchor="middle">MOHAMED</text>';
+    b+='<g font-weight="700">'+[12,3,6,9].map(n=>num(n,78,18,'url(#gChamp)',' stroke="#6a4e1c" stroke-width=".25"')).join('')+'</g>'+dialName(152,7,2.4)+'';
     hand='slim';
   }else if(st==='minimal'){
     b+='<circle cx="120" cy="120" r="104" fill="url(#cFace)"/><circle cx="120" cy="120" r="105" fill="none" stroke="url(#gChamp)" stroke-width="1.6"/>';
@@ -1990,7 +2018,7 @@ function clockParts(st,ids,fixed){
     b+='<circle cx="120" cy="120" r="104" fill="url(#cFace)"/><circle cx="120" cy="120" r="107" fill="none" stroke="url(#gChamp)" stroke-width="6"/><circle cx="120" cy="120" r="109.7" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/><circle cx="120" cy="120" r="104.3" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/><circle cx="120" cy="120" r="100" fill="none" stroke="var(--mk)" stroke-width=".5" opacity=".6"/>';
     for(let i=0;i<60;i++)if(i%5){const [x,y]=pt(96,i*6);b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r=".9" fill="var(--mk)"/>'}
     for(let h=1;h<=12;h++)if(h%3)b+=rot(h*30,'<rect x="118.3" y="27" width="3.4" height="16" rx=".8" fill="url(#gChamp)" stroke="#6a4e1c" stroke-width=".35"/>');
-    b+='<g font-weight="700">'+[12,3,6,9].map(n=>num(n,82,22,'url(#gChamp)',' stroke="#6a4e1c" stroke-width=".3"')).join('')+'</g><text x="120" y="72" font-size="7.5" letter-spacing="2.6" fill="var(--mk)" text-anchor="middle">MOHAMED</text><text x="120" y="173" font-size="8.5" font-style="italic" fill="var(--mk)" text-anchor="middle">Cairo</text>';
+    b+='<g font-weight="700">'+[12,3,6,9].map(n=>num(n,82,22,'url(#gChamp)',' stroke="#6a4e1c" stroke-width=".3"')).join('')+'</g>'+dialName(72,7.5,2.6)+'<text x="120" y="173" font-size="8.5" font-style="italic" fill="var(--mk)" text-anchor="middle">Cairo</text>';
   }
   const sec='<line x1="120" y1="142" x2="120" y2="26" stroke="var(--sec)" stroke-width="1.1" stroke-linecap="round"/><circle cx="120" cy="135" r="3" fill="var(--sec)"/>';
   let hh,mm,cap;
@@ -2002,6 +2030,11 @@ function clockParts(st,ids,fixed){
     cap=hand==='slim'?'<rect x="115.5" y="115.5" width="9" height="9" fill="url(#gChamp)"/><rect x="115.5" y="115.5" width="9" height="9" fill="url(#gChamp)" transform="rotate(45 120 120)"/><circle cx="120" cy="120" r="1.6" fill="var(--cap)"/>':'<circle cx="120" cy="120" r="5.2" fill="url(#gChamp)" stroke="#6a4e1c" stroke-width=".5"/><circle cx="120" cy="120" r="1.6" fill="var(--cap)"/>'}
   const g=(c,x,deg,inner)=>fixed?'<g transform="rotate('+deg+' 120 120)">'+inner+'</g>':'<g class="'+c+'"'+(ids?' id="w'+x+'"':'')+'>'+inner+'</g>';
   return [b,g('hH','H',305,hh)+g('hM','M',60,mm)+g('hS','S',210,sec)+cap+'<path d="M40 84A88 88 0 0 1 120 32" fill="none" stroke="url(#gGlass)" stroke-width="12" stroke-linecap="round" opacity=".16"/>'];
+}
+function dialName(y,fs,ls){
+  const n=cleanName(pref.name),lat=!n||/^[A-Za-z .'-]+$/.test(n),t=n?(lat?n.toUpperCase():n):'MOHAMED';
+  return lat?'<text x="120" y="'+y+'" font-size="'+fs+'" letter-spacing="'+ls+'" fill="var(--mk)" text-anchor="middle">'+esc(t)+'</text>'
+    :'<text x="120" y="'+(y+1)+'" font-size="'+(fs*1.45).toFixed(1)+'" font-family="Cairo,sans-serif" font-weight="700" fill="var(--mk)" text-anchor="middle" direction="rtl">'+esc(t)+'</text>';
 }
 function buildClock(){
   const [b,h]=clockParts(look.clock,true),[b2,h2]=clockParts(look.clock,false);
@@ -2327,6 +2360,9 @@ $('rBtns').addEventListener('click',e=>{
   else if(a==='later')toast('حسنًا، ضع علامة الإنجاز عندما تنتهي.');
 });
 $('oVoice').addEventListener('change',e=>{pref.voice=e.target.checked;keep.put('mh-pref',pref)});
+{let nT=0;$('oName').addEventListener('input',e=>{clearTimeout(nT);nT=setTimeout(()=>setName(e.target.value),400)});$('oName').addEventListener('change',e=>setName(e.target.value))}
+$('nameCard').addEventListener('submit',e=>{e.preventDefault();const v=cleanName($('nameIn').value);if(!v){$('nameIn').focus();return}setName(v);toast('أهلًا يا '+v+'، سيناديك المنبّه باسمك.')});
+$('nameLater').addEventListener('click',()=>{pref.nameAsked=true;keep.put('mh-pref',pref);applyName()});
 $('oBreaks').addEventListener('change',e=>setCfg({breaks:e.target.checked}));
 for(const x of document.querySelectorAll('input[name=tone]'))x.addEventListener('change',()=>{pref.tone=x.value;keep.put('mh-pref',pref);sound();trender()});
 $('tryTone').addEventListener('click',()=>sound());
@@ -2507,7 +2543,7 @@ async function runAdd(){
   toast(bad?'حُفظ '+ok+' وتعذّر حفظ '+bad+'، افتح الرابط مرة أخرى.':'أُضيف التحديث إلى الجدول.',6000);
   if(ts.length){sel=ts.map(t=>t.date).sort()[0];picked=true;if(ready)render()}
 }
-applyLook(look.bg,look.clock);setMode(tmode,true);buildDials();buildTD();fillDays();fillBg();opts();route();boot(0);beat();
+applyName();setInterval(greet,60000);applyLook(look.bg,look.clock);setMode(tmode,true);buildDials();buildTD();fillDays();fillBg();opts();route();boot(0);beat();
 }
 </script>
 </body>
