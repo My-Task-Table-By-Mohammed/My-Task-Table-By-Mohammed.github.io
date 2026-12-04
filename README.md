@@ -4,4 +4,4 @@ Static site (GitHub Pages) with data in Firebase Firestore. Any Google account c
 
 ## Setup notes
 - Firestore rules: paste the contents of `firestore.rules` into Firebase Console > Firestore Database > Rules, then Publish.
-- Authorized domain: `mtkh8848-crypto.github.io` (Authentication > Settings > Authorized domains).
+- Authorized domain: `my-task-table-by-mohammed.github.io` (Authentication > Settings > Authorized domains).
