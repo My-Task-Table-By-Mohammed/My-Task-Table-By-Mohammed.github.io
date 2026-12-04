@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f1416">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Time Mgmt">
 <title>Time Management for Mohamed</title>
 <script>try{const l=JSON.parse(localStorage.getItem("mh-look")||"{}"),R=document.documentElement;R.dataset.bg=l.bg||"emerald";R.dataset.theme=l.theme||"dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,6 +199,7 @@ button:disabled{cursor:default;opacity:.4}
   <p class="hgreet" id="hGreet" hidden></p>
   <form class="namec" id="nameCard" hidden autocomplete="off"><b>بماذا نناديك؟</b><span>اكتب اسمك، فيناديك به المنبّه ويظهر في أعلى الصفحة.</span><div class="namer"><input id="nameIn" type="text" maxlength="24" placeholder="مثلًا: محمد" aria-label="اسمك" enterkeyhint="done"><button type="submit">حفظ</button></div><button type="button" class="namel" id="nameLater">لاحقًا</button></form>
   <section class="ayah" id="ayah" aria-label="آية وذكر"></section>
+  <section class="instc" id="instCard" hidden aria-label="تثبيت التطبيق"></section>
   <section class="upn" id="upn" hidden aria-label="الآن والتالي"></section>
   <button type="button" class="homebtn" data-go="tasks"><span class="hbi"><svg class="ic"><use href="#i-list"/></svg></span><span class="hbt"><b>المهام</b><span id="homeSub">جارٍ تحميل المهام…</span></span><svg class="ic fw"><use href="#i-fwd"/></svg></button>
   <div class="dts" id="dts" hidden></div>
@@ -3125,7 +3133,7 @@ function setPage(){
   else h+='<p class="hint">الحفظ هنا في حسابك على Claude.</p>';
   h+='</section><section class="pg"><h2><svg class="ic"><use href="#i-bell"/></svg>التنبيه والمظهر</h2>'
     +sRow('i-snd','نغمة التنبيه والصوت','النغمة، والقراءة بالصوت، والاستراحات','data-m="opt"')+sRow('i-alarm','المنبّهات','تنبيه كل مهمة على حدة','data-m="al"')+sRow('i-pin','الموقع ومواقيت الصلاة',esc(LOC.name)+' · '+esc(METHODS[methOf()][0]),'data-nav="prayer" data-goto="locBox"')+sRow('i-mosque','تنبيه الصلاة','قبل الأذان أو عنده','data-go="prayer"')+sRow('i-brush','المظهر','الخلفية وشكل الساعة','data-m="look"')+'</section>';
-  h+=aiSetBox(dis);
+  h+=aiSetBox(dis)+instBox();
   h+='<section class="pg"><h2><svg class="ic"><use href="#i-gear"/></svg>الميزات</h2><p class="hint">أوقف أي ميزة لا تريدها، وتعود متى شغّلتها.</p>'
     +FTL.map(([k,n,d])=>'<div class="prr"><span id="ftl-'+k+'"><b>'+n+'</b><small>'+d+'</small></span><input type="checkbox" class="tg" data-ft="'+k+'" aria-labelledby="ftl-'+k+'"'+(fOn(k)?' checked':'')+dis+'></div>').join('')
     +LTL.map(([k,n,d])=>'<div class="prr"><span id="ltl-'+k+'"><b>'+n+'</b><small>'+d+'</small></span><input type="checkbox" class="tg" data-lt="'+k+'" aria-labelledby="ltl-'+k+'"'+(pref[k]!==false?' checked':'')+'></div>').join('')+'</section>';
@@ -3217,6 +3225,33 @@ document.addEventListener('click',e=>{
     setLoc(o);toast('حُدّد موقعك: '+o.name+'.',4000);
   },err=>{b.disabled=false;b.lastChild.textContent='حدّد موقعي الآن';toast(err&&err.code===1?'لم تسمح بمعرفة الموقع. اسمح به من إعدادات المتصفح، أو اختر مدينتك من القائمة.':'تعذّر تحديد الموقع. اختر مدينتك من القائمة.',6000)},{enableHighAccuracy:false,timeout:15000,maximumAge:3600e3});
 });
+
+
+// ---------- install the site as an app on the phone or computer ----------
+let instEv=null;
+const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
+window.addEventListener('appinstalled',()=>{instEv=null;toast('ثُبّت التطبيق على جهازك، وتجده بين تطبيقاتك.',5000);instUI()});
+function instUI(){
+  const c=$('instCard');
+  if(c){const show=!isApp()&&!!instEv&&!keep.get('mh-inst-x',false);c.hidden=!show;if(show)setH(c,'<svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg><span><b>ثبّت الموقع كتطبيق</b><small>يفتح من أيقونة على شاشة هاتفك، بملء الشاشة ودون شريط المتصفح.</small></span><button type="button" class="pri" data-inst="1">تثبيت</button><button type="button" class="x" data-instx="1" aria-label="إخفاء"><svg class="ic"><use href="#i-x"/></svg></button>')}
+  if(view==='settings'){setForce=true;setPage()}
+}
+function instBox(){
+  let h='<section class="pg"><h2><svg class="ic"><use href="#i-watch"/></svg>التطبيق</h2>';
+  if(isApp())h+='<p class="hint">أنت تستخدم التطبيق المثبّت على هذا الجهاز.</p>';
+  else if(instEv)h+='<p class="hint">ثبّت الموقع كتطبيق، فيفتح من أيقونة على شاشة هاتفك، بملء الشاشة ودون شريط المتصفح.</p><button type="button" class="pri wide" data-inst="1">ثبّت التطبيق على هذا الجهاز</button>';
+  else h+='<p class="hint">'+(isIOS?'في Safari اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». فيظهر الموقع أيقونةً بين تطبيقاتك ويفتح بملء الشاشة.')+'</p>';
+  return h+'</section>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-inst],[data-instx]');if(!b)return;
+  if(b.dataset.instx){keep.put('mh-inst-x',true);instUI();return}
+  if(!instEv){toast('من قائمة المتصفح ⋮ اختر «تثبيت التطبيق».',6000);return}
+  const ev=instEv;instEv=null;ev.prompt();(ev.userChoice||Promise.resolve({})).then(r=>{if(r&&r.outcome!=='accepted')instEv=ev;instUI()});
+});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!(window.claude&&typeof window.claude.use==='function'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // ---------- the bottom bar ----------
 const TABS=[['home','الرئيسية','i-home'],['tasks','المهام','i-list'],['subjects','المواد','i-cap'],['prayer','الصلاة','i-mosque'],['settings','الإعدادات','i-gear']];
@@ -3800,6 +3835,14 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .locn small{font-size:13px;color:var(--mute)}
 .locb select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .locb .wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+/* ---------- install as an app ---------- */
+.instc{display:flex;align-items:center;gap:10px;max-width:560px;margin:16px auto 0;padding:12px 12px 12px 8px;border-radius:20px;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent)}
+.instc[hidden]{display:none}
+.instc>.ic{flex:none;width:30px;height:30px;color:var(--acc)}
+.instc span{flex:1;display:grid;line-height:1.4}
+.instc small{font-size:13px;color:var(--mute)}
+.instc .pri{flex:none;min-height:42px;padding:0 16px}
+.instc .x{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute)}
 </style>
 </body>
 </html>
