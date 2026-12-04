@@ -136,6 +136,9 @@ button:disabled{cursor:default;opacity:.4}
 .ayh button .ic{width:16px;height:16px}
 .ayt{margin:2px 0 0;font:400 clamp(21px,5.6vw,27px)/1.95 "Amiri",serif;color:var(--ink)}
 .ayr{margin:0;font-size:13px;color:var(--mute)}
+.ayb{display:inline-flex;gap:2px}
+.slq{margin:2px 0 0;font:400 clamp(17px,4.6vw,21px)/1.9 "Amiri",serif;color:var(--ink)}
+.slw{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--acc)}
 .aysep{display:flex;align-items:center;gap:8px;margin:8px 0 4px;color:var(--acc)}
 .aysep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent);opacity:.55}
 .aysep svg{width:22px;height:16px}
@@ -1250,6 +1253,34 @@ const ADHKAR={
   study:[['اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا','دعاء التيسير قبل المذاكرة · رواه ابن حبان'],['اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا','دعاء طلب العلم · رواه الترمذي وابن ماجه']],
   general:[['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ','كلمتان حبيبتان إلى الرحمن · متفق عليه'],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','كنز من كنوز الجنة · متفق عليه'],['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ','كان النبي ﷺ يقولها أكثر من سبعين مرة في اليوم · رواه البخاري'],['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ','متفق عليه'],['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ','الصلاة على النبي ﷺ']]};
 let ayOff=0,dkOff=0,tas=keep.get('mh-tasbih',{});
+// [text, who, source, topic]  topic: w = time, i = knowledge, q = heart. '|' starts a new line of verse.
+const SALAF=[
+['حاسبوا أنفسكم قبل أن تُحاسَبوا، وتزيّنوا للعرض الأكبر','عمر بن الخطاب رضي الله عنه','ذكره الترمذي في سننه','q'],
+['ارتحلت الدنيا مدبرة، وارتحلت الآخرة مقبلة، ولكل واحدة منهما بنون، فكونوا من أبناء الآخرة، ولا تكونوا من أبناء الدنيا؛ فإن اليوم عمل ولا حساب، وغدًا حساب ولا عمل','علي بن أبي طالب رضي الله عنه','صحيح البخاري، كتاب الرقاق','w'],
+['إذا أمسيت فلا تنتظر الصباح، وإذا أصبحت فلا تنتظر المساء، وخذ من صحتك لمرضك، ومن حياتك لموتك','عبد الله بن عمر رضي الله عنهما','رواه البخاري','w'],
+['اتّبعوا ولا تبتدعوا؛ فقد كُفيتم','عبد الله بن مسعود رضي الله عنه','رواه الدارمي','q'],
+['العلم خير من المال؛ العلم يحرسك وأنت تحرس المال، والمال تنقصه النفقة، والعلم يزكو على الإنفاق','علي بن أبي طالب رضي الله عنه','رواه أبو نعيم في حلية الأولياء','i'],
+['يا ابن آدم، إنما أنت أيام، كلما ذهب يوم ذهب بعضك','الحسن البصري رحمه الله','حلية الأولياء','w'],
+['إن هذا العلم دين، فانظروا عمّن تأخذون دينكم','محمد بن سيرين رحمه الله','مقدمة صحيح مسلم','i'],
+['لا يُستطاع العلم براحة الجسم','يحيى بن أبي كثير رحمه الله','رواه مسلم في صحيحه','i'],
+['ما عالجت شيئًا أشدّ عليّ من نيّتي؛ لأنها تتقلّب عليّ','سفيان الثوري رحمه الله','حلية الأولياء','q'],
+['شكوت إلى وكيعٍ سوءَ حفظي ۞ فأرشدني إلى ترك المعاصي|وأخبرني بأن العلم نورٌ ۞ ونورُ الله لا يُهدى لعاصي','الإمام الشافعي رحمه الله','ديوان الإمام الشافعي','i'],
+['ما يصنع أعدائي بي؟ أنا جنّتي وبستاني في صدري، أنّى رحتُ فهي معي لا تفارقني؛ إن حبسي خلوة، وقتلي شهادة، وإخراجي من بلدي سياحة','شيخ الإسلام ابن تيمية رحمه الله','نقله ابن القيم في الوابل الصيب','q'],
+['إن في الدنيا جنّةً من لم يدخلها لم يدخل جنة الآخرة','شيخ الإسلام ابن تيمية رحمه الله','نقله ابن القيم في الوابل الصيب','q'],
+['المحبوس من حُبس قلبه عن ربه تعالى، والمأسور من أسره هواه','شيخ الإسلام ابن تيمية رحمه الله','نقله ابن القيم في الوابل الصيب','q'],
+['من أراد السعادة الأبدية فليلزم عتبة العبودية','شيخ الإسلام ابن تيمية رحمه الله','نقله ابن القيم في مدارج السالكين','q'],
+['لا تجعل قلبك للإيرادات والشبهات مثل السفنجة فيتشرّبها، فلا ينضح إلا بها، ولكن اجعله كالزجاجة المصمتة، تمرّ الشبهات بظاهرها ولا تستقر فيها','شيخ الإسلام ابن تيمية رحمه الله، في وصيته لابن القيم','مفتاح دار السعادة','i'],
+['إضاعة الوقت أشدّ من الموت؛ لأن إضاعة الوقت تقطعك عن الله والدار الآخرة، والموت يقطعك عن الدنيا وأهلها','ابن القيم رحمه الله','الفوائد','w'],
+['وقت الإنسان هو عمره في الحقيقة، وهو مادة حياته الأبدية في النعيم المقيم، ومادة معيشته الضنك في العذاب الأليم، وهو يمرّ أسرع من مرّ السحاب','ابن القيم رحمه الله','الجواب الكافي','w'],
+['في القلب شعثٌ لا يلمّه إلا الإقبال على الله، وفيه وحشة لا يزيلها إلا الأنس به في خلوته','ابن القيم رحمه الله','مدارج السالكين','q'],
+['أعلى الهمم في طلب العلم: طلب علم الكتاب والسنة، والفهم عن الله ورسوله نفسَ المراد، وعلم حدود المنزَّل','ابن القيم رحمه الله','الفوائد','i'],
+['لا يجتمع الإخلاص في القلب ومحبة المدح والثناء والطمع فيما عند الناس إلا كما يجتمع الماء والنار، والضبّ والحوت','ابن القيم رحمه الله','الفوائد','q'],
+['إذا أصبح العبد وأمسى وليس همّه إلا الله وحده، تحمّل الله سبحانه حوائجه كلها، وحمل عنه كل ما أهمّه، وفرّغ قلبه لمحبته، ولسانه لذكره، وجوارحه لطاعته','ابن القيم رحمه الله','الفوائد','q']];
+let slOff=0;
+// like the dhikr: while a study session runs, prefer sayings about knowledge and time
+function salafNow(){const r=run(),L=r&&r.kind==='study'?SALAF.filter(x=>x[3]!=='q'):SALAF;return L[(dayIdx()+slOff)%L.length]}
+const salafText=([t,w,src])=>'«'+t.replace(/\|/g,'\n')+'»\n— '+w+'، '+src;
+
 const dayIdx=()=>Math.floor(Date.parse(today()+'T12:00:00Z')/864e5);
 function verseOfDay(){const i=dayIdx()+ayOff;return i%2===0?['آية اليوم',...AYAT[Math.floor(i/2)%AYAT.length],1]:['حديث اليوم',...AHADITH[Math.floor(i/2)%AHADITH.length],0]}
 function dhikrNow(){
@@ -1259,9 +1290,12 @@ function dhikrNow(){
   return [lab,...L[(dayIdx()+dkOff)%L.length]];
 }
 function ayahCard(){
-  const [lab,txt,ref,isQ]=verseOfDay(),[dl,dt,dn]=dhikrNow(),T=today(),cnt=tas.d===T?tas.n:0;
+  const [lab,txt,ref,isQ]=verseOfDay(),[dl,dt,dn]=dhikrNow(),sl=salafNow(),T=today(),cnt=tas.d===T?tas.n:0;
   setH($('ayah'),'<div class="ayh"><b><svg aria-hidden="true"><use href="#i-star"/></svg>'+lab+'</b><button type="button" data-ay="1" aria-label="عرض آية أو حديث آخر"><svg class="ic"><use href="#i-reset"/></svg>غيرها</button></div>'
     +'<p class="ayt">'+(isQ?'﴿'+esc(txt)+'﴾':'«'+esc(txt)+'»')+'</p><p class="ayr">'+esc(ref)+'</p>'
+    +'<div class="aysep" aria-hidden="true"><i></i><svg><use href="#i-star"/></svg><i></i></div>'
+    +'<div class="ayh"><b>من أقوال السلف</b><span class="ayb"><button type="button" data-slshare="1" aria-label="مشاركة هذا القول"><svg class="ic"><use href="#i-copy"/></svg>مشاركة</button><button type="button" data-sl="1" aria-label="عرض قول آخر"><svg class="ic"><use href="#i-reset"/></svg>غيره</button></span></div>'
+    +'<p class="slq">«'+sl[0].split('|').map(esc).join('<br>')+'»</p><p class="slw">'+esc(sl[1])+'</p><p class="ayr">'+esc(sl[2])+'</p>'
     +'<div class="aysep" aria-hidden="true"><i></i><svg><use href="#i-star"/></svg><i></i></div>'
     +'<div class="ayh"><b>'+dl+'</b><button type="button" data-dk="1" aria-label="عرض ذكر آخر"><svg class="ic"><use href="#i-reset"/></svg>ذكر آخر</button></div>'
     +'<button type="button" class="dhk" data-tas="1" aria-label="'+esc(dt+'. اضغط مع كل مرة تذكره فيها')+'"><span>'+esc(dt)+'</span><small>'+esc(dn)+'</small><em>اضغط مع كل ذكر · '+cnt+'</em></button>');
@@ -1992,6 +2026,8 @@ $('ayah').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ay){ayOff++;ayahCard()}
   else if(b.dataset.dk){dkOff++;ayahCard()}
+  else if(b.dataset.sl){slOff++;ayahCard()}
+  else if(b.dataset.slshare){const t=salafText(salafNow());if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('نُسخ القول، الصقه حيث تريد.'),()=>toast('تعذّر النسخ.'));}
   else if(b.dataset.tas){const T=today();tas={d:T,n:(tas.d===T?tas.n:0)+1};keep.put('mh-tasbih',tas);buzz();ayahCard();const x=$('ayah').querySelector('.dhk');if(x){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}}
 });
 $('fsc').addEventListener('click',closeFs);
