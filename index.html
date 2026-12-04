@@ -91,6 +91,10 @@ button:disabled{cursor:default;opacity:.4}
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.2h9l1-12.2M10 10.5v5.5M14 10.5v5.5"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
 <symbol id="i-moveday" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M14.5 14.5h-6M11 12l-2.5 2.5L11 17"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.5 14.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.8 2.6 2.6 6.8z"/><path d="M10.3 13.2 20.5 3.5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5v5"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18V7.5A1.5 1.5 0 0 1 5.5 6h4"/></symbol>
@@ -550,6 +554,7 @@ button:disabled{cursor:default;opacity:.4}
 .nx{font-weight:400;opacity:.85}
 </style>
 <nav class="tabbar" id="tabbar" aria-label="الأقسام"></nav>
+<button type="button" class="aifab" id="aiFab" hidden aria-label="المساعد"><svg class="ic"><use href="#i-spark"/></svg></button>
 <button type="button" class="fab" id="fab" aria-label="مهمة جديدة"><svg class="ic"><use href="#i-plus"/></svg></button>
 <div class="bar" id="bar" hidden></div>
 
@@ -605,12 +610,14 @@ button:disabled{cursor:default;opacity:.4}
     <button type="button" class="di" data-m="sw"><span class="dic"><svg class="ic"><use href="#i-watch"/></svg></span>ساعة الإيقاف</button>
     <button type="button" class="di" data-m="cd"><span class="dic"><svg class="ic"><use href="#i-timer"/></svg></span>المؤقّت</button>
     <div class="dsep"></div>
+    <button type="button" class="di" data-aiopen="1"><span class="dic"><svg class="ic"><use href="#i-spark"/></svg></span>المساعد</button>
     <button type="button" class="di" data-go="settings"><span class="dic"><svg class="ic"><use href="#i-gear"/></svg></span>الإعدادات</button>
     <button type="button" class="di" data-m="opt"><span class="dic"><svg class="ic"><use href="#i-snd"/></svg></span>نغمة المنبّه والصوت</button>
     <button type="button" class="di" data-m="look"><span class="dic"><svg class="ic"><use href="#i-brush"/></svg></span>المظهر: الخلفية والساعة</button>
   </div>
 </div>
 
+<div class="sheet" id="aiS" hidden role="dialog" aria-modal="true" aria-labelledby="aiH"><div class="panel aip"><div class="ph"><h2 id="aiH"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>المساعد</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="aibn" id="aiBn" hidden></div><div class="ailog" id="aiLog" aria-live="polite"></div><form class="aif" id="aiF" autocomplete="off"><button type="button" class="aimic" id="aiMic" aria-label="تكلّم بدل الكتابة"><svg class="ic"><use href="#i-mic"/></svg></button><textarea id="aiIn" rows="1" maxlength="600" enterkeyhint="send" placeholder="اكتب سؤالك أو طلبك…" aria-label="رسالتك إلى المساعد"></textarea><button type="submit" class="pri aisend" aria-label="إرسال"><svg class="ic"><use href="#i-send"/></svg></button></form></div></div>
 <div class="sheet" id="shutS" hidden role="dialog" aria-modal="true" aria-labelledby="shutH"><div class="panel"><div class="ph"><h2 id="shutH">مراجعة نهاية اليوم</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="shutB"></div></div></div>
 <div class="sheet" id="lateS" hidden role="dialog" aria-modal="true" aria-labelledby="lateH"><div class="panel"><div class="ph"><h2 id="lateH">تأخرت؟</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="lateB"></div></div></div>
 <div class="sheet" id="addS" hidden role="dialog" aria-modal="true" aria-labelledby="addH">
@@ -1140,7 +1147,7 @@ function route(){
 }
 
 // ---------- overlays ----------
-function lock(){document.body.style.overflow=(tmrOpen||view==='task'||['addS','optS','copyS','lookS','datesS','shutS','lateS','drw','fsc','foc'].some(id=>!$(id).hidden))?'hidden':''}
+function lock(){document.body.style.overflow=(tmrOpen||view==='task'||['addS','optS','copyS','lookS','datesS','shutS','lateS','aiS','drw','fsc','foc'].some(id=>!$(id).hidden))?'hidden':''}
 function showEl(el){clearTimeout(el._hT);el.classList.remove('out');el.hidden=false;lock()}
 function hideEl(el,after){if(el.hidden)return;el.classList.add('out');clearTimeout(el._hT);el._hT=setTimeout(()=>{el.hidden=true;el.classList.remove('out');lock();if(after)after()},190)}
 let ringOpen=false,spec=null,alT=0;
@@ -2390,7 +2397,7 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 document.addEventListener('click',unlock,true);
 document.addEventListener('keydown',unlock,true);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ringOpen)closeRing();else if(!$('duaW').hidden)hideEl($('duaW'));else if(!$('fsc').hidden)closeFs();else if(!$('foc').hidden)focEnd();else if(!$('addS').hidden)closeSheet('addS');else if(!$('copyS').hidden)closeSheet('copyS');else if(!$('lookS').hidden)closeSheet('lookS');else if(!$('datesS').hidden)closeSheet('datesS');else if(!$('shutS').hidden)closeSheet('shutS');else if(!$('lateS').hidden)closeSheet('lateS');else if(!$('optS').hidden)closeSheet('optS');else if(!$('drw').hidden){closeDrawer();$('menuBtn').focus()}else if(tmrOpen)closeTimer();else if(view!=='home')back()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ringOpen)closeRing();else if(!$('duaW').hidden)hideEl($('duaW'));else if(!$('fsc').hidden)closeFs();else if(!$('foc').hidden)focEnd();else if(!$('addS').hidden)closeSheet('addS');else if(!$('copyS').hidden)closeSheet('copyS');else if(!$('lookS').hidden)closeSheet('lookS');else if(!$('datesS').hidden)closeSheet('datesS');else if(!$('shutS').hidden)closeSheet('shutS');else if(!$('lateS').hidden)closeSheet('lateS');else if(!$('aiS').hidden)closeSheet('aiS');else if(!$('optS').hidden)closeSheet('optS');else if(!$('drw').hidden){closeDrawer();$('menuBtn').focus()}else if(tmrOpen)closeTimer();else if(view!=='home')back()});
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-close]');if(c)return closeSheet(c.closest('.sheet').id);
   if(e.target.closest('[data-dclose]')||e.target.id==='drw')return closeDrawer();
@@ -2651,6 +2658,7 @@ function listen(){
   db.doc('settings/nash').onSnapshot(s=>{const d=s.exists?s.data():null;nashMine=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x&&(x.k==='v'||x.k==='l')&&/^[A-Za-z0-9_-]{10,64}$/.test(x.id||'')).map(x=>({k:x.k,id:x.id,t:String(x.t||'').slice(0,120)}));audUI()},()=>{});
   const T0=today(),rr=()=>{if(ready)render()};
   db.doc('settings/features').onSnapshot(s=>{ft=Object.assign({},FT0,s.exists?s.data():{});rr()},()=>{});
+  db.doc('settings/ai').onSnapshot(s=>{aiCfg=s.exists?s.data()||{}:{};rr();if(!$('aiS').hidden)aiRender()},()=>{});
   db.doc('settings/subjects').onSnapshot(s=>{subjCfg=s.exists?s.data()||{}:{};rr()},()=>{});
   db.collection('routines').onSnapshot(s=>{routines=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();setTimeout(()=>genRoutines(true),400)},()=>{});
   db.collection('reviews').where('due','>=',addDays(T0,-60)).onSnapshot(s=>{reviews=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();if(!$('shutS').hidden)shutFill()},()=>{});
@@ -2933,7 +2941,7 @@ function subjPage(){
       +(fOn('cd')?'<div><b>'+(ex?esc(daysLeft(ex.date)):'—')+'</b><span>'+(ex?esc(ex.title):'لا امتحانات قادمة')+'</span></div>':'')
       +(fOn('goals')&&!R?'<div><b>'+G.filter(g=>g.done).length+' من '+G.length+'</b><span>أهداف الأسبوع</span></div>':'')+'</div>';}
   if(R){
-    if(!SJ().length)h+='<section class="pg"><h2><svg class="ic"><use href="#i-cap"/></svg>موادّي</h2><p class="hint">لم تُضف أي مادة بعد. أضف موادّك، ولكل مادة رابطها وعدد محاضراتها، فتظهر هنا مع نسبة ما أنجزته.</p>'+(ro||!db?'':'<button type="button" class="pri wide" data-nav="settings" data-to="sjAdd"><svg class="ic"><use href="#i-plus"/></svg>أضف مادة</button>')+'</section>';
+    if(!SJ().length)h+='<section class="pg"><h2><svg class="ic"><use href="#i-cap"/></svg>موادّي</h2><p class="hint">لم تُضف أي مادة بعد. أضف موادّك، ولكل مادة رابطها وعدد محاضراتها، فتظهر هنا مع نسبة ما أنجزته.</p>'+(ro||!db?'':'<button type="button" class="pri wide" data-nav="settings" data-goto="sjAdd"><svg class="ic"><use href="#i-plus"/></svg>أضف مادة</button>')+'</section>';
     else h+='<section class="pg"><h2><svg class="ic"><use href="#i-cap"/></svg>موادّي</h2><div class="sjg">'+SJ().map(([k,n,sub,col])=>{
       const r=R[k],cf=sjC(k),tot=Number(cf.n)||0,mx=Math.max(tot,0,...r.plan),dn=r.done.size,p=mx?Math.min(1,dn/mx):0,late=[...r.late].sort((a,b)=>a-b),nc=nextCls(k);
       let m='<span>'+(dn?'أنجزت '+dn+(mx?' من '+mx:'')+' Lecture':'لم تُسجَّل محاضرات منجزة بعد')+'</span>';
@@ -3080,6 +3088,7 @@ function setPage(){
   else h+='<p class="hint">الحفظ هنا في حسابك على Claude.</p>';
   h+='</section><section class="pg"><h2><svg class="ic"><use href="#i-bell"/></svg>التنبيه والمظهر</h2>'
     +sRow('i-snd','نغمة التنبيه والصوت','النغمة، والقراءة بالصوت، والاستراحات','data-m="opt"')+sRow('i-alarm','المنبّهات','تنبيه كل مهمة على حدة','data-m="al"')+sRow('i-mosque','تنبيه الصلاة','قبل الأذان أو عنده','data-go="prayer"')+sRow('i-brush','المظهر','الخلفية وشكل الساعة','data-m="look"')+'</section>';
+  h+=aiSetBox(dis);
   h+='<section class="pg"><h2><svg class="ic"><use href="#i-gear"/></svg>الميزات</h2><p class="hint">أوقف أي ميزة لا تريدها، وتعود متى شغّلتها.</p>'
     +FTL.map(([k,n,d])=>'<div class="prr"><span id="ftl-'+k+'"><b>'+n+'</b><small>'+d+'</small></span><input type="checkbox" class="tg" data-ft="'+k+'" aria-labelledby="ftl-'+k+'"'+(fOn(k)?' checked':'')+dis+'></div>').join('')
     +LTL.map(([k,n,d])=>'<div class="prr"><span id="ltl-'+k+'"><b>'+n+'</b><small>'+d+'</small></span><input type="checkbox" class="tg" data-lt="'+k+'" aria-labelledby="ltl-'+k+'"'+(pref[k]!==false?' checked':'')+'></div>').join('')+'</section>';
@@ -3147,6 +3156,7 @@ function tabUI(){
   for(const b of nb.querySelectorAll('[data-nav]')){const v=b.dataset.nav,cur=v===view||(v==='home'&&(view==='report'||view==='azkar'));if(cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   document.documentElement.style.setProperty('--navh',(nb.hidden?0:nb.offsetHeight)+'px');
   if(view==='home')dockSoon();
+  aiFabUI();
 }
 function navGo(v){
   try{buzz()}catch(e){}
@@ -3161,7 +3171,7 @@ function planClicks(e){
   const b=e.target.closest('[data-sjdel],[data-nav],[data-cpy],[data-rv],[data-rvm],[data-late],[data-shut],[data-shd],[data-shm],[data-shall],[data-shtm],[data-lby],[data-lapply],[data-gl],[data-gdel],[data-rtdel],[data-acct]');if(!b)return;
   const d=b.dataset;
   if(d.sjdel){if(!sure(b))return;const L=sjList().filter(x=>x.id!==d.sjdel);sjSave(L).then(ok=>{if(ok)toast('حُذفت المادة.')});return}
-  if(d.nav){navGo(d.nav);if(d.to)setTimeout(()=>{const x=$(d.to);if(x){x.open=true;x.scrollIntoView({block:'center'});const i=x.querySelector('input');if(i)i.focus()}},450);return}
+  if(d.nav){navGo(d.nav);if(d.goto)setTimeout(()=>{const x=$(d.goto);if(x){x.open=true;x.scrollIntoView({block:'center'});const i=x.querySelector('input');if(i)i.focus()}},450);return}
   if(d.cpy){const v=d.cpy,ok=()=>toast('نُسخ الكود: '+v);try{navigator.clipboard.writeText(v).then(ok,()=>toast('الكود: '+v,8000))}catch(x){toast('الكود: '+v,8000)}return}
   if(d.rv){const x=reviews.find(r=>r.id===d.rv);if(x&&!ro)put('reviews/'+x.id,r=>r.update({done:!x.done,doneOn:x.done?'':today()})).then(()=>{if(!$('shutS').hidden)setTimeout(shutFill,300)});return}
   if(d.rvm){if(!ro)put('reviews/'+d.rvm,r=>r.update({due:addDays(today(),1)})).then(()=>{toast('أُجّلت المراجعة إلى الغد.');if(!$('shutS').hidden)setTimeout(shutFill,300)});return}
@@ -3231,6 +3241,248 @@ document.addEventListener('submit',planSubmit);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='sName'){e.preventDefault();e.target.blur()}});
 // test hook: only answers when the stand-in database of the tests is loaded
 Object.defineProperty(window,'__mh',{configurable:true,get:()=>window.__store?{today,addDays,dayT,fixedT,toMin,prayWins,find,units,toggle,goalsOf,wkStart,setSel:d=>{sel=d;picked=true;render()},goals:()=>goalDocs}:undefined});
+
+// ================= the assistant: answers how to use the site, and adds tasks, alarms, exams, subjects =================
+let aiCfg={},aiLog=[],aiHist=[],aiBusy=false,aiRec=null,aiModel='';
+const AI_MODELS=['gemini-3.5-flash-lite','gemini-3.5-flash','gemini-2.5-flash'];
+const aiOn=()=>!!(aiCfg&&typeof aiCfg.key==='string'&&aiCfg.key.trim().length>20);
+const arDig=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const norm=s=>arDig(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'');
+function md(s){
+  const L=esc(String(s||'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ul=false;
+  for(const l of L){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>';continue}if(ul){h+='</ul>';ul=false}h+=l.trim()?'<p>'+l+'</p>':''}
+  return h+(ul?'</ul>':'');
+}
+// ---------- what the site can do, and how ----------
+const AI_FEAT='**مميزات الموقع:**\n- المهام اليومية بأوقاتها، ومنبّه يرنّ في موعد كل مهمة ويقرأ اسمها بالصوت.\n- الجدول الأسبوعي للمحاضرات والمواصلات يُضاف وحده كل أسبوع.\n- صفحة المواد: تقدّم كل مادة وروابطها، والامتحانات بألوان حسب قربها، وأهداف الأسبوع.\n- المراجعة المتباعدة: كل محاضرة تنجزها تعود لك بعد يوم و3 أيام وأسبوع.\n- زر «تأخرت؟» يؤخّر باقي اليوم مع مراعاة أوقات الصلاة، و«نهاية اليوم» ينقل ما لم يكتمل إلى الغد.\n- جلسات تركيز ومؤقّت وساعة إيقاف، ودعاء قبل المذاكرة.\n- مواقيت الصلاة وتنبيه الأذان، وأذكار الصباح والمساء بعدّاد، وآية وقول من أقوال السلف كل يوم.\n- التلاوات والأناشيد من داخل الموقع، وتقرير أسبوعي.\n- لكل حساب مهامه وموادّه الخاصة.';
+const AI_GUIDE=[
+  [/مميز|ميزات|خصائص|بيعمل ايه|يعمل ايه|ايه فايده|فوائد|تقدر تعمل|بتعمل ايه|features/,AI_FEAT,[['home','الرئيسية']]],
+  [/منبه|منبة|نبهني|صحيني|فوقني|ذكرني|تنبيه|alarm|رنه|يرن/,'**المنبّه:** يرنّ الموقع في موعد كل مهمة فعّلت لها «ذكّرني»، ويقرأ اسمها بالصوت، والموقع مفتوح والشاشة مضاءة.\n\nلا يسمح المتصفح لأي موقع بضبط منبّه ساعة الهاتف مباشرة، لذلك أضع لك مع كل منبّه زر «أضف إلى تقويم Google»، فيصلك إشعار من الهاتف في الموعد حتى لو كان الموقع مغلقًا.\n\nاكتب لي مثلًا: **منبه 6:30 الصبح بكرة**.',[['al','المنبّهات']]],
+  [/(اضيف|اضافه|ازاي اعمل|اعمل|انشئ).*(مهمه|مهام|تاسك)|مهمه جديده/,'**إضافة مهمة:** افتح صفحة «المهام» واضغط زر **+** في الأسفل. اكتب اسم المهمة، واختر اليوم والوقت ونوعها، وفعّل «ذكّرني» ليرنّ المنبّه في موعدها.\n\nومع المساعد الذكي يمكنك أن تطلبها بالكلام، مثل: «أضف مذاكرة Calculus غدًا 7 مساءً».',[['tasks','المهام']]],
+  [/ماده|مواد|كورس|subject/,'**المواد:** من «الإعدادات» ثم «المواد» اضغط «أضف مادة» واكتب اسمها وكودها. ولكل مادة: عدد محاضراتها، ورابط موادها على Drive، وكود Classroom.\n\nوفي صفحة «المواد» ترى نسبة ما أنجزته في كل مادة. تُحسب من مهام المذاكرة التي في اسمها «Lecture» ورقمها، مثل: Calculus — Lecture 5.',[['subjects','المواد'],['settings','الإعدادات']]],
+  [/جدول|محاضر|سكشن|تيوتوريال|tutorial|lecture|مواصلات|الجامعه|الكليه/,'**الجدول الأسبوعي:** من «الإعدادات» ثم «الجدول الأسبوعي» اضغط «أضف موعدًا يتكرر كل أسبوع»، واختر الأيام والوقت ونوعه: محاضرة أو مواصلات أو غيرها. تُضاف مواعيد الأسبوعين القادمين إلى المهام وحدها.',[['settings','الإعدادات']]],
+  [/تاخرت|متاخر|اتاخرت|تاخير/,'**تأخرت؟** في صفحة «المهام» (اليوم) اضغط «تأخرت؟» واختر كم تأخرت، فتتأخر كل المهام القادمة معًا. المحاضرات والمواصلات تبقى في وقتها، ولا توضع مذاكرة في وقت الصلاة. وما لا يتّسع له اليوم يمكن نقله إلى الغد.',[['tasks','المهام']]],
+  [/نهايه اليوم|اخر اليوم|حصيله|ما خلصتش|لم اكمل|انقل.*بكره/,'**نهاية اليوم:** في صفحة «المهام» اضغط «نهاية اليوم»، أو انتظر تنبيه الساعة 9 مساءً. ترى ما أنجزته، وما لم يكتمل تنقله إلى الغد بزرّ، فيوضع في أقرب وقت فارغ بعيدًا عن المحاضرات والصلاة.',[['tasks','المهام']]],
+  [/مراجع/,'**المراجعة المتباعدة:** حين تنجز مهمة مذاكرة تُضاف لها مراجعة بعد يوم، وبعد 3 أيام، وبعد أسبوع. تظهر في صفحة «المهام» في يومها، وتضع عليها علامة حين تراجعها أو تؤجّلها إلى الغد.',[['tasks','المهام']]],
+  [/امتحان|اختبار|كويز|quiz|exam|ميدتيرم|فاينال/,'**الامتحانات:** من صفحة «المواد» اضغط «إضافة موعد امتحان». يظهر العدّ التنازلي في الرئيسية، ولونه حسب قربه: قادم، ثم هذا الأسبوع، ثم عاجل، ثم اليوم.',[['subjects','المواد']]],
+  [/صلا|اذان|مواقيت/,'**الصلاة:** صفحة «الصلاة» فيها مواقيت اليوم، وتنبيه قبل الأذان أو عنده. وفي الرئيسية بطاقة «الآن والتالي» تعرض الصلاة القادمة.',[['prayer','الصلاة']]],
+  [/اذكار|ذكر|سبح/,'**الأذكار:** خانة «الأذكار» في الرئيسية فيها أذكار الصباح والمساء، ولكل ذكر عدّاد بعدد تكراره. ويصلك تنبيه بعد الفجر وبعد العصر.',[['azkar','الأذكار']]],
+  [/تركيز|بومودورو|مؤقت|ساعه ايقاف|ستوب|تايمر|timer/,'**التركيز والمؤقّت:** من القائمة اختر «جلسة تركيز» (نصف ساعة ثم استراحة)، أو «المؤقّت» و«ساعة الإيقاف». وعند بدء المذاكرة يظهر دعاء قصير.',[]],
+  [/اسم|اسمي|حساب|تسجيل|خروج|دخول/,'**الحساب والاسم:** من «الإعدادات» غيّر اسمك فيناديك به المنبّه، وسجّل الخروج أو بدّل الحساب. ولكل حساب مهامه وموادّه الخاصة.',[['settings','الإعدادات']]],
+  [/صوت|مش بيرن|لا يرن|مبيرنش|نغمه/,'**إن لم يرنّ المنبّه:** اضغط «تشغيل المنبّه» في الرئيسية مرة واحدة، واترك الموقع مفتوحًا والشاشة مضاءة. وغيّر النغمة من «الإعدادات» ثم «نغمة التنبيه والصوت».',[['settings','الإعدادات']]],
+  [/تلاو|قران|قرآن|انشود|اناشيد|نشيد/,'**التلاوات والأناشيد:** من القائمة افتح «التلاوات والأناشيد»، واختر القارئ أو النشيد فيعمل من داخل الموقع.',[]],
+  [/تقرير|احصائ|انجازي/,'**التقرير الأسبوعي:** خانة «التقرير» في الرئيسية تعرض ما أنجزته هذا الأسبوع ووقت المذاكرة لكل مادة.',[['report','التقرير']]],
+];
+const AI_CHIPS=['ما مميزات الموقع؟','كيف أضيف مهمة؟','منبه 6:30 الصبح بكرة','ما مهامي اليوم؟','كيف أضيف موادّي؟'];
+const PAGES={home:'الرئيسية',tasks:'المهام',subjects:'المواد',prayer:'الصلاة',settings:'الإعدادات',azkar:'الأذكار',report:'التقرير'};
+
+// ---------- actions: the same ones for the smart assistant and the simple one ----------
+const calLink=(title,d,t,len)=>{const s=toMin(t),e=s+(len||15),f=m=>String(Math.floor(m/60)%24).padStart(2,'0')+String(m%60).padStart(2,'0')+'00',D=d.replace(/-/g,''),D2=e>=1440?addDays(d,1).replace(/-/g,''):D;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+D+'T'+f(s)+'/'+D2+'T'+f(e%1440)+'&ctz=Africa/Cairo&details='+encodeURIComponent('من موقع Time Management')};
+const okDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&!isNaN(Date.parse(d+'T12:00:00Z'));
+const okTime=t=>/^\d{2}:\d{2}$/.test(String(t||''))&&toMin(t)<1440;
+const fixT=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?String(Math.min(23,+m[1])).padStart(2,'0')+':'+m[2]:''};
+async function aiDo(name,a){
+  a=a||{};
+  if(!db||ro)return {ok:false,error:'لا يمكن الحفظ الآن: سجّل الدخول أولًا.'};
+  const T=today();
+  if(name==='add_task'||name==='add_alarm'){
+    const date=okDate(a.date)?a.date:T,start=fixT(a.time||a.start);
+    if(!okTime(start))return {ok:false,error:'الوقت غير واضح'};
+    const al=name==='add_alarm',title=String(a.title||a.label||(al?'منبّه':'مهمة')).trim().slice(0,120)||'منبّه';
+    const kind=['study','out','break','free','prayer'].includes(a.kind)?a.kind:(al?'free':'study'),end=fixT(a.end);
+    const id='ai'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    const o={title,date,start,end:okTime(end)&&toMin(end)>toMin(start)?end:'',kind,order:toMin(start),remind:al?true:a.remind!==false,by:'ai'};
+    if(!(await put('tasks/'+id,r=>r.set(o))))return {ok:false,error:'تعذّر الحفظ'};
+    return {ok:true,id,path:'tasks/'+id,title,date,time:start,cal:calLink(title,date,start,o.end?toMin(o.end)-toMin(start):15),label:(al?'منبّه':'مهمة')+': '+title+' · '+dayLbl(date)+' '+hm12(toMin(start))};
+  }
+  if(name==='add_exam'){
+    if(!okDate(a.date))return {ok:false,error:'التاريخ غير واضح'};
+    const title=String(a.title||'امتحان').trim().slice(0,80),id='ai'+Date.now().toString(36);
+    if(!(await put('dates/'+id,r=>r.set({title,date:a.date}))))return {ok:false,error:'تعذّر الحفظ'};
+    return {ok:true,path:'dates/'+id,label:'امتحان: '+title+' · '+wday(a.date)+' '+dmon(a.date),cal:calLink(title,a.date,'09:00',60)};
+  }
+  if(name==='add_subject'){
+    const n=String(a.name||'').trim().slice(0,40),cc=String(a.code||'').replace(/[^A-Za-z0-9 _-]/g,'').trim().toUpperCase().slice(0,12),L=sjList();
+    if(!n)return {ok:false,error:'اسم المادة ناقص'};
+    if(L.some(x=>x.name.toLowerCase()===n.toLowerCase()))return {ok:false,error:'المادة موجودة من قبل'};
+    const id=cc&&!L.some(x=>x.id===cc)?cc.replace(/ /g,''):'s'+Date.now().toString(36);
+    L.push({id,name:n,cc,sub:'',color:SJCOL[L.length%SJCOL.length],kw:[],n:Math.max(0,Math.min(60,Number(a.lectures)||0)),url:'',code:'',more:[]});
+    if(!(await sjSave(L)))return {ok:false,error:'تعذّر الحفظ'};
+    return {ok:true,undoSj:id,label:'مادة: '+n+(cc?' ('+cc+')':'')};
+  }
+  if(name==='add_weekly'){
+    const days=(Array.isArray(a.days)?a.days:[]).map(Number).filter(x=>x>=0&&x<=6),start=fixT(a.start),end=fixT(a.end),title=String(a.title||'').trim().slice(0,80);
+    if(!title||!days.length||!okTime(start))return {ok:false,error:'ينقص الاسم أو الأيام أو الوقت'};
+    const cat=['class','commute','other'].includes(a.kind)?a.kind:'class',id='ai'+Date.now().toString(36);
+    const o={title,cat,days:[...new Set(days)],start,end:okTime(end)?end:'',place:'',on:true,remind:cat!=='class',gen:{}};
+    const sj=SJ().find(x=>x[4].some(w=>(' '+title.toLowerCase()+' ').includes(w)));if(sj)o.sj=sj[0];
+    if(cat!=='class')o.remindText='يا محمد، حان الآن وقت '+title+'.';
+    if(!(await put('routines/'+id,r=>r.set(o))))return {ok:false,error:'تعذّر الحفظ'};
+    setTimeout(()=>genRoutines(true),800);
+    return {ok:true,undoRt:id,label:'موعد أسبوعي: '+title+' · '+o.days.map(x=>WDN[x]).join('، ')+' '+hm12(toMin(start))};
+  }
+  if(name==='list_tasks'){
+    const d=okDate(a.date)?a.date:T;
+    return {ok:true,date:d,day:dayLbl(d),tasks:dayT(d).map(t=>({title:t.title,start:t.start||'',end:t.end||'',kind:t.kind,done:can(t)?isDone(t):undefined,remind:!!t.remind}))};
+  }
+  if(name==='open_page'){const p=PAGES[a.page]?a.page:'home';setTimeout(()=>{closeSheet('aiS');navGo(p)},700);return {ok:true,opened:PAGES[p]}}
+  return {ok:false,error:'أمر غير معروف'};
+}
+async function aiUndo(r){
+  if(r.path)return put(r.path,x=>x.delete());
+  if(r.undoSj)return sjSave(sjList().filter(x=>x.id!==r.undoSj));
+  if(r.undoRt){await dropRoutine(r.undoRt);return put('routines/'+r.undoRt,x=>x.delete())}
+}
+
+// ---------- the simple assistant (no key): ready answers, and alarms understood from the words ----------
+function aiTime(q){
+  q=norm(q);
+  const m=q.match(/(\d{1,2})(?:\s*[:.]\s*(\d{1,2}))?(\s*(?:و\s*)?(?:نص|نصف|ربع|ثلث|الا\s*ربع|الا\s*ثلث))?/);if(!m)return null;
+  let h=+m[1],mi=m[2]?+m[2]:0;const f=(m[3]||'').replace(/\s/g,'');
+  if(/الاربع/.test(f)){h-=1;mi=45}else if(/الاثلث/.test(f)){h-=1;mi=40}else if(/نص/.test(f))mi=30;else if(/ربع/.test(f))mi=15;else if(/ثلث/.test(f))mi=20;
+  if(h>23||mi>59)return null;
+  const am=/(^|\s)(ص|صباحا|صباح|الصبح|الصباح|فجرا|الفجر|am)(\s|$)/.test(q),pm=/(^|\s)(م|مساء|مسا|المسا|المساء|بالليل|الليل|العصر|بعد الظهر|المغرب|العشاء|pm)(\s|$)/.test(q);
+  const c=cairo();let d=/بكره|بكرا|غدا|الغد|بكرة/.test(q)?addDays(c.date,1):/بعد بكره|بعد غد/.test(q)?addDays(c.date,2):c.date;
+  if(/بعد بكره|بعد غد/.test(q))d=addDays(c.date,2);
+  const wake=/صحيني|صحيني|فوقني|اصحي|اصحى|استيقظ/.test(q);
+  if(h<=12){if(pm&&h<12)h+=12;else if(am&&h===12)h=0;else if(!am&&!pm&&!wake&&d===c.date){if(h*60+mi<=c.min&&h<12&&(h+12)*60+mi>c.min)h+=12}}
+  if(d===c.date&&h*60+mi<=c.min)d=addDays(d,1);
+  return {date:d,time:String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
+}
+async function aiLocal(q){
+  const n=norm(q);
+  if(/^(السلام|سلام|مرحب|اهلا|هاي|hi|hello)/.test(n))return {text:'وعليكم السلام ورحمة الله. أنا مساعدك في الموقع: أشرح لك مميزاته وطريقة استخدامه، وأضع لك المنبّهات. بماذا أساعدك؟'};
+  if(/(منبه|منبة|نبهني|صحيني|فوقني|ذكرني|alarm)/.test(n)&&/\d/.test(n)){
+    const t=aiTime(q);if(!t)return {text:'لم أفهم الوقت. اكتبه هكذا: **منبه 6:30 الصبح** أو **منبه 9 مساء بكرة**.'};
+    const lb=(q.match(/(?:^|\s)(?:عشان|علشان|لكي|من اجل|من أجل|لأجل)\s+(.{2,40})$/)||[])[1];
+    const r=await aiDo('add_alarm',{date:t.date,time:t.time,label:lb&&!/\d/.test(lb)?lb.trim():'منبّه'});
+    return r.ok?{text:'تمّ. أضفت منبّهًا '+dayLbl(r.date)+' الساعة '+hm12(toMin(r.time))+'، ويرنّ في الموقع وهو مفتوح. ولإشعار من الهاتف حتى لو كان الموقع مغلقًا، اضغط «أضف إلى تقويم Google».',acts:[r]}:{text:'تعذّر: '+r.error};
+  }
+  if(/(مهامي|مهام اليوم|عندي ايه|ورايا ايه|جدولي|مهام بكره)/.test(n)){
+    const d=/بكره|غدا|بكرا/.test(n)?addDays(today(),1):today(),L=dayT(d);
+    if(!L.length)return {text:'لا مهام '+(d===today()?'اليوم':'غدًا')+' بعد.',go:[['tasks','المهام']]};
+    return {text:'**'+dayLbl(d)+':**\n'+L.slice(0,14).map(t=>'- '+(Number.isFinite(toMin(t.start))?hm12(toMin(t.start))+' · ':'')+t.title+(can(t)&&isDone(t)?' ✓':'')).join('\n'),go:[['tasks','المهام']]};
+  }
+  for(const [re,ans,go] of AI_GUIDE)if(re.test(n))return {text:ans,go};
+  return {text:'لم أفهم طلبك تمامًا. اسألني عن مميزات الموقع، أو كيف تضيف مهمة أو مادة أو موعدًا أسبوعيًا، أو اطلب منبّهًا بوقته، مثل: **منبه 7 الصبح**.'+(aiOn()?'':'\n\nولفهم أي طلب بالكلام، فعّل المساعد الذكي من «الإعدادات».')};
+}
+
+// ---------- the smart assistant: Gemini, with the user's own free key ----------
+const AI_TOOLS=[
+  {name:'add_alarm',description:'Add an alarm (a reminder that rings in the site at that time, with a Google Calendar button for a phone notification). Use for منبه/نبهني/صحيني/ذكرني.',parameters:{type:'object',properties:{date:{type:'string',description:'YYYY-MM-DD'},time:{type:'string',description:'HH:MM, 24-hour, Cairo time'},label:{type:'string',description:'short Arabic label'}},required:['date','time']}},
+  {name:'add_task',description:'Add a task to the day plan.',parameters:{type:'object',properties:{title:{type:'string'},date:{type:'string',description:'YYYY-MM-DD'},start:{type:'string',description:'HH:MM 24-hour'},end:{type:'string',description:'HH:MM 24-hour, optional'},kind:{type:'string',enum:['study','out','break','free','prayer']},remind:{type:'boolean'}},required:['title','date','start']}},
+  {name:'add_exam',description:'Add an exam or important date (countdown on the home page).',parameters:{type:'object',properties:{title:{type:'string'},date:{type:'string',description:'YYYY-MM-DD'}},required:['title','date']}},
+  {name:'add_subject',description:'Add a study subject.',parameters:{type:'object',properties:{name:{type:'string'},code:{type:'string',description:'course code like MTH002, optional'},lectures:{type:'integer',description:'number of lectures, optional'}},required:['name']}},
+  {name:'add_weekly',description:'Add a weekly repeating entry (lecture, tutorial, commute). days: 0=Sunday … 6=Saturday.',parameters:{type:'object',properties:{title:{type:'string'},days:{type:'array',items:{type:'integer'}},start:{type:'string',description:'HH:MM 24-hour'},end:{type:'string',description:'HH:MM 24-hour'},kind:{type:'string',enum:['class','commute','other']}},required:['title','days','start']}},
+  {name:'list_tasks',description:'Get the tasks of a day.',parameters:{type:'object',properties:{date:{type:'string',description:'YYYY-MM-DD'}},required:['date']}},
+  {name:'open_page',description:'Open a page of the site for the user.',parameters:{type:'object',properties:{page:{type:'string',enum:Object.keys(PAGES)}},required:['page']}}];
+function aiSys(){
+  const c=cairo(),T=c.date,L=dayT(T),S=sjList(),up=dates.filter(x=>x.date>=T).sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
+  let pr='';try{const p=prayOf(T);pr=['fajr','dhuhr','asr','maghrib','isha'].map(k=>prName(k,T)+' '+hmOf(cairo(p[k]).min)).join('، ')}catch(e){}
+  return ['You are the assistant inside the study-planner website «Time Management». Always reply in clear, simple Modern Standard Arabic, briefly (a few short lines; a short list when listing). Keep subject names and words like Lecture/Sheet/Tutorial in English.',
+    'Use the tools to act (add alarms, tasks, exams, subjects, weekly entries; read a day\'s tasks; open a page). If the time or date of an alarm/task is missing or unclear, ask one short question instead of guessing. After an action, confirm in one sentence what was added.',
+    'A website cannot set the phone\'s own Clock alarm. An alarm here rings inside the site while it is open, and its card has a button «أضف إلى تقويم Google» that gives a phone notification even when the site is closed. Say this when relevant; never claim you set the phone\'s clock.',
+    'Do not give medical, legal or financial advice; for religious rulings refer to scholars. Do not invent features.',
+    'Now (Cairo): '+T+' ('+wday(T)+'), '+hmOf(c.min)+'. Tomorrow: '+addDays(T,1)+'. Weekday numbers: 0 Sunday, 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday.',
+    'User name: '+(NM()||'(none)')+'.',
+    'Today\'s tasks: '+(L.length?L.map(t=>(t.start||'--:--')+' '+t.title+(can(t)&&isDone(t)?' (done)':'')).join(' | '):'none')+'.',
+    'Subjects: '+(S.length?S.map(x=>x.name+(x.cc?' ('+x.cc+')':'')).join(', '):'none yet')+'.',
+    'Upcoming exams: '+(up.length?up.map(x=>x.title+' '+x.date).join(' | '):'none')+'.',
+    'Prayer times today: '+pr+'.',
+    'Site guide (answer «how to» questions from this):\n'+AI_FEAT.replace(/\*\*/g,'')+'\n'+AI_GUIDE.slice(1).map(x=>x[1].replace(/\*\*/g,'')).join('\n')].join('\n\n');
+}
+async function gemCall(contents){
+  const key=String(aiCfg.key||'').trim(),L=aiModel?[aiModel].concat(AI_MODELS.filter(m=>m!==aiModel)):AI_MODELS;let last=null;
+  for(const m of L){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({systemInstruction:{parts:[{text:aiSys()}]},contents,tools:[{functionDeclarations:AI_TOOLS}]})});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(r.ok){aiModel=m;return j}
+    last={status:r.status,msg:j&&j.error&&j.error.message||''};
+    if(r.status===404||(r.status===400&&/model|not found|not supported/i.test(last.msg)))continue;
+    break;
+  }
+  const e=new Error(last?last.msg:'failed');e.status=last&&last.status;throw e;
+}
+async function aiSmart(q){
+  aiHist.push({role:'user',parts:[{text:q}]});
+  const acts=[];
+  for(let round=0;round<5;round++){
+    const j=await gemCall(aiHist.slice(-24)),c=j&&j.candidates&&j.candidates[0],ct=c&&c.content;
+    if(!ct||!Array.isArray(ct.parts)){aiHist.pop();return {text:'لم يصلني ردّ. حاول مرة أخرى.'}}
+    aiHist.push(ct);
+    const calls=ct.parts.filter(p=>p.functionCall);
+    if(!calls.length){const txt=ct.parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('\n').trim();return {text:txt||'تمّ.',acts}}
+    const res=[];
+    for(const p of calls){const fc=p.functionCall,r=await aiDo(fc.name,fc.args);if(r.ok&&(r.path||r.undoSj||r.undoRt))acts.push(r);
+      const out=Object.assign({},r);delete out.cal;delete out.path;delete out.undoSj;delete out.undoRt;
+      res.push({functionResponse:Object.assign(fc.id?{id:fc.id}:{},{name:fc.name,response:out})})}
+    aiHist.push({role:'user',parts:res});
+  }
+  return {text:'تمّ.',acts};
+}
+
+// ---------- the chat ----------
+function aiRender(){
+  const el=$('aiLog');if(!el)return;
+  let h='';
+  if(!aiLog.length)h+='<div class="aiw"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><b>مرحبًا'+(NM()?' يا '+esc(NM()):'')+'</b><p>أنا مساعدك في الموقع. أشرح لك المميزات وطريقة الاستخدام، وأضع لك المنبّهات والمهام.</p></div>';
+  for(const [i,m] of aiLog.entries()){
+    if(m.who==='me'){h+='<div class="aim me">'+esc(m.text).replace(/\n/g,'<br>')+'</div>';continue}
+    h+='<div class="aim ai">'+md(m.text)
+      +(m.acts||[]).map((r,k)=>'<div class="aiact'+(r.undone?' off':'')+'"><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>'+esc(r.label||'')+'</span><div>'+(r.cal&&!r.undone?'<a class="ghost" href="'+esc(r.cal)+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>أضف إلى تقويم Google</a>':'')+(r.undone?'<small>أُلغي</small>':'<button type="button" class="ghost" data-aiundo="'+i+'-'+k+'">تراجع</button>')+'</div></div>').join('')
+      +((m.go||[]).length?'<div class="aigo">'+m.go.map(([v,n])=>'<button type="button" class="ghost" data-aigo="'+v+'">افتح «'+esc(n)+'»</button>').join('')+'</div>':'')+'</div>';
+  }
+  if(aiBusy)h+='<div class="aim ai aidots" aria-label="يكتب"><i></i><i></i><i></i></div>';
+  if(!aiLog.length||aiLog[aiLog.length-1].who!=='me'&&!aiBusy)h+='<div class="aichips">'+AI_CHIPS.map(c=>'<button type="button" data-aiq="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>';
+  setH(el,h);el.scrollTop=el.scrollHeight;
+  const bn=$('aiBn');if(bn){bn.hidden=aiOn();if(!aiOn())setH(bn,'<span>يعمل الآن بالإجابات الجاهزة والمنبّهات. لفهم أي طلب بالكلام فعّل المساعد الذكي مجانًا.</span><button type="button" class="ghost" data-aigo="settings" data-goto="aiSet">فعّله</button>')}
+}
+async function aiAsk(q){
+  q=String(q||'').trim().slice(0,600);if(!q||aiBusy)return;
+  aiLog.push({who:'me',text:q});aiBusy=true;aiRender();
+  let r;
+  try{r=aiOn()?await aiSmart(q):await aiLocal(q)}
+  catch(e){
+    const s=e&&e.status;
+    const why=s===400||s===403?'مفتاح المساعد الذكي غير صحيح أو غير مفعّل. راجعه من «الإعدادات».':s===429?'وصل المساعد الذكي إلى حدّه المجاني الآن. حاول بعد دقيقة.':'تعذّر الاتصال بالمساعد الذكي.';
+    if(s!==429&&s!==400&&s!==403)aiHist.pop();
+    r=await aiLocal(q);r.text=why+'\n\n'+r.text;
+  }
+  aiBusy=false;aiLog.push({who:'ai',text:r.text,acts:r.acts||[],go:r.go||[]});if(aiLog.length>60)aiLog.splice(0,aiLog.length-60);aiRender();
+}
+function aiOpen(){aiRender();openSheet('aiS');setTimeout(()=>{const i=$('aiIn');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},250)}
+function aiFabUI(){const f=$('aiFab');if(f)f.hidden=view==='task'||!db}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#aiFab,[data-aiopen],[data-aiq],[data-aigo],[data-aiundo],#aiMic');if(!b)return;
+  if(b.id==='aiFab'||b.dataset.aiopen){if(b.dataset.aiopen&&typeof closeDrawer==='function')closeDrawer();aiOpen();return}
+  if(b.dataset.aiq){aiAsk(b.dataset.aiq);return}
+  if(b.dataset.aigo){const v=b.dataset.aigo,to=b.dataset.goto;closeSheet('aiS');if(v==='al'){menuAct('al');return}navGo(v);if(to)setTimeout(()=>{const x=$(to);if(x){if('open' in x)x.open=true;x.scrollIntoView({block:'center'});const i=x.querySelector('input');if(i)i.focus()}},450);return}
+  if(b.dataset.aiundo){const [i,k]=b.dataset.aiundo.split('-').map(Number),r=aiLog[i]&&aiLog[i].acts&&aiLog[i].acts[k];if(r&&!r.undone)aiUndo(r).then(()=>{r.undone=true;aiRender();toast('أُلغي.')});return}
+  if(b.id==='aiMic'){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+    if(aiRec){aiRec.stop();return}
+    aiRec=new SR();aiRec.lang='ar-EG';aiRec.interimResults=true;aiRec.maxAlternatives=1;b.classList.add('on');
+    aiRec.onresult=ev=>{const t=[...ev.results].map(x=>x[0].transcript).join('');$('aiIn').value=t;if(ev.results[ev.results.length-1].isFinal){aiRec.stop();aiAsk(t);$('aiIn').value=''}};
+    aiRec.onend=aiRec.onerror=()=>{aiRec=null;b.classList.remove('on')};
+    try{aiRec.start()}catch(x){aiRec=null;b.classList.remove('on')}
+  }
+});
+$('aiF').addEventListener('submit',e=>{e.preventDefault();const i=$('aiIn');const v=i.value;i.value='';i.style.height='';aiAsk(v)});
+$('aiIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('aiF').requestSubmit()}});
+$('aiIn').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(140,t.scrollHeight)+'px'});
+if(!(window.SpeechRecognition||window.webkitSpeechRecognition))$('aiMic').hidden=true;
+// the key is kept in the account's own settings, which only that account can read
+function aiSetBox(dis){
+  return '<section class="pg" id="aiSet"><h2><svg class="ic"><use href="#i-spark"/></svg>المساعد الذكي</h2>'
+    +'<p class="hint">'+(aiOn()?'مفعّل. يفهم طلباتك بالكلام ويضيف المهام والمنبّهات والمواد.':'المساعد يعمل الآن بالإجابات الجاهزة. ولكي يفهم أي طلب بالكلام، أضف مفتاح Gemini المجاني من Google.')+'</p>'
+    +'<label class="sfield">مفتاح Gemini<input id="aiKey" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…" value="'+esc(aiCfg.key||'')+'"'+dis+'></label>'
+    +'<div class="sbt"><a class="ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>احصل على مفتاح مجاني</a>'+(aiCfg.key&&!dis?'<button type="button" class="ghost dang" data-aikeydel="1">حذف المفتاح</button>':'')+'</div>'
+    +'<p class="hint">يُحفظ المفتاح في حسابك فقط. والخطة المجانية لها حدّ يومي، وقد تستخدم Google ما يُرسل إليها لتحسين خدماتها، فلا تكتب للمساعد أسرارًا.</p></section>';
+}
+document.addEventListener('change',e=>{if(e.target.id!=='aiKey')return;const v=String(e.target.value||'').trim();if(v&&!/^[A-Za-z0-9_-]{30,60}$/.test(v)){toast('هذا لا يشبه مفتاح Gemini. انسخه كما هو من الصفحة.');return}setForce=true;put('settings/ai',r=>r.set({key:v})).then(ok=>{if(ok){aiModel='';toast(v?'فُعّل المساعد الذكي.':'حُذف المفتاح.')}})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aikeydel]');if(!b||!sure(b))return;setForce=true;put('settings/ai',r=>r.set({key:''})).then(ok=>{if(ok)toast('حُذف المفتاح.')})});
 
 applyName();setInterval(greet,60000);applyLook(look.bg,look.clock);setMode(tmode,true);buildDials();buildTD();fillDays();fillBg();opts();route();boot(0);beat();
 }
@@ -3421,6 +3673,52 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .gcard .gmsg{min-height:1.6em;color:var(--red);font-weight:700}
 .oldb{display:grid;gap:6px;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--hl);border:1px dashed var(--line)}
 .oldb span{font-size:14px;line-height:1.6}
+/* ---------- the assistant ---------- */
+.aifab{position:fixed;z-index:6;inset-inline-start:18px;bottom:calc(18px + var(--barh,0px) + var(--navh,0px));width:56px;height:56px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:50%;background:var(--paper);color:var(--acc);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.aifab[hidden]{display:none}
+.aifab .ic{width:28px;height:28px}
+.aip{display:flex;flex-direction:column;height:min(88vh,760px);max-height:none;overflow:hidden;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.aip .ph h2{display:flex;align-items:center;gap:8px}
+.aip .ph h2 .ic{color:var(--acc)}
+.aibn{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 12px;border-radius:14px;background:var(--hl);font-size:13.5px;line-height:1.5}
+.aibn[hidden]{display:none}
+.aibn .ghost{flex:none;min-height:36px;padding:0 12px;font-size:14px}
+.ailog{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.aiw{display:grid;justify-items:center;gap:6px;margin:10px 0 4px;text-align:center}
+.aiw .ic{width:42px;height:42px;color:var(--acc)}
+.aiw b{font-size:18px}
+.aiw p{margin:0;color:var(--mute);line-height:1.7}
+.aim{max-width:88%;padding:10px 14px;border-radius:18px;line-height:1.7;font-size:16px;overflow-wrap:anywhere}
+.aim.me{align-self:flex-start;background:var(--acc);color:var(--paper);border-end-start-radius:6px}
+.aim.ai{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-end-end-radius:6px}
+.aim p{margin:0 0 6px}
+.aim p:last-child{margin-bottom:0}
+.aim ul{margin:4px 0 6px;padding-inline-start:20px}
+.aim li{margin:2px 0}
+.aiact{display:grid;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.aiact>span{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.aiact>span .ic{flex:none;width:20px;height:20px;color:var(--acc)}
+.aiact>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.aiact .ghost{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;font-size:14px;text-decoration:none;color:inherit}
+.aiact .ghost .ic{width:18px;height:18px}
+.aiact.off{opacity:.55}
+.aiact small{color:var(--mute)}
+.aigo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aigo .ghost{min-height:38px;padding:0 12px;font-size:14px}
+.aichips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.aichips button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:600}
+.aidots{display:flex;gap:5px;padding:14px 16px}
+.aidots i{width:8px;height:8px;border-radius:50%;background:var(--mute);animation:aid 1s infinite ease-in-out}
+.aidots i:nth-child(2){animation-delay:.15s}.aidots i:nth-child(3){animation-delay:.3s}
+@keyframes aid{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.aidots i{animation:none;opacity:.6}}
+.panel form.aif{display:flex;align-items:flex-end;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.panel .aif textarea{flex:1;width:auto;min-width:0;min-height:48px;max-height:140px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);font:inherit;font-size:16px;line-height:1.5;resize:none}
+.aisend,.aimic{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:50%}
+.aisend .ic{transform:scaleX(-1)}
+.aimic{border:1.5px solid var(--line);background:transparent;color:var(--acc)}
+.aimic[hidden]{display:none}
+.aimic.on{background:var(--red);border-color:var(--red);color:#fff}
 </style>
 </body>
 </html>
