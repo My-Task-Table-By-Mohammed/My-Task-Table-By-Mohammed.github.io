@@ -1303,6 +1303,7 @@ function cdGo(ms){cd={total:ms,endAt:Date.now()+ms,left:0};saveCd();unlock();wak
 
 // ---------- drawing ----------
 function render(){
+  if(document.body.classList.contains('dragging')&&!render.ok){render.pend=1;return}
   prayUI();locUI();fsInfo();focRender();ayahCard();azkarPage();homeAz();tabUI();setPage();subjPage();
   if(!ready){taskPage();bar();opts();trender();paint();return}
   const T=today();
@@ -1411,7 +1412,7 @@ function list(){
     const s0=toMin(t.start),e0=Math.max(ends[i],s0+5),pt=partOf(s0);
     if(prev!==null&&s0-prev>=5){
       const g=s0-prev,h=Math.round(Math.min(72,Math.max(20,g*PXM)));
-      items.push(['gap|'+prev,'<li class="tlg" style="min-height:'+h+'px"><span class="tlt"><span class="t0">'+hm12(prev)+'</span></span><span class="tls"></span><span class="tlgl">'+(g>=15?'وقت فراغ · '+dur(g*60e3):'')+'</span>'+(nowM!==null&&nowM>=prev&&nowM<s0?nowLine((nowM-prev)/g):'')+'</li>']);
+      items.push(['gap|'+prev,'<li class="tlg" data-gap="'+esc(sel+','+prev+','+s0)+'" style="min-height:'+h+'px"><span class="tlt"><span class="t0">'+hm12(prev)+'</span></span><span class="tls"></span><span class="tlgl">'+(g>=15?'وقت فراغ · '+dur(g*60e3):'')+'</span>'+(nowM!==null&&nowM>=prev&&nowM<s0?nowLine((nowM-prev)/g):'')+'</li>']);
     }
     if(pt!==part){part=pt;items.push(['part|'+pt,'<li class="tlp">'+pt+'</li>'])}
     const cmp=fin[i]&&!foldOpen,h=cmp?TCMP:Math.round(Math.max(TMIN,(e0-s0)*PXM)),last=i===all.length-1;
@@ -1420,7 +1421,7 @@ function list(){
   });
   patch($('list'),items);
   selUI();
-  if(view==='tasks'&&dayT(sel).length&&db&&!ro&&!keep.get('mh-lp-tip',false)){keep.put('mh-lp-tip',true);setTimeout(()=>toast('جديد: اضغط مطولًا على أي مهمة لتعديلها أو حذفها أو نقلها أو نسخها.',6500),900)}
+  if(view==='tasks'&&dayT(sel).length>1&&db&&!ro&&!keep.get('mh-drag-tip',false)){keep.put('mh-drag-tip',true);keep.put('mh-lp-tip',true);setTimeout(()=>toast('جديد: اضغط مطولًا على أي مهمة واسحبها: فوق مهمة أخرى لتتبادلا مكانيهما، أو فوق وقت فارغ أو يوم آخر لتنتقل إليه، أو إلى الشريط السفلي.',8000),900)}
   $('copyBtn').hidden=!dayT(sel).length||ro||!db;
   if(!scrolled&&live&&view==='tasks'&&tmode==='day'){const x=$('list').querySelector('.tk.now');scrolled=true;if(x){const rc=x.getBoundingClientRect();if(rc.top<0||rc.bottom>innerHeight-110)x.scrollIntoView({block:'center'})}}
 }
@@ -1980,7 +1981,7 @@ function weekView(){
       rows+='<li><button type="button" class="wt th-'+bgOf(t)+(done?' dn':'')+(missed?' ms':'')+'" data-go="'+esc(pageOf(t))+'" data-tid="'+esc(t.date+'|'+t.id)+'"><span class="wtm">'+esc(Number.isFinite(x)?hm12(x):(t.startText||''))+'</span><span class="wtt">'+esc(t.title)+'</span>'+(ic?'<span class="wst" role="img" aria-label="'+lab+'" title="'+lab+'"><svg class="ic"><use href="#'+ic+'"/></svg></span>':'')+'</button></li>';
     });
     const sum=[st.length?'أُنجز '+dn+' من '+st.length:'',ms>=60e3?hmS(ms)+' مذاكرة':''].filter(Boolean).join(' · ');
-    a+='<section class="wday'+(d===T?' today':'')+'"><header><b>'+esc(wday(d)+' '+dmon(d))+'</b>'+(d===T?'<span class="bdg">اليوم</span>':'')+(sum?'<small>'+esc(sum)+'</small>':'')+'</header>'
+    a+='<section class="wday'+(d===T?' today':'')+'" data-wdrop="'+d+'"><header><b>'+esc(wday(d)+' '+dmon(d))+'</b>'+(d===T?'<span class="bdg">اليوم</span>':'')+(sum?'<small>'+esc(sum)+'</small>':'')+'</header>'
       +(rows?'<ul class="wl">'+rows+'</ul>':'<p class="empty">لا توجد مهام في هذا اليوم.'+(ro||!db?'':'<button type="button" class="ghost" data-add="'+d+'">أضف مهمة</button>')+'</p>')+'</section>';
   }
   setH($('wDays'),a);
@@ -2892,9 +2893,10 @@ function prayWins(d){
     return ['fajr','dhuhr','asr','maghrib','isha'].map(k=>{const m=cairo(p[k]).min;return k==='dhuhr'&&fri?[m-15,m+50,k]:[m,m+(k==='maghrib'?20:25),k]})}
   catch(e){return []}
 }
-function busyOf(d){
+function busyOf(d,skip,noPray){
   const all=dayT(d).filter(t=>Number.isFinite(toMin(t.start)));
-  return all.map((t,i)=>[toMin(t.start),endOf(t,all[i+1])]).concat(prayWins(d).map(w=>[w[0],w[1]]));
+  const B=all.map((t,i)=>[toMin(t.start),endOf(t,all[i+1]),t.id]).filter(x=>!skip||!skip.includes(x[2])).map(x=>[x[0],x[1]]);
+  return noPray?B:B.concat(prayWins(d).map(w=>[w[0],w[1]]));
 }
 // the nearest free time in a day for a task of this length: from its own time on, then from the morning
 function findSlot(d,len,pref,minS){
@@ -3429,22 +3431,237 @@ $('tmB').addEventListener('change',e=>{
 });
 // ---------- press and hold (or right-click, or the menu key) ----------
 function lpCancel(){if(lp){clearTimeout(lp.t);lp.el.classList.remove('lpress');lp=null}}
+// ---------- hold a task and drag it (ideas from Structured, TickTick and Todoist) ----------
+// Hold half a second to lift a task. Let go where it was to open its menu. While it is lifted:
+//  over another task: they swap places · over free time: it takes that time · over a day: it moves there
+//  (stay over a day for a moment to open it, then drop on a task or in its free time)
+//  over the bar at the bottom: today / tomorrow, «المؤجلة», delete, cancel
+//  in «المؤجلة»: drop on one of the four boxes to change how important and urgent it is
+let drag=null;
+const DRAG_SRC='[data-tid],#laterV .ibm[data-ib]';
+const splitTid=x=>{const i=x.indexOf('|');return [x.slice(0,i),x.slice(i+1)]};
+const vib=ms=>{try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+const lenOf=t=>{const s=toMin(t.start),e=toMin(t.end);return Number.isFinite(s)&&Number.isFinite(e)&&e>s?e-s:60};
+// classes, trips and prayers keep their time: they are changed from their own menu
+const stuck=t=>t.kind==='prayer'||t.kind==='out';
+const slotOf=t=>({date:t.date,start:t.start||'',end:t.end||'',order:Number.isFinite(t.order)?t.order:(toMin(t.start)||0),startText:t.startText||'',endText:t.endText||''});
+function srcOf(el){
+  if(el.dataset.tid){const [d,id]=splitTid(el.dataset.tid),t=find(d,id);return t?{t,tid:el.dataset.tid}:null}
+  const it=inbox.find(z=>z.id===el.dataset.ib);return it?{it}:null;
+}
+function srcMenu(el,s){s=s||srcOf(el);if(!s)return;if(s.t)openTM(s.tid);else ibOpenSheet(s.it.id)}
 document.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  const el=e.target.closest('[data-tid]');if(!el||selMode)return;
+  const el=e.target.closest(DRAG_SRC);if(!el||selMode||drag)return;
   lpCancel();
-  lp={el,x:e.clientX,y:e.clientY,t:setTimeout(()=>{const tid=el.dataset.tid;el.classList.remove('lpress');lp=null;lpFired=Date.now();try{if(navigator.vibrate)navigator.vibrate(18)}catch(x){}openTM(tid)},480)};
+  lp={el,x:e.clientX,y:e.clientY,t:setTimeout(()=>liftNow(el),480)};
   el.classList.add('lpress');
 },{passive:true});
-document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lpCancel()},{passive:true});
-for(const n of ['pointerup','pointercancel'])document.addEventListener(n,lpCancel,{passive:true});
-document.addEventListener('scroll',lpCancel,{passive:true,capture:true});
-document.addEventListener('contextmenu',e=>{const el=e.target.closest('[data-tid]');if(!el)return;e.preventDefault();if(selMode||Date.now()-lpFired<900)return;lpCancel();lpFired=Date.now();openTM(el.dataset.tid)});
+function liftNow(el){
+  const L=lp;if(!L||L.el!==el)return;clearTimeout(L.t);lp=null;el.classList.remove('lpress');lpFired=Date.now();vib(18);
+  if(ro||!db){srcMenu(el);return}
+  liftStart(el,L.x,L.y);
+}
+function liftStart(el,x,y){
+  const src=srcOf(el);if(!src)return;
+  const r=el.getBoundingClientRect(),g=el.cloneNode(true);
+  g.removeAttribute('id');for(const z of g.querySelectorAll('[id]'))z.removeAttribute('id');
+  g.removeAttribute('data-tid');g.removeAttribute('data-ib');g.classList.remove('lpress','droptgt','dropno');g.classList.add('dragghost');g.setAttribute('aria-hidden','true');
+  g.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0;z-index:40;pointer-events:none';
+  document.body.appendChild(g);
+  const lab=document.createElement('div');lab.className='draglab';lab.setAttribute('role','status');lab.setAttribute('aria-live','polite');document.body.appendChild(lab);
+  el.classList.add('dragsrc');document.body.classList.add('dragging');
+  drag={el,g,lab,src,x0:x,y0:y,dx:x-r.left,dy:y-r.top,x,y,moved:false,tg:null,raf:0,dw:0};
+  dropBar();dragLabel();
+}
+// the bar of quick places to drop on
+function dropBar(){
+  let b=$('dropBar');if(!b){b=document.createElement('div');b.id='dropBar';document.body.appendChild(b)}
+  const T=today(),T1=addDays(T,1),T2=addDays(T,2),t=drag.src.t,dd=t?t.date:'';
+  const z=(k,ic,lb,cls)=>'<div class="dz'+(cls?' '+cls:'')+'" data-drop="'+k+'"><svg class="ic" aria-hidden="true"><use href="#'+ic+'"/></svg><span>'+lb+'</span></div>';
+  const ds=dd===T?[T1,T2]:dd===T1?[T,T2]:[T,T1],dl=d=>d===T?'اليوم':d===T1?'غدًا':'بعد غد';
+  setH(b,ds.map(d=>z('day:'+d,'i-moveday',dl(d))).join('')+(t?z('later','i-flag','المؤجلة'):z('pick','i-cal','يوم آخر…'))+z('del','i-trash','حذف','bad')+z('cancel','i-x','إلغاء'));
+  b.classList.add('on');
+}
+// what is under the finger
+function dropAt(x,y){
+  const u=document.elementFromPoint(x,y),S=drag.src;if(!u)return null;let e;
+  if(e=u.closest('#dropBar [data-drop]')){const v=e.dataset.drop;return v.startsWith('day:')?{el:e,k:'day',v:v.slice(4)}:{el:e,k:v}}
+  if(e=u.closest('#days button[data-day]'))return {el:e,k:'day',v:e.dataset.day,dwell:1};
+  if(e=u.closest('.modes [data-mode=later]'))return {el:e,k:'later'};
+  if(view==='tasks'&&tmode==='later'){
+    if(e=u.closest('#laterV .mxc[data-ibq]'))return {el:e,k:'pri',v:e.dataset.ibq};
+    if(e=u.closest('#laterV section.ibg'))return {el:e,k:'pri',v:e.id==='ibq-0'?'':e.id.slice(4)};
+    return null;
+  }
+  if(!S.t)return null;
+  if(e=u.closest('[data-tid]')){if(e.dataset.tid===S.tid)return null;const id=splitTid(e.dataset.tid)[1];if(id!=='plan'&&id!=='free')return {el:e,k:'task',v:e.dataset.tid}}
+  if(e=u.closest('#list li.tlg[data-gap]'))return {el:e,k:'gap',v:e.dataset.gap};
+  if(e=u.closest('#wDays section.wday[data-wdrop]'))return {el:e,k:'day',v:e.dataset.wdrop};
+  if(e=u.closest('#wMap .wrow[data-wday]'))return {el:e,k:'day',v:e.dataset.wday};
+  if(view==='tasks'&&tmode==='day'&&sel!==S.t.date&&(e=u.closest('#list')))return {el:e,k:'here',v:sel};
+  return null;
+}
+// where a task would land on another day (the same rule as «انقلها إلى»)
+function moveSlot(t,to){const s0=toMin(t.start);if(!Number.isFinite(s0))return null;const c=cairo(),mn=to===c.date?c.min+5:0;return findSlot(to,lenOf(t),Math.max(s0,mn),mn)}
+function ibSlot(it,d){const s=ibSuggest(d,it.len||60);return s?toMin(s):null}
+// free time: the finger chooses the time, in steps of a quarter of an hour, and prayer times are kept free
+function gapSlot(t,v,y,el){
+  const [d,g0,g1]=v.split(','),a=+g0,z=+g1,len=lenOf(t);
+  if(!(len<=z-a))return {d,len,a,z,s:null};
+  const r=el.getBoundingClientRect(),f=r.height?Math.min(1,Math.max(0,(y-r.top)/r.height)):0;
+  let s=Math.round((a+f*(z-a-len))/15)*15;if(s<a)s=Math.ceil(a/5)*5;if(s+len>z)s=Math.floor((z-len)/5)*5;if(s<a)s=a;
+  const P=prayWins(d),hit=w=>ovl(s,s+len,w[0],w[1]),w=P.find(hit);
+  if(w){const af=Math.ceil(w[1]/5)*5,bf=Math.floor((w[0]-len)/5)*5;if(af+len<=z&&!P.some(q=>ovl(af,af+len,q[0],q[1])))s=af;else if(bf>=a&&!P.some(q=>ovl(bf,bf+len,q[0],q[1])))s=bf}
+  return {d,len,a,z,s,pray:P.some(hit)};
+}
+function dropPlan(S,tg,y){
+  const t=S.t,it=S.it,no=(lab,tell)=>({ok:false,lab,tell}),pl=v=>v?priL(v):'بلا تصنيف';
+  if(tg.k==='cancel')return {ok:true,lab:'إلغاء — تبقى كما هي'};
+  if(tg.k==='del')return {ok:true,lab:'احذفها (ويمكنك التراجع)',go:()=>t?delTasks([t]):ibDel(it)};
+  if(it){
+    if(tg.k==='pick')return {ok:true,lab:'اختر لها يومًا وساعة',go:()=>ibOpenSheet(it.id,true)};
+    if(tg.k==='pri')return (it.pri||'')===tg.v?no('هي في هذا المربع'):{ok:true,lab:'← '+pl(tg.v),go:()=>ibSet(it.id,{pri:tg.v})};
+    if(tg.k==='day'){const s=ibSlot(it,tg.v);return s===null?no('لا يوجد وقت فارغ يكفيها '+dayLbl(tg.v),1):{ok:true,lab:'← '+dayLbl(tg.v)+' الساعة '+hm12(s),go:()=>ibPlace(it,tg.v,s)}}
+    return no('');
+  }
+  if(!t||t.id==='plan'||t.id==='free')return no('');
+  if(tg.k==='pri')return (t.pri||'')===tg.v?no('هي في هذا المربع'):{ok:true,lab:'← '+pl(tg.v),go:()=>put('tasks/'+t.id,r=>r.update({pri:tg.v}))};
+  if(stuck(t))return no('المحاضرات والمشاوير والصلاة مواعيدها ثابتة، فغيّرها من قائمتها',1);
+  if(tg.k==='later')return {ok:true,lab:'← المؤجلة (بلا موعد)',go:()=>toLater(t)};
+  if(tg.k==='day'||tg.k==='here'){
+    const d=tg.v;if(d===t.date)return no(tg.dwell?'يومها':'');
+    const s=moveSlot(t,d);return {ok:true,lab:'← '+dayLbl(d)+(s!==null?' الساعة '+hm12(s):''),go:()=>dropMove(t,d)};
+  }
+  if(tg.k==='task'){
+    const [bd,bid]=splitTid(tg.v),b=find(bd,bid);
+    if(!b||b.id==='plan'||b.id==='free')return no('');
+    if(stuck(b))return no('«'+b.title+'» موعدها ثابت',1);
+    return {ok:true,lab:'⇄ تبادل مع «'+b.title+'»',go:()=>swapTasks(t,b)};
+  }
+  if(tg.k==='gap'){
+    const G=gapSlot(t,tg.v,y,tg.el);
+    if(G.s===null)return no('الوقت الفارغ هنا '+dur((G.z-G.a)*60e3)+' فقط، والمهمة '+dur(G.len*60e3),1);
+    if(G.d===t.date&&G.s===toMin(t.start))return no('هذا وقتها');
+    return {ok:true,lab:'⏱ '+hm12(G.s)+' – '+hm12(G.s+G.len)+(G.pray?' (وقت صلاة)':''),go:()=>dropTime(t,G.d,G.s)};
+  }
+  return no('');
+}
+function dragLabel(){
+  const L=drag.lab,p=drag.tg&&drag.tg.p,S=drag.src;
+  const s=p&&p.lab?p.lab:drag.moved?(S.it?'اسحبها إلى يوم أو إلى مربع أولوية':'فوق مهمة لتتبادلا، أو وقت فارغ، أو يوم'):(S.it?'حرّكها لتنقلها، أو اتركها لتفتحها':'حرّكها لتنقلها، أو اتركها لتظهر خياراتها');
+  if(L._s!==s){L._s=s;L.textContent=s}
+  L.classList.toggle('ok',!!(p&&p.ok));L.classList.toggle('no',!!(p&&!p.ok&&p.lab));
+  L.style.left=Math.min(innerWidth-24,Math.max(24,drag.x))+'px';L.style.top=Math.max(6,drag.y-drag.dy-44)+'px';
+}
+function dragAim(x,y){
+  const tg=dropAt(x,y),old=drag.tg,changed=!tg!==!old||(tg&&(tg.el!==old.el||tg.k!==old.k||tg.v!==old.v));
+  if(changed){
+    if(old)old.el.classList.remove('droptgt','dropno');
+    clearTimeout(drag.dw);drag.dw=0;drag.tg=tg;
+    if(tg&&tg.dwell&&tg.v!==sel&&view==='tasks'&&tmode==='day')drag.dw=setTimeout(dwellDay,650);
+  }
+  if(tg&&(changed||tg.k==='gap')){const p=dropPlan(drag.src,tg,y);tg.p=p;tg.el.classList.toggle('droptgt',!!p.ok);tg.el.classList.toggle('dropno',!p.ok&&!!p.lab);if(changed&&p.ok)vib(8)}
+  dragLabel();
+}
+function dragMove(x,y){
+  if(!drag)return;drag.x=x;drag.y=y;
+  if(!drag.moved){if(Math.hypot(x-drag.x0,y-drag.y0)<12)return;drag.moved=true;document.body.classList.add('dmoved')}
+  drag.g.style.left=(x-drag.dx)+'px';drag.g.style.top=(y-drag.dy)+'px';
+  dragAim(x,y);
+  if(!drag.raf)drag.raf=requestAnimationFrame(dragScroll);
+}
+// near the top or just above the bar, the page scrolls by itself
+function dragScroll(){
+  if(!drag)return;drag.raf=0;
+  const y=drag.y,b=$('dropBar'),bt=b&&b.classList.contains('on')?b.getBoundingClientRect().top:innerHeight;
+  let v=0;if(y<90)v=-Math.ceil((90-y)/5);else if(y>bt-80&&y<bt)v=Math.ceil((y-(bt-80))/5);
+  if(v){const s0=scrollY;scrollBy(0,v);if(scrollY!==s0)dragAim(drag.x,drag.y);drag.raf=requestAnimationFrame(dragScroll)}
+}
+// staying over a day opens it, so the task can be dropped on one of its tasks or in its free time
+function dwellDay(){
+  const tg=drag&&drag.tg;if(!tg||!tg.dwell||tg.v===sel)return;
+  sel=tg.v;picked=true;render.ok=1;try{render()}finally{render.ok=0}
+  vib(12);tg.el.classList.remove('droptgt','dropno');drag.tg=null;dragAim(drag.x,drag.y);
+}
+async function dragEnd(cancel){
+  if(!drag)return;const d=drag;drag=null;
+  clearTimeout(d.dw);cancelAnimationFrame(d.raf);
+  d.g.remove();d.lab.remove();d.el.classList.remove('dragsrc');document.body.classList.remove('dragging','dmoved');
+  if(d.tg)d.tg.el.classList.remove('droptgt','dropno');
+  const b=$('dropBar');if(b)b.classList.remove('on');
+  lpFired=Date.now();
+  if(render.pend){render.pend=0;render()}
+  if(cancel)return;
+  if(!d.moved){srcMenu(d.el,d.src);return}
+  const p=d.tg&&d.tg.p;
+  if(!p||!p.ok){if(p&&p.tell)toast(p.lab);return}
+  if(!p.go)return;
+  try{await p.go()}catch(e){toast('تعذّر ذلك، حاول مرة أخرى.')}
+}
+async function dropMove(t,to){
+  const from=slotOf(t);
+  if(await moveSmart(t,to)){const x=find(to,t.id);snack('نُقلت «'+t.title+'» إلى '+dayLbl(to)+(x&&x.start?' الساعة '+hm12(toMin(x.start)):'')+'.','تراجع',()=>put('tasks/'+t.id,r=>r.update(from)))}
+}
+async function dropTime(t,d,s){
+  const from=slotOf(t),up={date:d,start:hmOf(s),order:s,startText:'',endText:''};
+  if(Number.isFinite(toMin(t.end)))up.end=hmOf(s+lenOf(t));
+  if(d!==t.date){up.tEnd=0;up.tLast=0}
+  if(await put('tasks/'+t.id,r=>r.update(up))){buzz();snack('«'+t.title+'» صارت '+(d!==t.date?wday(d)+' ':'')+'الساعة '+hm12(s)+'.','تراجع',()=>put('tasks/'+t.id,r=>r.update(from)))}
+}
+// swapping: on the same day each keeps its own length (the later one moves up to where the earlier began,
+// the earlier one ends where the later ended); if that would run into another task, they take each other's exact times
+function swapCalc(a,b){
+  const A=slotOf(a),B=slotOf(b),sa=toMin(a.start),ea=toMin(a.end),sb=toMin(b.start),eb=toMin(b.end);
+  const ex={ua:Object.assign({},B),ub:Object.assign({},A)};
+  if(a.date!==b.date){Object.assign(ex.ua,{tEnd:0,tLast:0});Object.assign(ex.ub,{tEnd:0,tLast:0});return ex}
+  if(![sa,ea,sb,eb].every(Number.isFinite)||ea<=sa||eb<=sb||ea-sa===eb-sb||ovl(sa,ea,sb,eb))return ex;
+  const la=ea-sa,lb=eb-sb,lo=Math.min(sa,sb),hi=sa<sb?eb:ea;
+  const na=sa<sb?[hi-la,hi]:[lo,lo+la],nb=sa<sb?[lo,lo+lb]:[hi-lb,hi];
+  const busy=busyOf(a.date,[a.id,b.id],true);
+  if([na,nb].some(([s,e])=>busy.some(([x,y])=>ovl(s,e,x,y))))return ex;
+  const mk=([s,e])=>({date:a.date,start:hmOf(s),end:hmOf(e),order:s,startText:'',endText:''});
+  return {ua:mk(na),ub:mk(nb)};
+}
+async function swapTasks(a,b){
+  if(!db||ro||a.id===b.id)return;
+  const P=swapCalc(a,b),A=slotOf(a),B=slotOf(b);
+  if(!(await put('tasks/'+a.id,r=>r.update(P.ua))))return;
+  await put('tasks/'+b.id,r=>r.update(P.ub));buzz();
+  const at=(t,u)=>'«'+t.title+'» '+(u.date!==t.date?wday(u.date)+' ':'')+(Number.isFinite(toMin(u.start))?hm12(toMin(u.start)):'');
+  snack('تبادلتا: '+at(b,P.ub)+'، و'+at(a,P.ua)+'.','تراجع',async()=>{await put('tasks/'+a.id,r=>r.update(A));await put('tasks/'+b.id,r=>r.update(B))});
+}
+// a «later» task dropped on a day gets the first free time that fits it
+async function ibPlace(it,d,s){
+  const len=it.len||60,e=Math.min(1439,s+len),kind=['study','prayer','out','break','free'].includes(it.kind)?it.kind:'study';
+  const o={date:d,start:hmOf(s),end:hmOf(e),order:s,title:it.title,kind,bg:it.bg||KIND_BG[kind]||'emerald',remind:it.remind!==false,items:Array.isArray(it.items)?it.items:[],links:Array.isArray(it.links)?it.links:[],by:'page',created:new Date().toISOString()};
+  if(it.subject)o.subject=it.subject;if(it.pri)o.pri=it.pri;
+  const id=db.collection('tasks').doc().id,saved=Object.assign({},it);delete saved.id;
+  if(!(await put('tasks/'+id,r=>r.set(o))))return;
+  await put('inbox/'+it.id,r=>r.delete());buzz();
+  snack('جُدولت «'+it.title+'» '+dayLbl(d)+' الساعة '+hm12(s)+'.','تراجع',async()=>{await put('inbox/'+it.id,r=>r.set(saved));await put('tasks/'+id,r=>r.delete())});
+}
+async function ibDel(it){const saved=Object.assign({},it);delete saved.id;if(await put('inbox/'+it.id,r=>r.delete()))snack('حُذفت «'+it.title+'».','تراجع',()=>put('inbox/'+it.id,r=>r.set(saved)))}
+document.addEventListener('pointermove',e=>{if(drag){if(e.pointerType!=='touch')dragMove(e.clientX,e.clientY);return}if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lpCancel()},{passive:true});
+document.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();const t=e.touches[0];if(t)dragMove(t.clientX,t.clientY)},{passive:false});
+document.addEventListener('pointerup',e=>{lpCancel();if(drag&&e.pointerType!=='touch')dragEnd(false)},{passive:true});
+document.addEventListener('pointercancel',e=>{lpCancel();if(drag&&e.pointerType!=='touch')dragEnd(true)},{passive:true});
+document.addEventListener('touchend',e=>{if(drag&&!e.touches.length)dragEnd(false)},{passive:true});
+document.addEventListener('touchcancel',()=>{if(drag)dragEnd(true)},{passive:true});
+document.addEventListener('scroll',()=>{if(!drag)lpCancel()},{passive:true,capture:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag){e.stopImmediatePropagation();dragEnd(true)}},true);
+// a long press may also arrive as a context menu (and a right click on a computer opens the menu)
+document.addEventListener('contextmenu',e=>{
+  const el=e.target.closest(DRAG_SRC);if(!el)return;e.preventDefault();
+  if(drag||selMode||Date.now()-lpFired<900)return;
+  if(lp&&lp.el===el){liftNow(el);return}
+  lpCancel();lpFired=Date.now();srcMenu(el);
+});
 // a press that opened the menu is not also a tap; while choosing, a tap chooses
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-tid]');if(!el)return;
+  const el=e.target.closest(DRAG_SRC);if(!el)return;
   if(Date.now()-lpFired<700){e.preventDefault();e.stopImmediatePropagation();return}
-  if(selMode&&el.closest('#list')){e.preventDefault();e.stopImmediatePropagation();const id=el.dataset.tid.split('|').slice(1).join('|');if(selIds.has(id))selIds.delete(id);else selIds.add(id);buzz();selUI()}
+  if(selMode&&el.dataset.tid&&el.closest('#list')){e.preventDefault();e.stopImmediatePropagation();const id=el.dataset.tid.split('|').slice(1).join('|');if(selIds.has(id))selIds.delete(id);else selIds.add(id);buzz();selUI()}
 },true);
 // ---------- choosing several tasks ----------
 const selCan=t=>t&&t.id!=='plan'&&t.id!=='free';
@@ -3613,8 +3830,6 @@ $('ibF').addEventListener('submit',async e=>{
   const sj=SJ().find(x=>x[4].some(w=>(' '+title.toLowerCase()+' ').includes(w)));if(sj)it.subject=sj[1];
   if(await put('inbox/'+db.collection('inbox').doc().id,r=>r.set(it))){i.value='';toast('أُضيفت إلى المؤجلة'+(ibAddPri?' · '+priL(ibAddPri):'')+'.')}
 });
-// a long press on a «later» task opens it too
-document.addEventListener('contextmenu',e=>{const b=e.target.closest('#laterV [data-ib]');if(!b)return;e.preventDefault();ibOpenSheet(b.dataset.ib)});
 
 // ---------- the bottom bar ----------
 const TABS=[['home','الرئيسية','i-home'],['tasks','المهام','i-list'],['subjects','المواد','i-cap'],['prayer','الصلاة','i-mosque'],['settings','الإعدادات','i-gear']];
@@ -3731,7 +3946,7 @@ const AI_GUIDE=[
   [/(اضيف|اضافه|ازاي اعمل|اعمل|انشئ).*(مهمه|مهام|تاسك)|مهمه جديده/,'**إضافة مهمة:** افتح صفحة «المهام» واضغط زر **+** في الأسفل. اكتب اسم المهمة، واختر اليوم والوقت ونوعها، وفعّل «ذكّرني» ليرنّ المنبّه في موعدها.\n\nومع المساعد الذكي يمكنك أن تطلبها بالكلام، مثل: «أضف مذاكرة Calculus غدًا 7 مساءً».',[['tasks','المهام']]],
   [/ماده|مواد|كورس|subject/,'**المواد:** من «الإعدادات» ثم «المواد» اضغط «أضف مادة» واكتب اسمها وكودها. ولكل مادة: عدد محاضراتها، ورابط موادها على Drive، وكود Classroom.\n\nوفي صفحة «المواد» ترى نسبة ما أنجزته في كل مادة. تُحسب من مهام المذاكرة التي في اسمها «Lecture» ورقمها، مثل: Calculus — Lecture 5.',[['subjects','المواد'],['settings','الإعدادات']]],
   [/جدول|محاضر|سكشن|تيوتوريال|tutorial|lecture|مواصلات|الجامعه|الكليه/,'**الجدول الأسبوعي:** من «الإعدادات» ثم «الجدول الأسبوعي» اضغط «أضف موعدًا يتكرر كل أسبوع»، واختر الأيام والوقت ونوعه: محاضرة أو مواصلات أو غيرها. تُضاف مواعيد الأسبوعين القادمين إلى المهام وحدها.',[['settings','الإعدادات']]],
-  [/(احذف|حذف|امسح|اعدل|تعديل|عدل|انقل|نقل|انسخ|نسخ).*(مهمه|مهام)|ضغط مطول|ضغطه مطوله/,'**تعديل المهمة أو حذفها:** في صفحة «المهام» اضغط ضغطة مطوّلة على المهمة، فتظهر قائمة فيها: تعديل، وأنجزتها، وابدأ، ومشاركة، وحذف (وبعده زر «تراجع»)، وتأخيرها 15 دقيقة أو 30 أو ساعة، ونقلها أو نسخها إلى الغد أو بعد أسبوع أو أي يوم، وتغيير لونها، وتشغيل منبّهها أو إيقافه، وتكرارها كل أسبوع، وإضافتها إلى تقويم Google، و«تحديد عدة مهام» لتنقلها أو تنجزها أو تحذفها معًا.',[['tasks','المهام']]],
+  [/(احذف|حذف|امسح|اعدل|تعديل|عدل|انقل|نقل|انسخ|نسخ|اسحب|سحب|ابدل|بدل|تبديل).*(مهمه|مهام)|ضغط مطول|ضغطه مطوله|اسحب|سحب المهم/,'**تعديل المهمة أو نقلها أو حذفها:** في صفحة «المهام» اضغط ضغطة مطوّلة على المهمة واتركها، فتظهر قائمة فيها: تعديل، وأنجزتها، وابدأ، ومشاركة، وحذف (وبعده زر «تراجع»)، وتأخيرها 15 دقيقة أو 30 أو ساعة، ونقلها أو نسخها إلى الغد أو بعد أسبوع أو أي يوم، وتغيير لونها، وتشغيل منبّهها أو إيقافه، وتكرارها كل أسبوع، وإضافتها إلى تقويم Google، و«تحديد عدة مهام» لتنقلها أو تنجزها أو تحذفها معًا. **وللسحب:** اضغط مطولًا حتى ترتفع المهمة ثم اسحبها دون أن ترفع إصبعك: فوق مهمة أخرى فتتبادلان مكانيهما، أو فوق «وقت فراغ» فتأخذ الساعة التي تظهر فوقها، أو فوق يوم في أعلى الصفحة فتنتقل إليه (وإن بقيت فوقه لحظة يُفتح لتختار مهمة أو وقتًا فيه)، أو إلى الشريط الذي يظهر أسفل الشاشة: اليوم أو غدًا أو «المؤجلة» أو حذف أو إلغاء. وفي «المؤجلة» اسحب المهمة إلى أحد المربعات الأربعة لتغيّر أولويتها. وبعد كل نقل يظهر زر «تراجع». المحاضرات والمشاوير والصلاة مواعيدها ثابتة فلا تُسحب.',[['tasks','المهام']]],
   [/مؤجل|موجل|بلا موعد|من غير ميعاد|مالهاش ميعاد|اولوي|مصفوف|ايزنهاور|عاجل|مستعجل/,'**المؤجلة والأولويات:** في صفحة «المهام» تبويب «المؤجلة» لمهام بلا يوم: اكتب المهمة واختر أولويتها، ثم اضغط «موعد» متى شئت فتختار اليوم والساعة (ويقترح الموقع أقرب وقت فارغ). والأولويات أربع: **مهم وعاجل** (افعلها أولًا)، و**مهم وغير عاجل** (خطّط لها)، و**عاجل وغير مهم** (أنجزها بسرعة)، و**غير مهم وغير عاجل** (لاحقًا). وعند إضافة مهمة جديدة اختر في «اليوم»: بلا موعد.',[['tasks','المهام']]],
   [/تاخرت|متاخر|اتاخرت|تاخير/,'**تأخرت؟** في صفحة «المهام» (اليوم) اضغط «تأخرت؟» واختر كم تأخرت، فتتأخر كل المهام القادمة معًا. المحاضرات والمواصلات تبقى في وقتها، ولا توضع مذاكرة في وقت الصلاة. وما لا يتّسع له اليوم يمكن نقله إلى الغد.',[['tasks','المهام']]],
   [/نهايه اليوم|اخر اليوم|حصيله|ما خلصتش|لم اكمل|انقل.*بكره/,'**نهاية اليوم:** في صفحة «المهام» اضغط «نهاية اليوم»، أو انتظر تنبيه الساعة 9 مساءً. ترى ما أنجزته، وما لم يكتمل تنقله إلى الغد بزرّ، فيوضع في أقرب وقت فارغ بعيدًا عن المحاضرات والصلاة.',[['tasks','المهام']]],
@@ -4317,6 +4532,30 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .ibsc .two{margin:6px 0}
 .ibsc select,.ibsc input[type=time]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .ibsc .wide{margin-top:10px}
+/* ---------- dragging a task ---------- */
+[data-tid],#laterV .ibm{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
+body.dragging #fab,body.dragging #aiFab{visibility:hidden}
+.dragghost{box-shadow:0 18px 40px rgba(0,0,0,.38);transform:scale(1.03) rotate(-1.2deg);opacity:.96;transition:none}
+.dragsrc{opacity:.3}
+.droptgt{outline:3px dashed var(--acc);outline-offset:2px}
+.dropno{outline:2px dashed var(--red);outline-offset:2px}
+#list.droptgt{outline:none;border-radius:16px;background:color-mix(in srgb,var(--acc) 9%,transparent)}
+#list li.tlg.droptgt{outline-offset:-3px;border-radius:12px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+#days button.droptgt,.modes button.droptgt,#wMap .wrow.droptgt{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.draglab{position:fixed;top:0;left:50%;z-index:41;transform:translateX(-50%);max-width:min(92vw,440px);padding:7px 15px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 22px rgba(0,0,0,.3);pointer-events:none}
+.draglab.ok{background:var(--acc);color:var(--paper)}
+.draglab.no{background:var(--red);color:#fff}
+#dropBar{position:fixed;z-index:39;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;display:flex;gap:6px;padding:6px;border-radius:20px;background:color-mix(in srgb,var(--paper) 95%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.28);transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none;transition:transform .22s var(--ease),opacity .18s}
+#dropBar.on{transform:none;opacity:1;pointer-events:auto}
+#dropBar .dz{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--ink);text-align:center;transition:transform .12s,background .12s}
+#dropBar .dz .ic{width:21px;height:21px}
+#dropBar .dz span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dropBar .dz.bad{color:var(--red)}
+#dropBar .dz.droptgt{outline:none;background:var(--acc);color:var(--paper);transform:scale(1.07)}
+#dropBar .dz.bad.droptgt{background:var(--red);color:#fff}
+#dropBar .dz.dropno{outline:none;opacity:.45}
+@media (prefers-reduced-motion:reduce){#dropBar,#dropBar .dz{transition:none}}
 </style>
 </body>
 </html>
