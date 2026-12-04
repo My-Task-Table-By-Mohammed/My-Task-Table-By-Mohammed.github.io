@@ -677,6 +677,12 @@ button:disabled{cursor:default;opacity:.4}
 .aul .ic{fill:none}
 .aul.o{min-height:42px;padding:0 16px;background:transparent;color:var(--acc)}
 .aus{display:flex;gap:8px}
+.ytw{position:relative;width:100%;height:clamp(200px,52vw,280px);margin:8px 0 2px;border-radius:16px;overflow:hidden;background:#000}
+.ytw[hidden]{display:none}
+.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytl{max-height:300px;overflow-y:auto;padding-inline-end:2px}
+.aux summary{cursor:pointer;font-weight:700;color:var(--acc);padding:8px 0}
+.aux[open]{display:grid;gap:8px}
 .aus input{flex:1}
 .aufs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .auf{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
@@ -702,6 +708,7 @@ button:disabled{cursor:default;opacity:.4}
   <div class="fct"><button type="button" class="x" id="focX" aria-label="الخروج من وضع التركيز"><svg class="ic"><use href="#i-x"/></svg></button><div class="fsnd" id="focSnd"></div></div>
   <section class="aup" id="focAud" hidden aria-label="الصوت أثناء التركيز">
     <div class="aut" role="tablist" aria-label="نوع الصوت"><button type="button" role="tab" data-at="amb" aria-controls="audB">أصوات هادئة</button><button type="button" role="tab" data-at="quran" aria-controls="audB">القرآن الكريم</button><button type="button" role="tab" data-at="nash" aria-controls="audB">أناشيد</button><button type="button" role="tab" data-at="mine" aria-controls="audB">من جهازي</button></div>
+    <div class="ytw" id="ytWrap" hidden><div id="ytBox"></div></div>
     <div class="aub" id="audB" role="tabpanel"></div>
     <div class="auv"><label for="audVol">مستوى الصوت</label><input type="range" id="audVol" min="0" max="100" step="5"><button type="button" class="audk" data-aud="close">تم</button></div>
     <input type="file" id="audFile" class="aufi" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" multiple tabindex="-1" aria-hidden="true">
@@ -1026,7 +1033,7 @@ function alarm(times,say){
 }
 function ring(s){
   if(ringOpen){pend.push(s);return}
-  try{if(!au.paused&&!fadeT)auPause()}catch(e){}
+  try{if(!au.paused&&!fadeT)auPause()}catch(e){}ytPause();
   const t=s.tid?find(s.d,s.tid):null;
   let time=hm12(cairo().min),h='',b='',say='',bt=[];
   if(s.type==='task'){
@@ -1313,7 +1320,7 @@ const QURRA=[['juhani','عبد الله الجهني','abdullah-juhani'],['qaraf
 const FEAT=[['yasser',55],['juhani',13],['nufais',56],['qarafi',19],['sobhi',18],['hazza',12],['maher',67],['abkar',36],['qatami',25],['minsh',20],['salimi',50]];
 const NASH=[['أناشيد هادئة',[['طال ليلي'],['المشتاق'],['إن لا إله سواك']]],['أناشيد رفع الهمة',[['بقدر الكد تكتسب المعالي'],['تعلّم فليس المرء يولد عالمًا','تعلم فليس المرء يولد عالما'],['على قدر أهل العزم','على قدر أهل العزم تأتي العزائم'],['أناشيد عن الهمة والنجاح','',1],['أناشيد تحفيزية للمذاكرة','',1]]]];
 const nashURL=([t,q,g])=>ytURL((g?'':'أنشودة ')+(q||t)+' بدون موسيقى');
-const SL={off:'بلا صوت',rain:'مطر',waves:'أمواج',calm:'هدوء',quran:'تلاوة',mine:'من جهازي'};
+const SL={off:'بلا صوت',rain:'مطر',waves:'أمواج',calm:'هدوء',quran:'تلاوة',mine:'من جهازي',nash:'أنشودة'};
 const ALL114=Array.from({length:114},(_,i)=>i+1);
 const qOf=k=>QURRA.find(x=>x[0]===k)||QURRA[0];
 const qList=q=>q[3]?q[3].split(',').flatMap(p=>{const[a,b]=p.split('-').map(Number);return b?Array.from({length:b-a+1},(_,i)=>a+i):[a]}):ALL114;
@@ -1339,7 +1346,7 @@ const idb=(()=>{let p=null;
 function mineLoad(){idb.all().then(a=>{mine=(a||[]).filter(x=>x&&x.blob&&x.id).sort((x,y)=>x.added-y.added).concat(mine.filter(x=>!(a||[]).some(y=>y&&y.id===x.id)));audUI();nowUI()}).catch(()=>{mineOK=false;audUI()})}
 function stopFade(){clearInterval(fadeT);fadeT=0}
 function auSrc(cur,url,t){stopFade();auCur=cur;au.volume=aud.vol/100;au.src=url;if(t>0){const f=()=>{au.removeEventListener('loadedmetadata',f);try{au.currentTime=t}catch(e){}};au.addEventListener('loadedmetadata',f)}}
-function auPlay(){if(!auCur)return;stopFade();au.volume=aud.vol/100;try{const p=au.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')toast('اضغط زر التشغيل لبدء الصوت.')})}catch(e){}medMeta()}
+function auPlay(){if(!auCur)return;ytPause();stopFade();au.volume=aud.vol/100;try{const p=au.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')toast('اضغط زر التشغيل لبدء الصوت.')})}catch(e){}medMeta()}
 function auPause(){stopFade();if(!au.paused)try{au.pause()}catch(e){}au.volume=aud.vol/100;savePos()}
 function auFade(ms){stopFade();if(au.paused)return;const v0=au.volume,t0=Date.now();fadeT=setInterval(()=>{const k=1-(Date.now()-t0)/ms;if(k<=0){stopFade();try{au.pause()}catch(e){}au.volume=aud.vol/100;savePos()}else au.volume=Math.max(0,v0*k)},150)}
 function savePos(){
@@ -1370,6 +1377,117 @@ function auSkip(dir){
   else{if(!mine.length)return;const i=mine.findIndex(x=>x.id===auCur.id);aud.mi=mine[(i+dir+mine.length)%mine.length].id;aud.mpos=null;foc.snd='mine'}
   saveAud();saveFoc();auCur=null;auStart();audUI();
 }
+// ---------- nasheeds inside the site: YouTube's own player (IFrame API) ----------
+const NPL='PL6Enu79G7734Sv6upGsTbbzgfDsVGCFw3';   // «أناشيد مؤثرة بدون إيقاع», the list the user sent
+let yt=null,ytReady=false,ytLoaded='',ytFadeT=0,ytWant=null,nashMine=[],nashOpen=false,ytFetching=false;
+const ytT=keep.get('mh-ytt',{}),ytL=keep.get('mh-ytl',{});
+const ytLists=()=>[{k:'l',id:NPL,t:'أناشيد مؤثرة بدون إيقاع'}].concat(nashMine.filter(x=>x.k==='l'&&x.id!==NPL));
+const ytOK=()=>yt&&ytReady&&typeof yt.getPlayerState==='function';
+const ytPlaying=()=>{try{return ytOK()&&yt.getPlayerState()===1}catch(e){return false}};
+const ytNowId=()=>{try{return ytOK()&&yt.getVideoData?(yt.getVideoData().video_id||''):''}catch(e){return ''}};
+function ytApi(cb){
+  if(window.YT&&YT.Player)return cb();
+  (window.__ytq=window.__ytq||[]).push(cb);
+  if(window.__ytl)return;window.__ytl=1;
+  const prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{if(prev)try{prev()}catch(e){}(window.__ytq||[]).splice(0).forEach(f=>{try{f()}catch(e){}})};
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';
+  sc.onerror=()=>{window.__ytl=0;toast('تعذّر تحميل مشغّل الأناشيد، تأكد من اتصال الإنترنت.',5000)};
+  document.head.appendChild(sc);
+}
+function ytMake(){
+  if(yt)return;
+  ytApi(()=>{
+    if(yt)return;
+    ytLoaded=aud.ypl||NPL;
+    yt=new YT.Player('ytBox',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',
+      playerVars:{playsinline:1,rel:0,modestbranding:1,listType:'playlist',list:ytLoaded},
+      events:{
+        onReady:()=>{ytReady=true;try{yt.setVolume(aud.vol)}catch(e){}ytGrab();if(ytWant){const w=ytWant;ytWant=null;ytGo(w)}audUI()},
+        onStateChange:ytState,
+        onError:()=>toast('تعذّر تشغيل هذه الأنشودة، جرّب غيرها.',4000)}});
+  });
+}
+function ytGrab(){
+  if(!ytOK()||!ytLoaded||ytLoaded.startsWith('v:'))return;
+  let ids=null;try{ids=yt.getPlaylist()}catch(e){}
+  if(!Array.isArray(ids)||!ids.length)return;
+  if((ytL[ytLoaded]||[]).join()!==ids.join()){ytL[ytLoaded]=ids;keep.put('mh-ytl',ytL);audUI()}
+  ytTitles(ids);
+}
+// names of the nasheeds, one request each, kept on this device
+async function ytTitle(id){
+  for(const u of ['https://noembed.com/embed?url=','https://www.youtube.com/oembed?format=json&url=']){
+    try{const r=await fetch(u+encodeURIComponent('https://www.youtube.com/watch?v='+id));if(!r.ok)continue;const j=await r.json();if(j&&j.title)return String(j.title).slice(0,120)}catch(e){}
+  }
+  return '';
+}
+async function ytTitles(ids){
+  if(ytFetching)return;ytFetching=true;
+  try{
+    const need=ids.filter(id=>!ytT[id]);
+    for(let i=0;i<need.length;i+=4){
+      const got=await Promise.all(need.slice(i,i+4).map(ytTitle));
+      got.forEach((t,k)=>{if(t)ytT[need[i+k]]=t});
+      keep.put('mh-ytt',ytT);audUI();nowUI();
+    }
+  }finally{ytFetching=false}
+}
+function ytState(e){
+  const st=e&&e.data;
+  if(st===1){ // playing: nothing else plays with it
+    stopYtFade();try{yt.setVolume(aud.vol)}catch(x){}
+    try{if(!au.paused)auPause()}catch(x){}ambStop();
+    if(foc.snd!=='nash'){foc.snd='nash';saveFoc();focRender()}
+    try{const d=yt.getVideoData();if(d&&d.video_id&&d.title&&ytT[d.video_id]!==d.title){ytT[d.video_id]=d.title;keep.put('mh-ytt',ytT)}}catch(x){}
+  }
+  if(st===1||st===5||st===-1)ytGrab();
+  nowUI();audUI();
+}
+function ytGo(w){
+  if(!ytReady){ytWant=w;ytMake();return}
+  stopYtFade();try{if(!au.paused)auPause()}catch(e){}ambStop();
+  try{
+    yt.setVolume(aud.vol);
+    if(w.v){yt.loadVideoById(w.v);ytLoaded='v:'+w.v}
+    else{yt.loadPlaylist({list:w.list,listType:'playlist',index:w.i||0});ytLoaded=w.list}
+  }catch(e){toast('تعذّر تشغيل الأنشودة.');return}
+  foc.snd='nash';saveFoc();
+}
+function stopYtFade(){clearInterval(ytFadeT);ytFadeT=0}
+function ytPause(){stopYtFade();if(ytPlaying())try{yt.pauseVideo()}catch(e){}try{if(ytOK())yt.setVolume(aud.vol)}catch(e){}}
+function ytFade(ms){
+  stopYtFade();if(!ytPlaying())return;
+  const t0=Date.now();
+  ytFadeT=setInterval(()=>{const k=1-(Date.now()-t0)/ms;try{if(k<=0){stopYtFade();yt.pauseVideo();yt.setVolume(aud.vol)}else yt.setVolume(Math.round(aud.vol*k))}catch(e){stopYtFade()}},150);
+}
+function ytResume(){
+  if(ytOK()&&ytNowId()){stopYtFade();try{yt.setVolume(aud.vol);yt.playVideo()}catch(e){}return}
+  ytGo({list:aud.ypl||NPL,i:0});
+}
+function ytAddParse(u){
+  u=String(u||'').trim();
+  const l=/[?&]list=([A-Za-z0-9_-]{10,64})/.exec(u);
+  const v=/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/.exec(u);
+  if(l&&!v)return {k:'l',id:l[1]};
+  if(v)return {k:'v',id:v[1]};
+  if(l)return {k:'l',id:l[1]};
+  return null;
+}
+async function ytAdd(){
+  const inp=$('ytAdd'),it=ytAddParse(inp&&inp.value);
+  if(!it){toast('الصق رابط أنشودة أو قائمة من يوتيوب.');return}
+  if(!db||ro){toast('تعذّر الحفظ الآن.');return}
+  if(it.id===NPL||nashMine.some(x=>x.id===it.id)){toast('هذه موجودة في القائمة.');if(inp)inp.value='';return}
+  toast('جارٍ الإضافة…');
+  it.t=it.k==='v'?(await ytTitle(it.id)||'أنشودة'):'قائمة أناشيد '+(nashMine.filter(x=>x.k==='l').length+2);
+  if(it.k==='v')ytT[it.id]=it.t,keep.put('mh-ytt',ytT);
+  if(await put('settings/nash',r=>r.set({items:[it].concat(nashMine).slice(0,80)}))){
+    if(inp)inp.value='';
+    if(it.k==='l'){aud.ypl=it.id;saveAud()}
+    audUI();toast('أُضيفت: '+it.t);
+  }
+}
 function auDrop(){auCur=null;stopFade();try{au.pause();au.removeAttribute('src');au.load()}catch(e){}}
 au.addEventListener('ended',()=>{
   if(!auCur)return;
@@ -1394,7 +1512,9 @@ try{const ms=navigator.mediaSession;if(ms){ms.setActionHandler('play',()=>auPlay
 function nowUI(){
   const el=$('audNow');if(!el)return;
   let h='';
-  if(auCur){const t=auCur.kind==='quran'?'سورة '+SUWAR[auCur.s-1]+' · '+qOf(auCur.q)[1]:auCur.name,p=au.paused;
+  if(foc.snd==='nash'&&ytOK()&&ytNowId()){const id=ytNowId(),p=!ytPlaying(),i=ytLoaded.startsWith('v:')?-1:(()=>{try{return yt.getPlaylistIndex()}catch(e){return -1}})();
+    h='<button type="button" data-an="pp" aria-label="'+(p?'تشغيل':'إيقاف مؤقت')+'">'+(p?PLAY:PAUSE)+'</button><span>'+esc(ytT[id]||('أنشودة '+(i>=0?i+1:'')))+'</span>'+(i>=0?'<button type="button" data-an="next" aria-label="التالية">'+NEXT+'</button>':'')}
+  else if(auCur){const t=auCur.kind==='quran'?'سورة '+SUWAR[auCur.s-1]+' · '+qOf(auCur.q)[1]:auCur.name,p=au.paused;
     h='<button type="button" data-an="pp" aria-label="'+(p?'تشغيل':'إيقاف مؤقت')+'">'+(p?PLAY:PAUSE)+'</button><span>'+esc(t)+'</span><button type="button" data-an="next" aria-label="التالي">'+NEXT+'</button>'}
   else if(focOn()&&(foc.snd==='mine'&&mine.length||foc.snd==='quran'&&canStream()))h='<button type="button" data-an="go" aria-label="تشغيل">'+PLAY+'</button><span>اضغط لتشغيل '+(foc.snd==='quran'?'التلاوة':'ملفك الصوتي')+'</span>';
   el.hidden=!h;setH(el,h);
@@ -1402,6 +1522,7 @@ function nowUI(){
 function audUI(){
   const P=$('focAud');if(!P||P.hidden)return;
   for(const b of P.querySelectorAll('[data-at]'))b.setAttribute('aria-selected',String(b.dataset.at===aud.tab));
+  $('ytWrap').hidden=aud.tab!=='nash';
   const chips=(at,list,cur,lab)=>'<div class="aug" role="group" aria-label="'+lab+'">'+list.map(([k,v])=>'<button type="button" data-'+at+'="'+k+'" aria-pressed="'+(cur===k)+'">'+v+'</button>').join('')+'</div>';
   let h='';
   if(aud.tab==='amb'){
@@ -1429,9 +1550,20 @@ function audUI(){
     if(aud.last&&QURRA.some(x=>x[0]===aud.last.q)&&(aud.last.q!==aud.q||aud.last.s!==aud.s))h+='<button type="button" class="aulk" data-qlast="1">آخر استماع: سورة '+SUWAR[aud.last.s-1]+' · '+qOf(aud.last.q)[1]+'</button>';
     h+='<label class="aulb" for="audR">ابحث عن قارئ آخر على يوتيوب</label><div class="aus"><input type="search" id="audR" placeholder="اسم القارئ أو السورة" enterkeyhint="search" autocomplete="off" maxlength="80"><a class="aul" id="audRL" href="'+esc(ytURL('تلاوة خاشعة'))+'" target="_blank" rel="noopener" data-xopen="1">ابحث</a></div>';
   }else if(aud.tab==='nash'){
-    h='<h3>أناشيد بلا موسيقى</h3>'+NASH.map(([g,L])=>'<p class="aulb">'+g+'</p><div class="aug">'+L.map(x=>'<a class="aul o" href="'+esc(nashURL(x))+'" target="_blank" rel="noopener" data-xopen="1">'+esc(x[0])+'</a>').join('')+'</div>').join('')
+    ytMake();
+    const Ls=ytLists(),cur=Ls.find(x=>x.id===aud.ypl)||Ls[0],ids=ytL[cur.id]||[],singles=nashMine.filter(x=>x.k==='v'),pl=ytPlaying(),cid=ytNowId(),inCur=ytLoaded===cur.id;
+    const row=(data,id,name,on)=>{const p=on&&pl;return '<li class="auf'+(on?' on':'')+'"><button type="button" class="aupb" data-'+data+'" aria-label="'+esc((p?'إيقاف مؤقت: ':'تشغيل: ')+name)+'">'+(p?PAUSE:PLAY)+'</button><span>'+esc(name)+'</span>'};
+    h='<h3>أناشيد داخل الموقع</h3>';
+    if(Ls.length>1)h+='<div class="aug" role="group" aria-label="قائمة الأناشيد">'+Ls.map(x=>'<button type="button" data-ypl="'+esc(x.id)+'" aria-pressed="'+(x.id===cur.id)+'">'+esc(x.t)+'</button>').join('')+'</div>';
+    h+='<p class="aulb">'+esc(cur.t)+(ids.length?' · '+ids.length+' أنشودة':'')+'</p>';
+    if(ids.length)h+='<ul class="aufs ytl">'+ids.map((id,i)=>row('yp="'+esc(cur.id)+'|'+i+'"',id,ytT[id]||('أنشودة '+(i+1)),inCur&&cid===id)+'</li>').join('')+'</ul>';
+    else h+='<button type="button" class="aul" data-yp="'+esc(cur.id)+'|0">'+PLAY+'شغّل القائمة</button><p class="auh">'+(ytReady?'تظهر أسماء الأناشيد واحدة واحدة بعد بدء القائمة.':'يُحمَّل مشغّل الأناشيد…')+'</p>';
+    if(cur.id!==NPL&&!ro&&db)h+='<button type="button" class="aulk" data-ydel="'+esc(cur.id)+'">'+(delArm==='y:'+cur.id?'اضغط مرة أخرى لحذف هذه القائمة':'احذف هذه القائمة')+'</button>';
+    if(singles.length)h+='<p class="aulb">أناشيد أضفتها</p><ul class="aufs">'+singles.map(x=>row('yv="'+esc(x.id)+'"',x.id,ytT[x.id]||x.t,ytLoaded==='v:'+x.id)+(ro||!db?'':'<button type="button" class="audl" data-ydel="'+esc(x.id)+'" aria-label="'+esc((delArm==='y:'+x.id?'اضغط مرة أخرى لحذف: ':'حذف: ')+(ytT[x.id]||x.t))+'">'+(delArm==='y:'+x.id?'تأكيد الحذف':'<svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>')+'</button>')+'</li>').join('')+'</ul>';
+    if(!ro&&db)h+='<label class="aulb" for="ytAdd">أضف أنشودة أو قائمة من يوتيوب</label><div class="aus"><input type="url" id="ytAdd" placeholder="الصق رابط يوتيوب هنا" autocomplete="off" maxlength="300" dir="ltr"><button type="button" class="aul" data-ytadd="1">أضف</button></div><p class="auh">تعمل الأنشودة داخل الموقع، وتتوقف مع الإيقاف، وتخفت حتى تسكت عند نهاية الجلسة. وما تضيفه يُحفظ في الجدول فيظهر لك ولمحمد.</p>';
+    h+='<details class="aux" id="nashX"'+(nashOpen?' open':'')+'><summary>ابحث عن أناشيد أخرى في يوتيوب</summary>'+NASH.map(([g,L])=>'<p class="aulb">'+g+'</p><div class="aug">'+L.map(x=>'<a class="aul o" href="'+esc(nashURL(x))+'" target="_blank" rel="noopener" data-xopen="1">'+esc(x[0])+'</a>').join('')+'</div>').join('')
       +'<label class="aulb" for="audQ">ابحث عن أنشودة أخرى</label><div class="aus"><input type="search" id="audQ" placeholder="اسم الأنشودة" enterkeyhint="search" autocomplete="off" maxlength="80"><a class="aul" id="audQL" href="#" target="_blank" rel="noopener" data-xopen="1">ابحث</a></div>'
-      +'<p class="auh">تُفتح الأناشيد في يوتيوب. ولتعمل داخل وضع التركيز وتتوقف مع نهاية الجلسة، أضف ملف الأنشودة من «من جهازي».</p>';
+      +'<p class="auh">هذه تُفتح في يوتيوب. وإن أعجبتك أنشودة فانسخ رابطها وأضفه هنا لتعمل داخل الموقع.</p></details>';
   }else{
     h='<p class="auh">أضف تلاوات أو أناشيد محفوظة على جهازك، فتعمل داخل وضع التركيز: تبدأ مع الجلسة، وتتوقف مع الإيقاف، وتخفت حتى تسكت عند نهايتها.</p><label class="aul" for="audFile"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>أضف ملفات صوتية</label>';
     if(mine.length){
@@ -1483,6 +1615,7 @@ function noiseBuf(brown){const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sample
 function sndPlay(){
   sndStop();
   if(foc.snd==='quran'||foc.snd==='mine'){if(focOn())auStart();return}
+  if(foc.snd==='nash'){if(focOn())ytResume();return}
   if(!ac||foc.snd==='off'||!focOn())return;
   try{
     if(ac.state==='suspended')ac.resume();
@@ -1496,7 +1629,7 @@ function sndPlay(){
     snd={src,m,l};
   }catch(e){snd=null}
 }
-function sndStop(fade){try{if(!au.paused){if(fade)auFade(3000);else auPause()}}catch(e){}ambStop()}
+function sndStop(fade){try{if(!au.paused){if(fade)auFade(3000);else auPause()}}catch(e){}if(fade)ytFade(3000);else ytPause();ambStop()}
 function ambStop(){if(!snd)return;try{const {src,m,l}=snd,now=ac.currentTime;m.gain.cancelScheduledValues(now);m.gain.setValueAtTime(m.gain.value,now);m.gain.linearRampToValueAtTime(0,now+.8);src.stop(now+.9);if(l)l.stop(now+.9)}catch(e){}snd=null}
 function focRender(){
   if($('foc').hidden)return;
@@ -2062,8 +2195,18 @@ $('foc').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.aud){const P=$('focAud');P.hidden=d.aud==='close'?true:!P.hidden;focRender();if(!P.hidden)try{P.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}return}
   if(d.at){aud.tab=d.at;saveAud();audUI();return}
+  if(d.an&&foc.snd==='nash'&&ytOK()&&ytNowId()){if(d.an==='next')try{yt.nextVideo()}catch(x){}else if(ytPlaying())ytPause();else ytResume();return}
   if(d.an){unlock();if(d.an==='next')auSkip(1);else if(d.an==='go')auStart();else if(!au.paused)auPause();else if(auCur){foc.snd=auCur.kind;saveFoc();ambStop();auPlay()}focRender();return}
   if(d.qr){aud.q=d.qr;const L=qList(qOf(aud.q));if(!L.includes(aud.s))aud.s=L[0];saveAud();if(auCur&&auCur.kind==='quran'&&!au.paused){auCur=null;auStart()}audUI();return}
+  if(d.yp){unlock();const [l,i]=d.yp.split('|'),n=Number(i)||0;aud.ypl=l;saveAud();let same=false;try{same=ytOK()&&ytLoaded===l&&yt.getPlaylistIndex()===n&&!!ytNowId()}catch(x){}if(same){if(ytPlaying())ytPause();else ytResume()}else ytGo({list:l,i:n});audUI();focRender();return}
+  if(d.yv){unlock();if(ytOK()&&ytLoaded==='v:'+d.yv){if(ytPlaying())ytPause();else ytResume()}else ytGo({v:d.yv});audUI();focRender();return}
+  if(d.ypl){aud.ypl=d.ypl;saveAud();if(!ytL[d.ypl]&&ytOK()&&!ytPlaying())try{yt.cuePlaylist({list:d.ypl,listType:'playlist'});ytLoaded=d.ypl}catch(x){}audUI();return}
+  if(d.ytadd){ytAdd();return}
+  if(d.ydel){
+    if(delArm!=='y:'+d.ydel){delArm='y:'+d.ydel;clearTimeout(delT);delT=setTimeout(()=>{delArm='';audUI()},4000);audUI();return}
+    delArm='';const id=d.ydel;if(aud.ypl===id){aud.ypl=NPL;saveAud()}
+    put('settings/nash',r=>r.set({items:nashMine.filter(x=>x.id!==id)}));return;
+  }
   if(d.qf){const [a,b]=d.qf.split(':');aud.q=a;aud.s=Number(b);saveAud();if(canStream()){unlock();foc.snd='quran';saveFoc();ambStop();auCur=null;auStart();focRender()}else audUI();return}
   if(d.qfeat){const i=aud.feat.findIndex(x=>x.q===aud.q&&x.s===aud.s);if(i<0)aud.feat.unshift({q:aud.q,s:aud.s});else aud.feat.splice(i,1);saveAud();audUI();return}
   if(d.qfav){const i=aud.fav.indexOf(aud.q);if(i<0)aud.fav.push(aud.q);else aud.fav.splice(i,1);saveAud();audUI();return}
@@ -2081,14 +2224,15 @@ $('foc').addEventListener('click',e=>{
     focRender();return;
   }
 });
+$('foc').addEventListener('toggle',e=>{if(e.target.id==='nashX')nashOpen=e.target.open},true);
 $('foc').addEventListener('change',e=>{const t=e.target;if(t.id==='audSura'){aud.s=Number(t.value)||aud.s;saveAud();if(auCur&&auCur.kind==='quran'&&!au.paused){auCur=null;auStart()}audUI()}});
 $('foc').addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='audR'){audRv=t.value.trim().slice(0,80);const l=$('audRL');if(l)l.href=ytURL(audRv?'تلاوة '+audRv:'تلاوة خاشعة')}
   if(t.id==='audQ'){audQv=t.value.trim().slice(0,80);const l=$('audQL');if(l)l.href=ytURL((audQv?'أنشودة '+audQv:'أناشيد هادئة')+' بدون موسيقى')}
-  else if(t.id==='audVol'){aud.vol=Math.min(100,Math.max(0,Number(t.value)||0));saveAud();if(!fadeT)au.volume=aud.vol/100;if(snd&&snd.m&&ac)try{snd.m.gain.setTargetAtTime(.7*aud.vol/100,ac.currentTime,.1)}catch(x){}}
+  else if(t.id==='audVol'){aud.vol=Math.min(100,Math.max(0,Number(t.value)||0));saveAud();if(!ytFadeT&&ytOK())try{yt.setVolume(aud.vol)}catch(x){}if(!fadeT)au.volume=aud.vol/100;if(snd&&snd.m&&ac)try{snd.m.gain.setTargetAtTime(.7*aud.vol/100,ac.currentTime,.1)}catch(x){}}
 });
-$('foc').addEventListener('keydown',e=>{const k={audQ:'audQL',audR:'audRL'}[e.target.id];if(e.key==='Enter'&&k){e.preventDefault();const l=$(k);if(l)l.click()}});
+$('foc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ytAdd'){e.preventDefault();ytAdd();return}const k={audQ:'audQL',audR:'audRL'}[e.target.id];if(e.key==='Enter'&&k){e.preventDefault();const l=$(k);if(l)l.click()}});
 $('audFile').addEventListener('change',async e=>{
   const fs=[...(e.target.files||[])];e.target.value='';let n=0;
   for(const f of fs){
@@ -2254,6 +2398,7 @@ function listen(){
   db.collection('checks').where('date','>=',from).onSnapshot(s=>{checks=new Map(s.docs.map(x=>[x.id,x.data()]));done('c',s)},fail);
   db.collection('sessions').where('date','>=',from).onSnapshot(s=>{sess=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));done('s',s)},fail);
   db.collection('dates').onSnapshot(s=>{dates=s.docs.map(x=>Object.assign({},x.data(),{id:x.id})).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date||''));done('d',s);if(!$('datesS').hidden)fillDates()},fail);
+  db.doc('settings/nash').onSnapshot(s=>{const d=s.exists?s.data():null;nashMine=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x&&(x.k==='v'||x.k==='l')&&/^[A-Za-z0-9_-]{10,64}$/.test(x.id||'')).map(x=>({k:x.k,id:x.id,t:String(x.t||'').slice(0,120)}));audUI()},()=>{});
   db.doc('settings/main').onSnapshot(s=>{cfg=Object.assign({},CFG0,s.exists?s.data():{});if(cfg.siteBg||cfg.clock)applyLook(cfg.siteBg||look.bg,cfg.clock||look.clock);done('g',s)},fail);
 }
 // ---------- standalone (Firebase) mode: used when the page is not inside Claude ----------
