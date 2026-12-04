@@ -94,6 +94,7 @@ button:disabled{cursor:default;opacity:.4}
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.5 14.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.8 2.6 2.6 6.8z"/><path d="M10.3 13.2 20.5 3.5"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5v5"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
@@ -187,7 +188,7 @@ button:disabled{cursor:default;opacity:.4}
   <div class="osen" id="luxSen" aria-hidden="true"></div>
   <div class="orn ornc" id="luxDock"><span class="mtime" aria-hidden="true"><b dir="ltr"><span id="mHM">--:--</span><small id="mAP"></small></b><span class="msp"></span><small id="mDate"></small></span><i></i><button type="button" class="luxb" id="luxBtn" aria-label="الساعة بتوقيت القاهرة، اضغط لعرضها بملء الشاشة"><span class="lux" id="lux"></span></button><i></i></div>
   <div class="dclock" dir="ltr" aria-hidden="true"><span id="dcHM">--:--</span><span class="ds" id="dcS">:--</span><span class="dap" id="dcAP"></span></div>
-  <p class="ddate" id="dcDate">بتوقيت القاهرة</p>
+  <p class="ddate" id="dcDate"></p>
   <p class="hgreet" id="hGreet" hidden></p>
   <form class="namec" id="nameCard" hidden autocomplete="off"><b>بماذا نناديك؟</b><span>اكتب اسمك، فيناديك به المنبّه ويظهر في أعلى الصفحة.</span><div class="namer"><input id="nameIn" type="text" maxlength="24" placeholder="مثلًا: محمد" aria-label="اسمك" enterkeyhint="done"><button type="submit">حفظ</button></div><button type="button" class="namel" id="nameLater">لاحقًا</button></form>
   <section class="ayah" id="ayah" aria-label="آية وذكر"></section>
@@ -451,7 +452,8 @@ button:disabled{cursor:default;opacity:.4}
     <div class="prr"><span id="prOnL">تنبيه قبل الأذان</span><input type="checkbox" class="tg" id="prOn" aria-labelledby="prOnL"></div>
     <div class="prr"><label for="prLead">موعد التنبيه</label><select id="prLead"><option value="0">عند الأذان</option><option value="5">قبل الأذان بخمس دقائق</option><option value="10">قبل الأذان بعشر دقائق</option><option value="15">قبل الأذان بربع ساعة</option><option value="20">قبل الأذان بعشرين دقيقة</option><option value="30">قبل الأذان بنصف ساعة</option></select></div>
   </div>
-  <p class="hint" style="margin-top:10px">المواقيت محسوبة لمدينة الجيزة بطريقة الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة واحدة عن التقويم المطبوع، والتاريخ الهجري قد يختلف يومًا عن الإعلان الرسمي. ضع علامة «صلّيت» بعد كل صلاة لتظهر في التقرير الأسبوعي. يرنّ التنبيه ما دام الموقع مفتوحًا.</p>
+  <section class="locb" id="locBox" aria-label="الموقع وطريقة الحساب"></section>
+  <p class="hint" style="margin-top:10px">قد تختلف المواقيت دقيقة أو دقيقتين عن تقويم مسجدك، والتاريخ الهجري قد يختلف يومًا عن الإعلان الرسمي. ضع علامة «صلّيت» بعد كل صلاة لتظهر في التقرير الأسبوعي. يرنّ التنبيه ما دام الموقع مفتوحًا.</p>
  </div>
 </section>
 <section class="view" id="vAzkar" hidden>
@@ -950,7 +952,7 @@ button:disabled{cursor:default;opacity:.4}
 
 <script>
 {
-const TZ='Africa/Cairo',NIGHT=['21:00','22:00'],EVERY=30*60e3,BRK=5*60e3,MAXRUN=3*3600e3,TITLE=document.title;
+const TZ=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;new Intl.DateTimeFormat('en',{timeZone:z});return z||'Africa/Cairo'}catch(e){return 'Africa/Cairo'}})(),NIGHT=['21:00','22:00'],EVERY=30*60e3,BRK=5*60e3,MAXRUN=3*3600e3,TITLE=document.title;
 const THEMES=[['emerald','زمرّدي وذهبي'],['navy','كحلي ملكي'],['marble','رخام أبيض'],['sand','رملي دافئ'],['charcoal','فحمي وذهبي وردي'],['islamic','نقش إسلامي فيروزي']];
 const KIND_BG={study:'emerald',prayer:'islamic',out:'sand',break:'marble',free:'marble'};
 const BGS=[['إسلامية',[['emerald','زمرّدي ملكي','dark'],['lapis','لازوردي','dark'],['mosque','ليلة هادئة','dark'],['ivory','عاجي بنقش ذهبي','light']]],['فضائية',[['stars','سماء مرصّعة','dark'],['nebula','سديم هادئ','dark'],['aurora','شفق قطبي','dark'],['moon','ضوء القمر','dark']]],['هادئة فاتحة',[['marble','رخام أبيض','light'],['sand','رمال ذهبية','light']]]];
@@ -993,7 +995,7 @@ const setH=(el,h)=>{if(el._h===h)return false;el._h=h;el.innerHTML=h;return true
 const fsel=el=>{for(const a of el.attributes)if(a.name.startsWith('data-')&&a.name!=='data-sure')return '['+a.name+'="'+CSS.escape(a.value)+'"]';return null};
 const setHF=(el,h)=>{if(el._h===h)return;const fa=document.activeElement,fs=fa&&el.contains(fa)?fsel(fa):null;el._h=h;el.innerHTML=h;if(fs){const f=el.querySelector(fs);if(f)f.focus({preventScroll:true})}};
 
-// Cairo time, whatever the device's own time zone
+// the time of the place the device is in (named «cairo» from when the site was for Cairo only)
 const fp=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 function cairo(ms){const o={};for(const p of fp.formatToParts(new Date(ms??Date.now())))o[p.type]=p.value;return{date:o.year+'-'+o.month+'-'+o.day,min:(Number(o.hour)%24)*60+Number(o.minute)}}
 const today=()=>cairo().date;
@@ -1276,7 +1278,7 @@ function cdGo(ms){cd={total:ms,endAt:Date.now()+ms,left:0};saveCd();unlock();wak
 
 // ---------- drawing ----------
 function render(){
-  prayUI();fsInfo();focRender();ayahCard();azkarPage();homeAz();tabUI();setPage();subjPage();
+  prayUI();locUI();fsInfo();focRender();ayahCard();azkarPage();homeAz();tabUI();setPage();subjPage();
   if(!ready){taskPage();bar();opts();trender();paint();return}
   const T=today();
   if(!picked||!sel)sel=[T,...[...new Set(tasks.map(t=>t.date))].filter(d=>d>T).sort()].find(d=>dayT(d).length)||T;
@@ -1526,6 +1528,17 @@ function salafNow(){const r=run(),L=r&&r.kind==='study'?SALAF.filter(x=>x[3]!=='
 const salafText=([t,w,src])=>'«'+t.replace(/\|/g,'\n')+'»\n— '+w+'، '+src;
 
 const dayIdx=()=>Math.floor(Date.parse(today()+'T12:00:00Z')/864e5);
+// a new verse or hadith, saying and dhikr each time the site is opened (and on coming back after a while), never the same as last time
+function freshPicks(){
+  const last=keep.get('mh-picks',{}),R=n=>Math.floor(Math.random()*Math.max(1,n)),di=dayIdx();
+  const nV=2*Math.max(AYAT.length,AHADITH.length),nS=SALAF.length;
+  ayOff=R(nV);if((di+ayOff)%nV===last.v)ayOff++;
+  slOff=R(nS);if((di+slOff)%nS===last.s)slOff++;
+  dkOff=R(997);
+  keep.put('mh-picks',{v:(di+ayOff)%nV,s:(di+slOff)%nS});
+}
+let hidAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>10*60e3){hidAt=0;freshPicks();ayahCard()}});
 function verseOfDay(){const i=dayIdx()+ayOff;return i%2===0?['آية اليوم',...AYAT[Math.floor(i/2)%AYAT.length],1]:['حديث اليوم',...AHADITH[Math.floor(i/2)%AHADITH.length],0]}
 function dhikrNow(){
   const n=Date.now(),T=today(),p=prayOf(T),r=run();
@@ -2223,7 +2236,7 @@ function clockParts(st,ids,fixed){
     b+='<circle cx="120" cy="120" r="104" fill="url(#cFace)"/><circle cx="120" cy="120" r="107" fill="none" stroke="url(#gChamp)" stroke-width="6"/><circle cx="120" cy="120" r="109.7" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/><circle cx="120" cy="120" r="104.3" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/><circle cx="120" cy="120" r="100" fill="none" stroke="var(--mk)" stroke-width=".5" opacity=".6"/>';
     for(let i=0;i<60;i++)if(i%5){const [x,y]=pt(96,i*6);b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r=".9" fill="var(--mk)"/>'}
     for(let h=1;h<=12;h++)if(h%3)b+=rot(h*30,'<rect x="118.3" y="27" width="3.4" height="16" rx=".8" fill="url(#gChamp)" stroke="#6a4e1c" stroke-width=".35"/>');
-    b+='<g font-weight="700">'+[12,3,6,9].map(n=>num(n,82,22,'url(#gChamp)',' stroke="#6a4e1c" stroke-width=".3"')).join('')+'</g>'+dialName(72,7.5,2.6)+'<text x="120" y="173" font-size="8.5" font-style="italic" fill="var(--mk)" text-anchor="middle">Cairo</text>';
+    b+='<g font-weight="700">'+[12,3,6,9].map(n=>num(n,82,22,'url(#gChamp)',' stroke="#6a4e1c" stroke-width=".3"')).join('')+'</g>'+dialName(72,7.5,2.6)+'<text x="120" y="173" font-size="8.5" font-style="italic" fill="var(--mk)" text-anchor="middle">'+esc(String(LOC.latin||'').slice(0,16))+'</text>';
   }
   const sec='<line x1="120" y1="142" x2="120" y2="26" stroke="var(--sec)" stroke-width="1.1" stroke-linecap="round"/><circle cx="120" cy="135" r="3" fill="var(--sec)"/>';
   let hh,mm,cap;
@@ -2267,7 +2280,7 @@ function luxTick(){
   $('dcHM').textContent=hm;$('dcS').textContent=ss;$('dcAP').textContent=ap;
   $('mHM').textContent=hm;$('mAP').textContent=ap;if(sec===0||!$('mDate').textContent)$('mDate').textContent=wday(c.date)+' '+dmon(c.date);
   if(!$('fsc').hidden){$('fsHM').textContent=hm;$('fsS').textContent=ss;$('fsAP').textContent=ap}
-  if(c.min!==lxMin){lxMin=c.min;$('dcDate').textContent=wday(c.date)+' '+dmon(c.date)+' · بتوقيت القاهرة';for(const x of document.querySelectorAll('[data-clk]'))x.textContent=hmEn(c.min);$('luxBtn').setAttribute('aria-label','الساعة الآن '+hm12(c.min)+' بتوقيت القاهرة، اضغط لعرضها بملء الشاشة');fsInfo()}
+  if(c.min!==lxMin){lxMin=c.min;$('dcDate').textContent=wday(c.date)+' '+dmon(c.date)+' · '+LOC.name;for(const x of document.querySelectorAll('[data-clk]'))x.textContent=hmEn(c.min);$('luxBtn').setAttribute('aria-label','الساعة الآن '+hm12(c.min)+' في '+LOC.name+'، اضغط لعرضها بملء الشاشة');fsInfo()}
 }
 function fsInfo(){
   if($('fsc').hidden)return;
@@ -2283,27 +2296,51 @@ function openFs(){showEl($('fsc'));lxA=-1;luxTick();fsInfo();wake()}
 function closeFs(){hideEl($('fsc'))}
 
 // ---------- prayer times for Giza (Egyptian General Authority of Survey: Fajr 19.5°, Isha 17.5°, standard Asr) ----------
-const GIZA={lat:30.0131,lng:31.2089};
+// cities: [Arabic name, Latin name, lat, lng, country]
+const CITIES=[['القاهرة','Cairo',30.0444,31.2357,'EG'],['الجيزة','Giza',30.0131,31.2089,'EG'],['الإسكندرية','Alexandria',31.2001,29.9187,'EG'],['المنصورة','Mansoura',31.0409,31.3785,'EG'],['طنطا','Tanta',30.7865,31.0004,'EG'],['الزقازيق','Zagazig',30.5877,31.502,'EG'],['بورسعيد','Port Said',31.2653,32.3019,'EG'],['الإسماعيلية','Ismailia',30.5965,32.2715,'EG'],['السويس','Suez',29.9668,32.5498,'EG'],['المنيا','Minya',28.0871,30.7618,'EG'],['أسيوط','Asyut',27.1783,31.1859,'EG'],['سوهاج','Sohag',26.5591,31.6957,'EG'],['الأقصر','Luxor',25.6872,32.6396,'EG'],['أسوان','Aswan',24.0889,32.8998,'EG'],['الغردقة','Hurghada',27.2579,33.8116,'EG'],
+  ['الرياض','Riyadh',24.7136,46.6753,'SA'],['جدة','Jeddah',21.4858,39.1925,'SA'],['مكة المكرمة','Makkah',21.3891,39.8579,'SA'],['المدينة المنورة','Madinah',24.5247,39.5692,'SA'],['الدمام','Dammam',26.4207,50.0888,'SA'],['الخبر','Khobar',26.2172,50.1971,'SA'],['الطائف','Taif',21.2703,40.4158,'SA'],['بريدة','Buraydah',26.326,43.975,'SA'],['حائل','Hail',27.5114,41.7208,'SA'],['تبوك','Tabuk',28.3835,36.5662,'SA'],['أبها','Abha',18.2164,42.5053,'SA'],['جازان','Jazan',16.8892,42.5511,'SA'],
+  ['دبي','Dubai',25.2048,55.2708,'AE'],['أبوظبي','Abu Dhabi',24.4539,54.3773,'AE'],['الشارقة','Sharjah',25.3463,55.4209,'AE'],['الكويت','Kuwait',29.3759,47.9774,'KW'],['الدوحة','Doha',25.2854,51.531,'QA'],['المنامة','Manama',26.2285,50.586,'BH'],['مسقط','Muscat',23.588,58.3829,'OM'],
+  ['عمّان','Amman',31.9539,35.9106,'JO'],['القدس','Jerusalem',31.7683,35.2137,'PS'],['غزة','Gaza',31.5017,34.4668,'PS'],['دمشق','Damascus',33.5138,36.2765,'SY'],['حلب','Aleppo',36.2021,37.1343,'SY'],['بيروت','Beirut',33.8938,35.5018,'LB'],['بغداد','Baghdad',33.3152,44.3661,'IQ'],['البصرة','Basra',30.5085,47.7804,'IQ'],['أربيل','Erbil',36.1911,44.0092,'IQ'],
+  ['صنعاء','Sanaa',15.3694,44.191,'YE'],['عدن','Aden',12.7855,45.0187,'YE'],['الخرطوم','Khartoum',15.5007,32.5599,'SD'],['طرابلس','Tripoli',32.8872,13.1913,'LY'],['تونس','Tunis',36.8065,10.1815,'TN'],['الجزائر','Algiers',36.7538,3.0588,'DZ'],['الرباط','Rabat',34.0209,-6.8416,'MA'],['الدار البيضاء','Casablanca',33.5731,-7.5898,'MA'],['نواكشوط','Nouakchott',18.0735,-15.9582,'MR'],
+  ['إسطنبول','Istanbul',41.0082,28.9784,'TR'],['كراتشي','Karachi',24.8607,67.0011,'PK'],['كوالالمبور','Kuala Lumpur',3.139,101.6869,'MY'],['جاكرتا','Jakarta',-6.2088,106.8456,'ID'],['لندن','London',51.5074,-0.1278,'GB'],['باريس','Paris',48.8566,2.3522,'FR'],['برلين','Berlin',52.52,13.405,'DE'],['نيويورك','New York',40.7128,-74.006,'US'],['تورونتو','Toronto',43.6532,-79.3832,'CA']];
+const TZCITY={'Africa/Cairo':'Cairo','Asia/Riyadh':'Riyadh','Asia/Dubai':'Dubai','Asia/Kuwait':'Kuwait','Asia/Qatar':'Doha','Asia/Bahrain':'Manama','Asia/Muscat':'Muscat','Asia/Amman':'Amman','Asia/Jerusalem':'Jerusalem','Asia/Hebron':'Jerusalem','Asia/Gaza':'Gaza','Asia/Damascus':'Damascus','Asia/Beirut':'Beirut','Asia/Baghdad':'Baghdad','Asia/Aden':'Sanaa','Africa/Khartoum':'Khartoum','Africa/Tripoli':'Tripoli','Africa/Tunis':'Tunis','Africa/Algiers':'Algiers','Africa/Casablanca':'Casablanca','Africa/Nouakchott':'Nouakchott','Europe/Istanbul':'Istanbul','Asia/Karachi':'Karachi','Asia/Kuala_Lumpur':'Kuala Lumpur','Asia/Jakarta':'Jakarta','Europe/London':'London','Europe/Paris':'Paris','Europe/Berlin':'Berlin','America/New_York':'New York','America/Toronto':'Toronto'};
+// calculation methods: Fajr angle, and Isha angle or minutes after Maghrib
+const METHODS={egypt:['الهيئة المصرية العامة للمساحة',19.5,17.5],umm:['أم القرى (مكة المكرمة)',18.5,0,90],mwl:['رابطة العالم الإسلامي',18,17],karachi:['جامعة العلوم الإسلامية بكراتشي',18,18],isna:['الجمعية الإسلامية لأمريكا الشمالية',15,15],gulf:['دبي (الإمارات)',18.2,18.2],kuwait:['الكويت',18,17.5],qatar:['قطر',18,0,90],turkey:['رئاسة الشؤون الدينية التركية',18,17],tunisia:['تونس',18,18],algeria:['الجزائر',18,17],morocco:['المغرب',19,17],sea:['سنغافورة وماليزيا وإندونيسيا',20,18]};
+const CCMETH={EG:'egypt',SD:'egypt',LY:'egypt',SA:'umm',YE:'umm',AE:'gulf',OM:'gulf',BH:'gulf',KW:'kuwait',QA:'qatar',TR:'turkey',TN:'tunisia',DZ:'algeria',MA:'morocco',PK:'karachi',IN:'karachi',BD:'karachi',AF:'karachi',US:'isna',CA:'isna',MY:'sea',SG:'sea',ID:'sea'};
+const cityL=l=>CITIES.find(c=>c[1]===l);
+const distKm=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function locFrom(c,src){return {lat:c[2],lng:c[3],name:c[0],latin:c[1],cc:c[4],src}}
+let LOC=(()=>{const o=keep.get('mh-loc',null);if(o&&Number.isFinite(o.lat)&&Number.isFinite(o.lng)&&o.name)return o;const c=cityL(TZCITY[TZ]||'');return c?locFrom(c,'tz'):Object.assign(locFrom(cityL('Cairo'),'none'))})();
+const methOf=()=>METHODS[LOC.method]?LOC.method:CCMETH[LOC.cc]||'mwl';
+const locKey=()=>LOC.lat.toFixed(3)+','+LOC.lng.toFixed(3)+','+methOf();
+function setLoc(o){LOC=o;keep.put('mh-loc',o);for(const k in prayC)delete prayC[k];if(typeof builtClock!=='undefined'&&builtClock)buildClock();lxMin=-1;render()}
+const hijM=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',timeZone:'UTC'});return d=>Number(f.format(new Date(d+'T12:00:00Z')))}catch(e){return ()=>0}})();
+
 const PRN=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
 const isFri=d=>new Date(d+'T12:00:00Z').getUTCDay()===5;
 const prName=(k,d)=>k==='dhuhr'&&isFri(d)?'الجمعة':(PRN.find(x=>x[0]===k)||['',''])[1];
 const prayC={};
 function prayOf(d){
-  if(prayC[d])return prayC[d];
+  const ck=d+'|'+locKey();if(prayC[ck])return prayC[ck];
   const rad=Math.PI/180,sin=x=>Math.sin(x*rad),cos=x=>Math.cos(x*rad),tan=x=>Math.tan(x*rad),asin=x=>Math.asin(x)/rad,acos=x=>Math.acos(Math.max(-1,Math.min(1,x)))/rad,atan2=(y,x)=>Math.atan2(y,x)/rad,acot=x=>Math.atan(1/x)/rad;
-  const fixA=a=>a-360*Math.floor(a/360),fixH=h=>h-24*Math.floor(h/24),{lat,lng}=GIZA;
+  const fixA=a=>a-360*Math.floor(a/360),fixH=h=>h-24*Math.floor(h/24),{lat,lng}=LOC,M=METHODS[methOf()];
   let [y,m,dd]=d.split('-').map(Number);const Y0=y,M0=m;
   if(m<=2){y--;m+=12}
   const A=Math.floor(y/100),B=2-A+Math.floor(A/4),jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+dd+B-1524.5-lng/360;
   const sun=t=>{const D=jd+t-2451545,g=fixA(357.529+0.98560028*D),q=fixA(280.459+0.98564736*D),L=fixA(q+1.915*sin(g)+0.020*sin(2*g)),e=23.439-0.00000036*D;return{dec:asin(sin(e)*sin(L)),eqt:q/15-fixH(atan2(cos(e)*sin(L),cos(L))/15)}};
   const noon=t=>fixH(12-sun(t).eqt);
-  const at=(ang,t,before)=>{const x=sun(t),h=acos((-sin(ang)-sin(x.dec)*sin(lat))/(cos(x.dec)*cos(lat)))/15;return noon(t)+(before?-h:h)};
+  const at=(ang,t,before)=>{const x=sun(t),c=(-sin(ang)-sin(x.dec)*sin(lat))/(cos(x.dec)*cos(lat));if(c>1||c<-1)return NaN;const h=acos(c)/15;return noon(t)+(before?-h:h)};
   const asr=t=>{const x=sun(t);return at(-acot(1+tan(Math.abs(lat-x.dec))),t)};
   let T={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
-  for(let i=0;i<2;i++){const q=k=>T[k]/24;T={fajr:at(19.5,q('fajr'),1),sunrise:at(.833,q('sunrise'),1),dhuhr:noon(q('dhuhr')),asr:asr(q('asr')),maghrib:at(.833,q('maghrib')),isha:at(17.5,q('isha'))}}
+  for(let i=0;i<2;i++){const q=k=>(Number.isFinite(T[k])?T[k]:12)/24;T={fajr:at(M[1],q('fajr'),1),sunrise:at(.833,q('sunrise'),1),dhuhr:noon(q('dhuhr')),asr:asr(q('asr')),maghrib:at(.833,q('maghrib')),isha:M[3]?NaN:at(M[2],q('isha'))}}
+  // Isha a fixed time after Maghrib (Umm al-Qura: 120 minutes in Ramadan); where the sun never goes that low, a part of the night
+  if(M[3])T.isha=T.maghrib+(M[3]+(methOf()==='umm'&&hijM(d)===9?30:0))/60;
+  const night=24-(T.maghrib-T.sunrise);
+  if(!Number.isFinite(T.fajr))T.fajr=T.sunrise-night*M[1]/60;
+  if(!Number.isFinite(T.isha))T.isha=T.maghrib+night*(M[2]||18)/60;
   const base=Date.UTC(Y0,M0-1,dd),out={};
   for(const k in T)out[k]=Math.round((base+(T[k]-lng/15)*3600e3)/60e3)*60e3;
-  return prayC[d]=out;
+  return prayC[ck]=out;
 }
 function nextPrayer(n){
   n=n||Date.now();const d0=cairo(n).date;
@@ -2318,7 +2355,7 @@ function prayUI(){
   setH($('praySub'),esc(np.name+' '+hm12(cairo(np.at).min)+(np.d!==T?' (غدًا)':''))+'<br>'+esc('بعد '+durOr(np.at-n,1)));
   if(view!=='prayer')return;
   const p=prayOf(T),hj=hijri(T);
-  $('prDay').textContent=wday(T)+' '+dmon(T)+(hj?' · '+hj:'')+' · الجيزة';
+  $('prDay').textContent=wday(T)+' '+dmon(T)+(hj?' · '+hj:'')+' · '+LOC.name;
   setH($('prNext'),'<span class="pmi" aria-hidden="true"><svg class="ic"><use href="#i-mosque"/></svg></span><span class="pnt"><span class="pl">الصلاة القادمة</span><b class="pnm">'+esc(np.name)+(np.d!==T?' <small>غدًا</small>':'')+'</b><span class="ptm">'+esc(hm12(cairo(np.at).min))+'</span><span class="pcd">بعد <b dir="ltr" data-to="'+np.at+'"></b></span></span>');
   setH($('prArc'),arcSVG(n,p));
   let rows='';
@@ -3087,7 +3124,7 @@ function setPage(){
   if(fire)h+=u?'<p class="hint">مسجّل الدخول بحساب: <b dir="ltr">'+esc(u.email||'')+'</b> · مهام هذا الحساب وموادّه خاصة به.</p>'+oldBox()+'<div class="sbt"><button type="button" class="ghost" data-acct="switch">تبديل الحساب</button><button type="button" class="ghost dang" data-acct="out">تسجيل الخروج</button></div>':'<div class="sbt"><button type="button" class="pri" data-acct="in">تسجيل الدخول بحساب Google</button></div>';
   else h+='<p class="hint">الحفظ هنا في حسابك على Claude.</p>';
   h+='</section><section class="pg"><h2><svg class="ic"><use href="#i-bell"/></svg>التنبيه والمظهر</h2>'
-    +sRow('i-snd','نغمة التنبيه والصوت','النغمة، والقراءة بالصوت، والاستراحات','data-m="opt"')+sRow('i-alarm','المنبّهات','تنبيه كل مهمة على حدة','data-m="al"')+sRow('i-mosque','تنبيه الصلاة','قبل الأذان أو عنده','data-go="prayer"')+sRow('i-brush','المظهر','الخلفية وشكل الساعة','data-m="look"')+'</section>';
+    +sRow('i-snd','نغمة التنبيه والصوت','النغمة، والقراءة بالصوت، والاستراحات','data-m="opt"')+sRow('i-alarm','المنبّهات','تنبيه كل مهمة على حدة','data-m="al"')+sRow('i-pin','الموقع ومواقيت الصلاة',esc(LOC.name)+' · '+esc(METHODS[methOf()][0]),'data-nav="prayer" data-goto="locBox"')+sRow('i-mosque','تنبيه الصلاة','قبل الأذان أو عنده','data-go="prayer"')+sRow('i-brush','المظهر','الخلفية وشكل الساعة','data-m="look"')+'</section>';
   h+=aiSetBox(dis);
   h+='<section class="pg"><h2><svg class="ic"><use href="#i-gear"/></svg>الميزات</h2><p class="hint">أوقف أي ميزة لا تريدها، وتعود متى شغّلتها.</p>'
     +FTL.map(([k,n,d])=>'<div class="prr"><span id="ftl-'+k+'"><b>'+n+'</b><small>'+d+'</small></span><input type="checkbox" class="tg" data-ft="'+k+'" aria-labelledby="ftl-'+k+'"'+(fOn(k)?' checked':'')+dis+'></div>').join('')
@@ -3146,6 +3183,40 @@ function oldBox(){
   if(!oldN)return '';
   return '<div class="oldb"><b>البيانات السابقة</b><span>قبل هذا التحديث كانت المهام مشتركة بين الحسابين ('+nTasks(oldN)+'). إن أردتها في هذا الحساب فانقلها مرة واحدة، ولا تُحذف من مكانها فيمكن نقلها إلى الحساب الآخر أيضًا.</span><button type="button" class="ghost" data-acct="copy"'+(oldBusy?' disabled':'')+'>'+(oldBusy?'جارٍ النقل…':'انقلها إلى هذا الحساب')+'</button></div>';
 }
+
+
+// ---------- the place of the prayer times ----------
+function locUI(){
+  const el=$('locBox');if(!el||view!=='prayer')return;
+  const a=document.activeElement;if(a&&el.contains(a)&&a.tagName==='SELECT')return;
+  const groups={EG:'مصر',SA:'السعودية',AE:'الإمارات',KW:'الكويت',QA:'قطر',BH:'البحرين',OM:'عُمان',JO:'الأردن',PS:'فلسطين',SY:'سوريا',LB:'لبنان',IQ:'العراق',YE:'اليمن',SD:'السودان',LY:'ليبيا',TN:'تونس',DZ:'الجزائر',MA:'المغرب',MR:'موريتانيا'};
+  const opt=c=>'<option value="'+esc(c[1])+'"'+(LOC.src!=='gps'&&LOC.latin===c[1]?' selected':'')+'>'+esc(c[0])+'</option>';
+  let cs='<option value=""'+(LOC.src==='gps'?' selected':'')+' disabled>'+(LOC.src==='gps'?'موقعي الحالي':'اختر مدينتك')+'</option>';
+  for(const cc of Object.keys(groups))cs+='<optgroup label="'+groups[cc]+'">'+CITIES.filter(c=>c[4]===cc).map(opt).join('')+'</optgroup>';
+  cs+='<optgroup label="مدن أخرى">'+CITIES.filter(c=>!groups[c[4]]).map(opt).join('')+'</optgroup>';
+  const m=methOf();
+  setH(el,'<div class="locn"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>'+esc(LOC.name)+'</b><small>'+(LOC.src==='gps'?'حُدّد من موقع جهازك':LOC.src==='tz'?'حسب توقيت جهازك':LOC.src==='none'?'لم تُحدَّد مدينتك بعد':'اخترتها بنفسك')+' · طريقة '+esc(METHODS[m][0])+'</small></span></div>'
+    +'<button type="button" class="ghost wide" data-loc="gps"><svg class="ic"><use href="#i-pin"/></svg>حدّد موقعي الآن</button>'
+    +'<label class="sfield">أو اختر المدينة<select id="locCity">'+cs+'</select></label>'
+    +'<label class="sfield">طريقة الحساب<select id="locMeth"><option value=""'+(LOC.method?'':' selected')+'>تلقائي حسب البلد ('+esc(METHODS[CCMETH[LOC.cc]||'mwl'][0])+')</option>'+Object.entries(METHODS).map(([k,v])=>'<option value="'+k+'"'+(LOC.method===k?' selected':'')+'>'+esc(v[0])+'</option>').join('')+'</select></label>');
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='locCity'){const c=cityL(t.value);if(c){setLoc(Object.assign(locFrom(c,'city'),LOC.method?{method:LOC.method}:{}));toast('المواقيت الآن لمدينة '+c[0]+'.')}return}
+  if(t.id==='locMeth'){const o=Object.assign({},LOC);if(t.value)o.method=t.value;else delete o.method;setLoc(o);toast('تغيّرت طريقة الحساب.')}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-loc]');if(!b)return;
+  if(!navigator.geolocation){toast('المتصفح لا يدعم تحديد الموقع. اختر مدينتك من القائمة.',5000);return}
+  b.disabled=true;b.lastChild.textContent='جارٍ تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(p=>{
+    const la=p.coords.latitude,ln=p.coords.longitude;let best=null,bd=1e9;for(const c of CITIES){const d=distKm(la,ln,c[2],c[3]);if(d<bd){bd=d;best=c}}
+    const tzc=cityL(TZCITY[TZ]||''),cc=best&&bd<300?best[4]:tzc?tzc[4]:LOC.cc;
+    const o={lat:+la.toFixed(4),lng:+ln.toFixed(4),name:best&&bd<40?best[0]:'موقعي الحالي'+(best&&bd<300?' (قرب '+best[0]+')':''),latin:best&&bd<40?best[1]:(tzc?tzc[1]:''),cc,src:'gps'};
+    if(LOC.method)o.method=LOC.method;
+    setLoc(o);toast('حُدّد موقعك: '+o.name+'.',4000);
+  },err=>{b.disabled=false;b.lastChild.textContent='حدّد موقعي الآن';toast(err&&err.code===1?'لم تسمح بمعرفة الموقع. اسمح به من إعدادات المتصفح، أو اختر مدينتك من القائمة.':'تعذّر تحديد الموقع. اختر مدينتك من القائمة.',6000)},{enableHighAccuracy:false,timeout:15000,maximumAge:3600e3});
+});
 
 // ---------- the bottom bar ----------
 const TABS=[['home','الرئيسية','i-home'],['tasks','المهام','i-list'],['subjects','المواد','i-cap'],['prayer','الصلاة','i-mosque'],['settings','الإعدادات','i-gear']];
@@ -3265,7 +3336,7 @@ const AI_GUIDE=[
   [/نهايه اليوم|اخر اليوم|حصيله|ما خلصتش|لم اكمل|انقل.*بكره/,'**نهاية اليوم:** في صفحة «المهام» اضغط «نهاية اليوم»، أو انتظر تنبيه الساعة 9 مساءً. ترى ما أنجزته، وما لم يكتمل تنقله إلى الغد بزرّ، فيوضع في أقرب وقت فارغ بعيدًا عن المحاضرات والصلاة.',[['tasks','المهام']]],
   [/مراجع/,'**المراجعة المتباعدة:** حين تنجز مهمة مذاكرة تُضاف لها مراجعة بعد يوم، وبعد 3 أيام، وبعد أسبوع. تظهر في صفحة «المهام» في يومها، وتضع عليها علامة حين تراجعها أو تؤجّلها إلى الغد.',[['tasks','المهام']]],
   [/امتحان|اختبار|كويز|quiz|exam|ميدتيرم|فاينال/,'**الامتحانات:** من صفحة «المواد» اضغط «إضافة موعد امتحان». يظهر العدّ التنازلي في الرئيسية، ولونه حسب قربه: قادم، ثم هذا الأسبوع، ثم عاجل، ثم اليوم.',[['subjects','المواد']]],
-  [/صلا|اذان|مواقيت/,'**الصلاة:** صفحة «الصلاة» فيها مواقيت اليوم، وتنبيه قبل الأذان أو عنده. وفي الرئيسية بطاقة «الآن والتالي» تعرض الصلاة القادمة.',[['prayer','الصلاة']]],
+  [/صلا|اذان|مواقيت/,'**الصلاة:** صفحة «الصلاة» فيها مواقيت اليوم حسب مدينتك، وتغيّر المدينة وطريقة الحساب منها أو تضغط «حدّد موقعي». وفيها تنبيه قبل الأذان أو عنده. وفي الرئيسية بطاقة «الآن والتالي» تعرض الصلاة القادمة.',[['prayer','الصلاة']]],
   [/اذكار|ذكر|سبح/,'**الأذكار:** خانة «الأذكار» في الرئيسية فيها أذكار الصباح والمساء، ولكل ذكر عدّاد بعدد تكراره. ويصلك تنبيه بعد الفجر وبعد العصر.',[['azkar','الأذكار']]],
   [/تركيز|بومودورو|مؤقت|ساعه ايقاف|ستوب|تايمر|timer/,'**التركيز والمؤقّت:** من القائمة اختر «جلسة تركيز» (نصف ساعة ثم استراحة)، أو «المؤقّت» و«ساعة الإيقاف». وعند بدء المذاكرة يظهر دعاء قصير.',[]],
   [/اسم|اسمي|حساب|تسجيل|خروج|دخول/,'**الحساب والاسم:** من «الإعدادات» غيّر اسمك فيناديك به المنبّه، وسجّل الخروج أو بدّل الحساب. ولكل حساب مهامه وموادّه الخاصة.',[['settings','الإعدادات']]],
@@ -3278,7 +3349,7 @@ const PAGES={home:'الرئيسية',tasks:'المهام',subjects:'المواد
 
 // ---------- actions: the same ones for the smart assistant and the simple one ----------
 const calLink=(title,d,t,len)=>{const s=toMin(t),e=s+(len||15),f=m=>String(Math.floor(m/60)%24).padStart(2,'0')+String(m%60).padStart(2,'0')+'00',D=d.replace(/-/g,''),D2=e>=1440?addDays(d,1).replace(/-/g,''):D;
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+D+'T'+f(s)+'/'+D2+'T'+f(e%1440)+'&ctz=Africa/Cairo&details='+encodeURIComponent('من موقع Time Management')};
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+D+'T'+f(s)+'/'+D2+'T'+f(e%1440)+'&ctz='+encodeURIComponent(TZ)+'&details='+encodeURIComponent('من موقع Time Management')};
 const okDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&!isNaN(Date.parse(d+'T12:00:00Z'));
 const okTime=t=>/^\d{2}:\d{2}$/.test(String(t||''))&&toMin(t)<1440;
 const fixT=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?String(Math.min(23,+m[1])).padStart(2,'0')+':'+m[2]:''};
@@ -3384,7 +3455,7 @@ function aiSys(){
     'Use the tools to act (add alarms, tasks, exams, subjects, weekly entries; read a day\'s tasks; open a page). If the time or date of an alarm/task is missing or unclear, ask one short question instead of guessing. After an action, confirm in one sentence what was added.',
     'A website cannot set the phone\'s own Clock alarm. An alarm here rings inside the site while it is open, and its card has a button «أضف إلى تقويم Google» that gives a phone notification even when the site is closed. Say this when relevant; never claim you set the phone\'s clock.',
     'Do not give medical, legal or financial advice; for religious rulings refer to scholars. Do not invent features.',
-    'Now (Cairo): '+T+' ('+wday(T)+'), '+hmOf(c.min)+'. Tomorrow: '+addDays(T,1)+'. Weekday numbers: 0 Sunday, 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday.',
+    'Now (local time, '+TZ+', '+LOC.name+'): '+T+' ('+wday(T)+'), '+hmOf(c.min)+'. Tomorrow: '+addDays(T,1)+'. Weekday numbers: 0 Sunday, 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday.',
     'User name: '+(NM()||'(none)')+'.',
     'Today\'s tasks: '+(L.length?L.map(t=>(t.start||'--:--')+' '+t.title+(can(t)&&isDone(t)?' (done)':'')).join(' | '):'none')+'.',
     'Subjects: '+(S.length?S.map(x=>x.name+(x.cc?' ('+x.cc+')':'')).join(', '):'none yet')+'.',
@@ -3484,6 +3555,7 @@ function aiSetBox(dis){
 document.addEventListener('change',e=>{if(e.target.id!=='aiKey')return;const v=String(e.target.value||'').trim();if(v&&!/^[A-Za-z0-9_-]{30,60}$/.test(v)){toast('هذا لا يشبه مفتاح Gemini. انسخه كما هو من الصفحة.');return}setForce=true;put('settings/ai',r=>r.set({key:v})).then(ok=>{if(ok){aiModel='';toast(v?'فُعّل المساعد الذكي.':'حُذف المفتاح.')}})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aikeydel]');if(!b||!sure(b))return;setForce=true;put('settings/ai',r=>r.set({key:''})).then(ok=>{if(ok)toast('حُذف المفتاح.')})});
 
+try{freshPicks()}catch(e){}
 applyName();setInterval(greet,60000);applyLook(look.bg,look.clock);setMode(tmode,true);buildDials();buildTD();fillDays();fillBg();opts();route();boot(0);beat();
 }
 </script>
@@ -3719,6 +3791,15 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .aimic{border:1.5px solid var(--line);background:transparent;color:var(--acc)}
 .aimic[hidden]{display:none}
 .aimic.on{background:var(--red);border-color:var(--red);color:#fff}
+/* ---------- the place of the prayer times ---------- */
+.locb{display:grid;gap:10px;margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--paper);border:1.5px solid var(--line)}
+.locn{display:flex;align-items:center;gap:10px}
+.locn>.ic{flex:none;width:28px;height:28px;color:var(--acc)}
+.locn span{display:grid;line-height:1.4}
+.locn b{font-size:18px}
+.locn small{font-size:13px;color:var(--mute)}
+.locb select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.locb .wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 </style>
 </body>
 </html>
