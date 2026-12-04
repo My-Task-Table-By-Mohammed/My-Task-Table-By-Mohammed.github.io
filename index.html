@@ -2909,6 +2909,7 @@ function subjPage(){
       if(r.msW>=60e3)m+='<span class="mu">ذاكرت هذا الأسبوع: '+esc(hmS(r.msW))+'</span>';
       let ac='';
       if(okHttps(cf.url))ac+='<a class="ghost" href="'+esc(cf.url)+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-folder"/></svg>المادة العلمية</a>';
+      for(const x of (Array.isArray(cf.more)?cf.more:[]).filter(x=>x&&okHttps(x.u)).slice(0,6))ac+='<a class="ghost" href="'+esc(x.u)+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-folder"/></svg><bdi dir="ltr">'+esc(String(x.t||'مجلد').slice(0,30))+'</bdi></a>';
       if(cf.code)ac+='<button type="button" class="ghost" data-cpy="'+esc(cf.code)+'"><svg class="ic"><use href="#i-copy"/></svg>كود Classroom <bdi dir="ltr">'+esc(cf.code)+'</bdi></button><a class="ghost" href="https://classroom.google.com/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>افتح Classroom</a>';
       return '<article class="sj" style="--sc:'+col+'"><div class="sjt"><span class="sjn"><span class="sjc" dir="ltr">'+k+'</span><b dir="ltr">'+esc(n)+'</b>'+(sub?'<small dir="ltr">'+esc(sub)+'</small>':'')+'</span>'+ring1(p)+'</div><div class="sjm">'+m+'</div>'+(ac?'<div class="sja">'+ac+'</div>':'')+'</article>'}).join('')
       +'</div><p class="hint">يُحسب التقدّم من مهام المذاكرة التي فيها «Lecture» ورقمها، ومن مهامك التي اخترت لها المادة. حدّد عدد محاضرات كل مادة وروابطها من الإعدادات.</p></section>';
