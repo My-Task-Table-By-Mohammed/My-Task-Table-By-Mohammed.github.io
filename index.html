@@ -180,15 +180,16 @@ button:disabled{cursor:default;opacity:.4}
     <div class="brand" dir="ltr"><span class="bt">Time Management</span><span class="bs" id="brandFor">for Mohamed</span></div>
     <button type="button" class="hb" id="lookBtn" data-m="look" aria-label="المظهر: الخلفية والساعة"><svg class="ic"><use href="#i-brush"/></svg></button>
   </div>
-  <div class="orn ornc"><i></i><button type="button" class="luxb" id="luxBtn" aria-label="الساعة بتوقيت القاهرة، اضغط لعرضها بملء الشاشة"><span class="lux" id="lux"></span></button><i></i></div>
+  <div class="osen" id="luxSen" aria-hidden="true"></div>
+  <div class="orn ornc" id="luxDock"><span class="mtime" aria-hidden="true"><b dir="ltr"><span id="mHM">--:--</span><small id="mAP"></small></b><span class="msp"></span><small id="mDate"></small></span><i></i><button type="button" class="luxb" id="luxBtn" aria-label="الساعة بتوقيت القاهرة، اضغط لعرضها بملء الشاشة"><span class="lux" id="lux"></span></button><i></i></div>
   <div class="dclock" dir="ltr" aria-hidden="true"><span id="dcHM">--:--</span><span class="ds" id="dcS">:--</span><span class="dap" id="dcAP"></span></div>
   <p class="ddate" id="dcDate">بتوقيت القاهرة</p>
   <p class="hgreet" id="hGreet" hidden></p>
   <form class="namec" id="nameCard" hidden autocomplete="off"><b>بماذا نناديك؟</b><span>اكتب اسمك، فيناديك به المنبّه ويظهر في أعلى الصفحة.</span><div class="namer"><input id="nameIn" type="text" maxlength="24" placeholder="مثلًا: محمد" aria-label="اسمك" enterkeyhint="done"><button type="submit">حفظ</button></div><button type="button" class="namel" id="nameLater">لاحقًا</button></form>
+  <section class="ayah" id="ayah" aria-label="آية وذكر"></section>
   <section class="upn" id="upn" hidden aria-label="الآن والتالي"></section>
   <button type="button" class="homebtn" data-go="tasks"><span class="hbi"><svg class="ic"><use href="#i-list"/></svg></span><span class="hbt"><b>المهام</b><span id="homeSub">جارٍ تحميل المهام…</span></span><svg class="ic fw"><use href="#i-fwd"/></svg></button>
   <div class="dts" id="dts" hidden></div>
-  <section class="ayah" id="ayah" aria-label="آية وذكر"></section>
   <div class="tiles"><button type="button" class="tile" data-go="prayer"><span class="tic"><svg class="ic"><use href="#i-mosque"/></svg></span><b>مواقيت الصلاة</b><span class="ts" id="praySub">الجيزة</span></button><button type="button" class="tile tzk" data-go="azkar"><span class="tic"><svg class="ic"><use href="#i-star"/></svg></span><b>الأذكار</b><span class="ts" id="zkSub">لكل ذكر عدد تكراره</span></button><button type="button" class="tile sb" data-go="subjects"><span class="tic"><svg class="ic"><use href="#i-cap"/></svg></span><b>المواد</b><span class="ts" id="sjSub">التقدّم والروابط والامتحانات</span></button><button type="button" class="tile rep" data-go="report"><span class="tic"><svg class="ic"><use href="#i-chart"/></svg></span><b>التقرير الأسبوعي</b><span class="ts" id="repSub">ساعات المذاكرة والمهام</span></button></div>
   <p class="note" id="note"></p>
   <div class="snd" id="snd"><p>ليعمل المنبّه في موعد كل مهمة، اضغط «تشغيل المنبّه» واترك الموقع مفتوحًا وشاشة الجهاز مضاءة.</p><button type="button" class="pri" id="sndOn">تشغيل المنبّه</button></div>
@@ -2248,6 +2249,7 @@ function luxTick(){
   set('hS','rotate('+a+'deg)');set('hM','rotate('+((m+sec/60)*6).toFixed(2)+'deg)');set('hH','rotate('+((h+m/60)*30).toFixed(2)+'deg)');
   const hm=(h||12)+':'+String(m).padStart(2,'0'),ss=':'+String(sec).padStart(2,'0'),ap=h24<12?'AM':'PM';
   $('dcHM').textContent=hm;$('dcS').textContent=ss;$('dcAP').textContent=ap;
+  $('mHM').textContent=hm;$('mAP').textContent=ap;if(sec===0||!$('mDate').textContent)$('mDate').textContent=wday(c.date)+' '+dmon(c.date);
   if(!$('fsc').hidden){$('fsHM').textContent=hm;$('fsS').textContent=ss;$('fsAP').textContent=ap}
   if(c.min!==lxMin){lxMin=c.min;$('dcDate').textContent=wday(c.date)+' '+dmon(c.date)+' · بتوقيت القاهرة';for(const x of document.querySelectorAll('[data-clk]'))x.textContent=hmEn(c.min);$('luxBtn').setAttribute('aria-label','الساعة الآن '+hm12(c.min)+' بتوقيت القاهرة، اضغط لعرضها بملء الشاشة');fsInfo()}
 }
@@ -3059,6 +3061,26 @@ function setPage(){
   setH(el,h);
 }
 
+
+// ---------- the big clock shrinks into a bar at the top as the home page scrolls ----------
+let dockRaf=0;
+function dockCalc(){
+  dockRaf=0;
+  const o=$('luxDock'),b=$('luxBtn'),sen=$('luxSen');if(!o||!b||!sen||view!=='home')return;
+  const W=$('lux').offsetWidth||300,M=Math.min(68,W),R=Math.max(1,W-M),T=parseFloat(getComputedStyle(o).top)||8;
+  const S0=sen.getBoundingClientRect().top+window.scrollY+(parseFloat(getComputedStyle(o).marginTop)||0)-T;
+  const k=Math.min(1,Math.max(0,(window.scrollY-S0)/R)),sc=1-k*(1-M/W);
+  b.style.transform=k>0?'scale('+sc.toFixed(4)+')':'';
+  o.style.setProperty('--mh',M+'px');
+  o.style.setProperty('--ki',Math.max(0,1-k*3).toFixed(3));
+  o.style.setProperty('--kb',Math.min(1,Math.max(0,(k-.8)/.2)).toFixed(3));
+  o.style.setProperty('--kt',Math.min(1,Math.max(0,(k-.75)/.25)).toFixed(3));
+  o.classList.toggle('docked',k>=.999);
+}
+const dockSoon=()=>{if(!dockRaf)dockRaf=requestAnimationFrame(dockCalc)};
+window.addEventListener('scroll',dockSoon,{passive:true});
+window.addEventListener('resize',dockSoon);
+
 // ---------- the bottom bar ----------
 const TABS=[['home','الرئيسية','i-home'],['tasks','المهام','i-list'],['subjects','المواد','i-cap'],['prayer','الصلاة','i-mosque'],['settings','الإعدادات','i-gear']];
 function tabUI(){
@@ -3067,6 +3089,7 @@ function tabUI(){
   nb.hidden=view==='task';
   for(const b of nb.querySelectorAll('[data-nav]')){const v=b.dataset.nav,cur=v===view||(v==='home'&&(view==='report'||view==='azkar'));if(cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   document.documentElement.style.setProperty('--navh',(nb.hidden?0:nb.offsetHeight)+'px');
+  if(view==='home')dockSoon();
 }
 function navGo(v){
   try{buzz()}catch(e){}
@@ -3305,6 +3328,17 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .lby{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .lby button{min-height:42px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;font-weight:700}
 .lby button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+/* ---------- the big clock shrinks into a bar while scrolling ---------- */
+.osen{height:0}
+.ornc{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:3;pointer-events:none}
+.ornc>i{opacity:var(--ki,1)}
+.ornc .luxb{pointer-events:auto;transform-origin:50% 0;transition:none;will-change:transform}
+.ornc::before{content:"";position:absolute;left:50%;top:calc(-8px - env(safe-area-inset-top,0px));width:100vw;height:calc(var(--mh,68px) + 16px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.16);opacity:var(--kb,0);pointer-events:none}
+.mtime{position:absolute;top:0;inset-inline:0;height:var(--mh,68px);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--mh,68px) + 20px) minmax(0,1fr);align-items:center;opacity:var(--kt,0);pointer-events:none}
+.mtime b{justify-self:end;color:var(--acc);font:600 24px/1 "Playfair Display",serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.mtime b small{margin-left:5px;font-size:12px;letter-spacing:.06em}
+.mtime>small{justify-self:start;color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
+.mtime>.msp{display:block}
 </style>
 </body>
 </html>
