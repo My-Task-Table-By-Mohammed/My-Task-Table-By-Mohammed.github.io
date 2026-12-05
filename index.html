@@ -3745,18 +3745,21 @@ function srcOf(el){
 }
 function srcMenu(el,s){s=s||srcOf(el);if(!s)return;if(s.t)openTM(s.tid);else ibOpenSheet(s.it.id)}
 document.addEventListener('pointerdown',e=>{
+  if(drag){if(e.pointerId!==drag.pid)dragEnd(true);return}
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  const el=e.target.closest(DRAG_SRC);if(!el||selMode||drag)return;
+  const el=e.target.closest(DRAG_SRC);if(!el||selMode)return;
   lpCancel();
-  lp={el,x:e.clientX,y:e.clientY,t:setTimeout(()=>liftNow(el),480)};
+  lp={el,x:e.clientX,y:e.clientY,pid:e.pointerId,t:setTimeout(()=>liftNow(el),480)};
   el.classList.add('lpress');
 },{passive:true});
 function liftNow(el){
-  const L=lp;if(!L||L.el!==el)return;clearTimeout(L.t);lp=null;el.classList.remove('lpress');lpFired=Date.now();vib(18);
+  const L=lp;if(!L||L.el!==el)return;clearTimeout(L.t);lp=null;el.classList.remove('lpress');
+  if(!el.isConnected)return; // the page was redrawn under the finger: nothing to lift
+  lpFired=Date.now();vib(18);
   if(ro||!db){srcMenu(el);return}
-  liftStart(el,L.x,L.y);
+  liftStart(el,L.x,L.y,L.pid);
 }
-function liftStart(el,x,y){
+function liftStart(el,x,y,pid){
   const src=srcOf(el);if(!src)return;
   const r=el.getBoundingClientRect(),g=el.cloneNode(true);
   g.removeAttribute('id');for(const z of g.querySelectorAll('[id]'))z.removeAttribute('id');
@@ -3765,7 +3768,14 @@ function liftStart(el,x,y){
   document.body.appendChild(g);
   const lab=document.createElement('div');lab.className='draglab';lab.setAttribute('role','status');lab.setAttribute('aria-live','polite');document.body.appendChild(lab);
   el.classList.add('dragsrc');document.body.classList.add('dragging');
-  drag={el,g,lab,src,x0:x,y0:y,dx:x-r.left,dy:y-r.top,x,y,moved:false,tg:null,raf:0,dw:0};
+  // a phone keeps sending the finger's moves to the card it touched, even after that card is redrawn away
+  // (when another day opens under the finger): so listen on the card itself, not only on the page
+  const tm=e=>{if(!drag)return;e.preventDefault();e.stopPropagation();const t=e.touches[0];if(t)dragMove(t.clientX,t.clientY)};
+  const te=e=>{if(!drag)return;e.stopPropagation();if(!e.touches.length)dragEnd(false)};
+  const tc=e=>{if(!drag)return;e.stopPropagation();dragEnd(true)};
+  el.addEventListener('touchmove',tm,{passive:false});el.addEventListener('touchend',te);el.addEventListener('touchcancel',tc);
+  drag={el,g,lab,src,pid,x0:x,y0:y,dx:x-r.left,dy:y-r.top,x,y,moved:false,tg:null,raf:0,dw:0,last:Date.now(),
+    off:()=>{el.removeEventListener('touchmove',tm,{passive:false});el.removeEventListener('touchend',te);el.removeEventListener('touchcancel',tc)}};
   dropBar();dragLabel();
 }
 // the bar of quick places to drop on
@@ -3846,7 +3856,7 @@ function dragLabel(){
   const s=p&&p.lab?p.lab:drag.moved?(S.it?'اسحبها إلى يوم أو إلى مربع أولوية':'فوق مهمة لتتبادلا، أو وقت فارغ، أو يوم'):(S.it?'حرّكها لتنقلها، أو اتركها لتفتحها':'حرّكها لتنقلها، أو اتركها لتظهر خياراتها');
   if(L._s!==s){L._s=s;L.textContent=s}
   L.classList.toggle('ok',!!(p&&p.ok));L.classList.toggle('no',!!(p&&!p.ok&&p.lab));
-  L.style.left=Math.min(innerWidth-24,Math.max(24,drag.x))+'px';L.style.top=Math.max(6,drag.y-drag.dy-44)+'px';
+  const w=L.offsetWidth||200;L.style.left=Math.min(innerWidth-w/2-6,Math.max(w/2+6,drag.x))+'px';L.style.top=Math.max(6,drag.y-drag.dy-44)+'px';
 }
 function dragAim(x,y){
   const tg=dropAt(x,y),old=drag.tg,changed=!tg!==!old||(tg&&(tg.el!==old.el||tg.k!==old.k||tg.v!==old.v));
@@ -3859,7 +3869,7 @@ function dragAim(x,y){
   dragLabel();
 }
 function dragMove(x,y){
-  if(!drag)return;drag.x=x;drag.y=y;
+  if(!drag)return;drag.x=x;drag.y=y;drag.last=Date.now();
   if(!drag.moved){if(Math.hypot(x-drag.x0,y-drag.y0)<12)return;drag.moved=true;document.body.classList.add('dmoved')}
   drag.g.style.left=(x-drag.dx)+'px';drag.g.style.top=(y-drag.dy)+'px';
   dragAim(x,y);
@@ -3868,9 +3878,14 @@ function dragMove(x,y){
 // near the top or just above the bar, the page scrolls by itself
 function dragScroll(){
   if(!drag)return;drag.raf=0;
-  const y=drag.y,b=$('dropBar'),bt=b&&b.classList.contains('on')?b.getBoundingClientRect().top:innerHeight;
-  let v=0;if(y<90)v=-Math.ceil((90-y)/5);else if(y>bt-80&&y<bt)v=Math.ceil((y-(bt-80))/5);
-  if(v){const s0=scrollY;scrollBy(0,v);if(scrollY!==s0)dragAim(drag.x,drag.y);drag.raf=requestAnimationFrame(dragScroll)}
+  const y=drag.y,x=drag.x,b=$('dropBar'),bt=b&&b.classList.contains('on')?b.getBoundingClientRect().top:innerHeight;
+  let v=0,more=false;if(y<90)v=-Math.ceil((90-y)/5);else if(y>bt-80&&y<bt)v=Math.ceil((y-(bt-80))/5);
+  if(v){const s0=scrollY;scrollBy(0,v);if(scrollY!==s0){dragAim(x,y);more=true}}
+  const ds=$('days');
+  if(ds&&view==='tasks'&&tmode==='day'&&ds.scrollWidth>ds.clientWidth+2){const r=ds.getBoundingClientRect();
+    if(y>=r.top&&y<=r.bottom){const h=x<r.left+48?-Math.ceil((r.left+48-x)/4):x>r.right-48?Math.ceil((x-(r.right-48))/4):0;
+      if(h){const l0=ds.scrollLeft;ds.scrollBy({left:h});if(ds.scrollLeft!==l0){dragAim(x,y);more=true}}}}
+  if(more)drag.raf=requestAnimationFrame(dragScroll);
 }
 // staying over a day opens it, so the task can be dropped on one of its tasks or in its free time
 function dwellDay(){
@@ -3880,7 +3895,7 @@ function dwellDay(){
 }
 async function dragEnd(cancel){
   if(!drag)return;const d=drag;drag=null;
-  clearTimeout(d.dw);cancelAnimationFrame(d.raf);
+  clearTimeout(d.dw);cancelAnimationFrame(d.raf);try{d.off()}catch(e){}
   d.g.remove();d.lab.remove();d.el.classList.remove('dragsrc');document.body.classList.remove('dragging','dmoved');
   if(d.tg)d.tg.el.classList.remove('droptgt','dropno');
   const b=$('dropBar');if(b)b.classList.remove('on');
@@ -3944,6 +3959,9 @@ document.addEventListener('touchend',e=>{if(drag&&!e.touches.length)dragEnd(fals
 document.addEventListener('touchcancel',()=>{if(drag)dragEnd(true)},{passive:true});
 document.addEventListener('scroll',()=>{if(!drag)lpCancel()},{passive:true,capture:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag){e.stopImmediatePropagation();dragEnd(true)}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lpCancel();if(drag)dragEnd(true)}});
+window.addEventListener('blur',()=>{lpCancel();if(drag)dragEnd(true)});
+setInterval(()=>{if(drag&&Date.now()-drag.last>20000)dragEnd(true)},3000);
 // a long press may also arrive as a context menu (and a right click on a computer opens the menu)
 document.addEventListener('contextmenu',e=>{
   const el=e.target.closest(DRAG_SRC);if(!el)return;e.preventDefault();
