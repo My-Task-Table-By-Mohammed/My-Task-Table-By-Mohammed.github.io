@@ -4,6 +4,8 @@
 //   • a Cron Trigger that runs every minute:  * * * * *
 // Nothing else: it makes its own push keys the first time it runs.
 //
+// Free plan is enough: one run a minute, a few messages each time.
+//
 // The site sends it the reminders of the coming day and a half (signed in with Firebase).
 // Every minute it sends the reminders that are due to every phone that turned notifications on.
 
@@ -92,7 +94,7 @@ async function savePlan(env, uid, items) {
 // ---------- every minute ----------
 async function tick(env, now) {
   await setup(env);
-  const due = (await env.DB.prepare('SELECT uid, id, title, body, tag FROM items WHERE sent=0 AND at <= ?1 AND at > ?2 ORDER BY at LIMIT 100')
+  const due = (await env.DB.prepare('SELECT uid, id, title, body, tag FROM items WHERE sent=0 AND at <= ?1 AND at > ?2 ORDER BY at LIMIT 15')
     .bind(now + 30e3, now - 15 * 60e3).all()).results || [];
   if (!due.length) return 0;
   await env.DB.batch(due.map(d => env.DB.prepare('UPDATE items SET sent=1 WHERE uid=?1 AND id=?2').bind(d.uid, d.id)));
@@ -134,8 +136,17 @@ async function vapid(env) {
   return vapid.k;
 }
 
+// signed once for each push service and reused for 6 hours (the free plan allows little work per request)
+const authCache = new Map();
 async function vapidAuth(endpoint, key) {
   const aud = new URL(endpoint).origin;
+  const c = authCache.get(aud);
+  if (c && c.until > Date.now()) return c.value;
+  const value = await vapidSign(aud, key);
+  authCache.set(aud, { value, until: Date.now() + 6 * 3600e3 });
+  return value;
+}
+async function vapidSign(aud, key) {
   const enc = s => b64u(new TextEncoder().encode(JSON.stringify(s)));
   const unsigned = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: SITE });
   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key.priv, new TextEncoder().encode(unsigned)));
