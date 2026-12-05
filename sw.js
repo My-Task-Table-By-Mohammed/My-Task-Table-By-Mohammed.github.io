@@ -19,3 +19,25 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>keepCopy(r,res))));
   }
 });
+
+// Notifications while the app is closed: the notification service sends them, this shows them.
+// When the site is open on the screen it rings by itself, so nothing is shown twice.
+self.addEventListener('push',e=>{
+  let m={};
+  try{m=e.data?e.data.json():{}}catch(x){m={body:e.data?e.data.text():''}}
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
+    if(m.tag!=='test'&&cs.some(c=>c.visibilityState==='visible'))return;
+    return self.registration.showNotification(m.title||'Time Management',{
+      body:m.body||'',tag:m.tag||'tm',renotify:true,requireInteraction:true,
+      icon:'icons/icon-192.png',badge:'icons/icon-192.png',lang:'ar',dir:'auto',
+      vibrate:[300,150,300,150,300],data:{url:'./'}
+    });
+  }));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
+    const c=cs.find(x=>'focus' in x);
+    return c?c.focus():self.clients.openWindow('./');
+  }));
+});

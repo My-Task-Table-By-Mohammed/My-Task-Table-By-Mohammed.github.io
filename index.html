@@ -866,8 +866,20 @@ button:disabled{cursor:default;opacity:.4}
 <label class="sw"><input id="oVoice" type="checkbox"> قراءة التنبيه بالصوت</label>
 <label class="sw"><input id="oBreaks" type="checkbox"> استراحة 5 دقائق كل نصف ساعة مذاكرة</label>
 <label class="sw"><input id="oDua" type="checkbox"> دعاء قبل المذاكرة عند بدء كل مهمة أو جلسة تركيز</label>
-<p class="hint">يرنّ المنبّه ما دام الموقع مفتوحًا فقط. علامات الإنجاز ووقت المذاكرة تصل إلى والدك مباشرة.</p>
+<p class="hint">يرنّ المنبّه ما دام الموقع مفتوحًا. علامات الإنجاز ووقت المذاكرة تصل إلى والدك مباشرة.</p>
+<div class="pushB" id="pushB">
+<b>إشعارات والتطبيق مغلق</b>
+<p class="hint" id="pushSt"></p>
+<div class="pushR"><button type="button" class="ghost" id="pushGo">فعّل الإشعارات</button><button type="button" class="ghost" id="pushTry" hidden>أرسل إشعار تجربة</button><button type="button" class="ghost" id="pushStop" hidden>أوقف الإشعارات</button></div>
+<div id="pushUrlBox" hidden><label for="pushUrlIn">رابط خدمة الإشعارات</label><input id="pushUrlIn" type="url" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://….workers.dev"><button type="button" class="ghost" id="pushUrlSave">احفظ الرابط</button></div>
+</div>
 </div></div></div>
+<style>
+.pushB{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding:12px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.pushR{display:flex;flex-wrap:wrap;gap:8px}
+#pushUrlBox:not([hidden]){display:flex;flex-direction:column;gap:6px}
+#pushUrlIn{text-align:left}
+</style>
 
 <style>
 .tmr{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;background:var(--bgL)}
@@ -1432,6 +1444,32 @@ const EN_TXT=`أ+|A+
 كود المادة (اختياري)، مثال: MTH002|Subject code (optional), e.g. MTH002
 أنجزها بسرعة، ولا تأخذ وقتًا كثيرًا|Do it quickly; don't spend long on it
 حان وقت أذكار الصباح|Time for the morning adhkar
+إشعارات والتطبيق مغلق|Notifications while the app is closed
+فعّل الإشعارات|Turn on notifications
+أرسل إشعار تجربة|Send a test notification
+أوقف الإشعارات|Turn off notifications
+رابط خدمة الإشعارات|Notification service link
+احفظ الرابط|Save the link
+تعمل بعد تثبيت الموقع كتطبيق من Chrome وتسجيل الدخول.|Works once the site is installed as an app from Chrome and you are signed in.
+تحتاج خطوة إعداد واحدة: الصق رابط خدمة الإشعارات هنا واحفظه.|One setup step is needed: paste the notification service link here and save it.
+الإشعارات ممنوعة لهذا الموقع. اسمح بها من إعدادات المتصفح: القفل بجانب العنوان ← الإشعارات.|Notifications are blocked for this site. Allow them in the browser settings: the lock beside the address → Notifications.
+مفعّلة على هذا الجهاز: تصلك تنبيهات المهام والصلاة والأذكار حتى لو كان التطبيق مغلقًا. افتح التطبيق مرة كل يوم أو يومين ليصله الجديد.|On for this device: task, prayer and adhkar reminders reach you even when the app is closed. Open the app once every day or two so it gets the latest.
+فعّلها لتصلك تنبيهات المهام والصلاة والأذكار حتى لو كان التطبيق مغلقًا.|Turn them on to get task, prayer and adhkar reminders even when the app is closed.
+هذا المتصفح لا يدعم الإشعارات. افتح الموقع في Chrome.|This browser doesn't support notifications. Open the site in Chrome.
+أضف رابط خدمة الإشعارات أولًا.|Add the notification service link first.
+لم يُسمح بالإشعارات. اسمح بها من إعدادات المتصفح لهذا الموقع.|Notifications weren't allowed. Allow them for this site in the browser settings.
+تمّ. وصلك إشعار تجربة، وستصلك التنبيهات حتى لو كان التطبيق مغلقًا.|Done. A test notification was sent, and reminders will reach you even when the app is closed.
+تعذّر تفعيل الإشعارات، تأكد من الإنترنت ثم حاول مرة أخرى.|Couldn't turn on notifications. Check your internet and try again.
+أوقفت الإشعارات على هذا الجهاز.|Notifications are off on this device.
+أُرسل إشعار تجربة.|A test notification was sent.
+لم يصل الإشعار، أوقف الإشعارات ثم فعّلها مرة أخرى.|The notification didn't arrive. Turn notifications off, then on again.
+تعذّر الإرسال، تأكد من الإنترنت.|Couldn't send. Check your internet.
+الرابط غير صحيح. انسخه كما هو من Cloudflare.|That link isn't right. Copy it exactly as it is from Cloudflare.
+لا يردّ هذا الرابط. تأكد منه ومن ربط قاعدة البيانات.|That link doesn't answer. Check it and the database binding.
+حُفظ الرابط. اضغط «فعّل الإشعارات».|Link saved. Tap “Turn on notifications”.
+حُذف الرابط.|Link removed.
+راجع مهام الغد وتأكد منها.|Review tomorrow's tasks and check them.
+هل أنهيت هذه المهمة؟|Did you finish this task?
 حان وقت أذكار المساء|Time for the evening adhkar
 لكل ذكر عدده|Each dhikr has its count
 مثال: إنهاء Calculus حتى Lecture 12|e.g. Finish Calculus up to Lecture 12
@@ -1466,7 +1504,7 @@ const EN_TXT=`أ+|A+
 أنا مساعدك في الموقع. أشرح لك المميزات وطريقة الاستخدام، وأضع لك المنبّهات والمهام.|I'm your assistant on the site. I explain the features and how to use them, and set alarms and tasks for you.
 جدولك في مكان واحد: المهام والمحاضرات، والمذاكرة والمراجعة، ومواقيت الصلاة والأذكار.|Your schedule in one place: tasks and lectures, study and review, prayer times and adhkar.
 يعمل الآن بالإجابات الجاهزة والمنبّهات. لفهم أي طلب بالكلام فعّل المساعد الذكي مجانًا.|It now works with ready answers and alarms. To understand any spoken request, turn on the smart assistant for free.
-يرنّ المنبّه ما دام الموقع مفتوحًا فقط. علامات الإنجاز ووقت المذاكرة تصل إلى والدك مباشرة.|The alarm only rings while the site is open. Ticks and study time reach your father right away.
+يرنّ المنبّه ما دام الموقع مفتوحًا. علامات الإنجاز ووقت المذاكرة تصل إلى والدك مباشرة.|The alarm rings while the site is open. Ticks and study time reach your father right away.
 ليعمل المنبّه في موعد كل مهمة، اضغط «تشغيل المنبّه» واترك الموقع مفتوحًا وشاشة الجهاز مضاءة.|For the alarm to ring at each task's time, tap “Turn on the alarm” and keep the site open and the screen on.
 تُضاف مواعيد الأسبوعين القادمين إلى المهام وحدها. وإن حذفت محاضرة من يومها فلا تعود في ذلك اليوم.|The next two weeks are added to your tasks automatically. If you delete a lecture from its day, it won't come back that day.
 المساعد يعمل الآن بالإجابات الجاهزة. ولكي يفهم أي طلب بالكلام، أضف مفتاح Gemini المجاني من Google.|The assistant now uses ready answers. To understand any request, add a free Gemini key from Google.
@@ -1947,6 +1985,13 @@ const T_=x=>{const r=trCore(String(x).trim());if(r==null)throw 0;return r};
 const U_=x=>{const r=trCore(String(x).trim());return '\u0001'+(r==null?x:r)+'\u0002'};
 const PRAY_EN={'الفجر':'Fajr','الشروق':'Sunrise','الظهر':'Dhuhr','العصر':'Asr','المغرب':'Maghrib','العشاء':'Isha','الجمعة':'Jumu\'ah'};
 const EN_P=[
+  [/^بقيت 5 دقائق على نهاية وقت (.+)$/,m=>'5 minutes left for '+U_(m[1])],
+  [/^انتهى وقت (.+)$/,m=>"Time's up for "+U_(m[1])],
+  [/^حان وقت صلاة (.+)$/,m=>"It's time for "+(PRAY_EN[m[1]]||T_(m[1]))+' prayer'],
+  [/^اقترب أذان (.+)$/,m=>(PRAY_EN[m[1]]||T_(m[1]))+' adhan is near'],
+  [/^الأذان الساعة (.+)\. توضّأ واستعدّ للصلاة\.$/,m=>'The adhan is at '+T_(m[1])+'. Make wudu and get ready to pray.'],
+  [/^حان الآن وقت صلاة (.+)\. تقبّل الله منك\.$/,m=>"It's now time for "+(PRAY_EN[m[1]]||T_(m[1]))+' prayer. May Allah accept from you.'],
+  [/^حان وقت (.+)$/,m=>"It's time for "+U_(m[1])],
   [/^أُنجز (\d+) من (\d+)$/,m=>'Done '+m[1]+' of '+m[2]],
   [/^أنجزت (\d+) من (\d+)$/,m=>'Done '+m[1]+' of '+m[2]],
   [/^(\d+) من (\d+)$/,m=>m[1]+' of '+m[2]],
@@ -2395,6 +2440,126 @@ function remind(){
     if(c.min>=sm&&c.min<sm+10&&!fired[k]&&!on(c.date,'plan','all')){mark(k);return ring({type:'plan',d:c.date})}
   }
 }
+// ---------- notifications while the app is closed (sent by the notification service, push/worker.js) ----------
+const PUSH0='';   // the service's address once it is set up; until then it comes from the settings
+let pushUrl=PUSH0,pushLast='',pushAt=0,pushBusy=false;
+const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&fireOn()&&!!UID;
+const pushWant=()=>keep.get('mh-push',0)===1;
+const trN=x=>{x=String(x||'');if(!EN_MODE||!x)return x;try{return String(T_(x)).replace(/[\u0001\u0002]/g,'')}catch(e){return x}};
+const unb64=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o};
+// the moment a day's minute falls, in the time zone the site uses
+function atOf(d,min){
+  const dd=x=>{const [y,m,da]=x.split('-').map(Number);return Date.UTC(y,m-1,da)};
+  let t=dd(d)+min*60e3;
+  for(let i=0;i<3;i++){const c=cairo(t),diff=(dd(c.date)-dd(d))/60e3+c.min-min;if(!diff)break;t-=diff*60e3}
+  return t;
+}
+// the same reminders the site rings for, for the coming two and a half days
+function pushPlan(){
+  const out=[],now=Date.now(),lim=now+60*3600e3,c=cairo(),seen=new Set();
+  const add=(id,at,title,body,tag)=>{if(Number.isFinite(at)&&at>now+15e3&&at<lim&&!seen.has(id)){seen.add(id);out.push({id,at:Math.round(at),title:trN(title),body:trN(body),tag:tag||id})}};
+  for(const d of [c.date,addDays(c.date,1),addDays(c.date,2)]){
+    for(const t of dayT(d)){
+      const sm=toMin(t.start);
+      if(!t.remind||!Number.isFinite(sm)||(can(t)&&isDone(t)))continue;
+      const b=(Array.isArray(t.items)?t.items:[]).map(x=>x.text).filter(Boolean).join(' · ')||t.note||'';
+      add(d+'|t|'+t.id+'|'+t.start,atOf(d,sm),t.kind==='study'?'حان وقت '+t.title:t.title,b,'t-'+t.id);
+    }
+    const all=withPlan(d),ends=all.map((t,i)=>endOf(t,all[i+1]));
+    for(let i=0;i<all.length;i++){
+      const t=all[i],s0=toMin(t.start),e=ends[i];
+      if(t.kind!=='study'||!t.remind||isDone(t)||!(e-s0>=20))continue;
+      add(d+'|e5|'+t.id+'|'+e,atOf(d,e-5),'بقيت 5 دقائق على نهاية وقت '+t.title,'','e-'+t.id);
+      add(d+'|e0|'+t.id+'|'+e,atOf(d,e),'انتهى وقت '+t.title,'هل أنهيت هذه المهمة؟','e-'+t.id);
+    }
+    const p=prayOf(d);
+    if(cfg.pray!==false){
+      const lead=leadMin();
+      for(const [k] of PRN){
+        if(k==='sunrise'||!Number.isFinite(p[k]))continue;
+        const nm=prName(k,d),time=hm12(cairo(p[k]).min);
+        add(d+'|p|'+k+'|'+lead,p[k]-lead*60e3,lead?'اقترب أذان '+nm:'حان وقت صلاة '+nm,lead?'الأذان الساعة '+time+'. توضّأ واستعدّ للصلاة.':'حان الآن وقت صلاة '+nm+'. تقبّل الله منك.','p-'+k);
+      }
+    }
+    if(pref.azkRem!==false)for(const [w,k,after] of [['sabah','fajr',35],['masa','asr',30]]){
+      if(!Number.isFinite(p[k])||(d===c.date&&zkDoneCount(w)>=AZ[w].length))continue;
+      add(d+'|z|'+w,p[k]+after*60e3,'حان وقت '+(w==='sabah'?'أذكار الصباح':'أذكار المساء'),'','z-'+w);
+    }
+    if(cfg.plan!==false&&!on(d,'plan','all'))for(const hm of NIGHT)add(d+'|n|'+hm,atOf(d,toMin(hm)),'جهّز مهام الغد','راجع مهام الغد وتأكد منها.','plan');
+  }
+  if(cd.endAt)add('cd|'+cd.endAt,cd.endAt,'انتهى المؤقّت','','cd');
+  return out.sort((a,b)=>a.at-b.at).slice(0,250);
+}
+async function pushSub(){try{const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch(e){return null}}
+async function pushPost(path,body){
+  const u=firebase.auth().currentUser;if(!u||!pushUrl)throw 0;
+  const txt=JSON.stringify(Object.assign({token:await u.getIdToken()},body));
+  const r=await fetch(pushUrl+path,{method:'POST',headers:{'content-type':'application/json'},body:txt,keepalive:txt.length<60000});
+  if(!r.ok)throw r.status;return r.json();
+}
+async function pushTick(force){
+  if(pushBusy||!pushUrl||!pushCan()||!pushWant()||Notification.permission!=='granted'||!ready)return;
+  pushBusy=true;
+  try{
+    const sub=await pushSub();if(!sub)return;
+    const items=pushPlan(),h=JSON.stringify([pushUrl,sub.endpoint,items]);
+    if(!force&&h===pushLast&&Date.now()-pushAt<6*3600e3)return;
+    await pushPost('/sync',{sub:sub.toJSON(),items});
+    pushLast=h;pushAt=Date.now();
+  }catch(e){}finally{pushBusy=false}
+}
+async function pushEnable(){
+  if(!pushCan())return toast('هذا المتصفح لا يدعم الإشعارات. افتح الموقع في Chrome.',6000);
+  if(!pushUrl)return toast('أضف رابط خدمة الإشعارات أولًا.',5000);
+  let perm=Notification.permission;
+  try{if(perm!=='granted')perm=await Notification.requestPermission()}catch(e){}
+  if(perm!=='granted'){pushUI();return toast('لم يُسمح بالإشعارات. اسمح بها من إعدادات المتصفح لهذا الموقع.',6000)}
+  try{
+    const k=unb64((await (await fetch(pushUrl+'/key')).json()).key);
+    const reg=await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js');
+    let sub=await reg.pushManager.getSubscription();
+    const old=sub&&sub.options&&sub.options.applicationServerKey?new Uint8Array(sub.options.applicationServerKey):null;
+    if(sub&&(!old||old.join()!==k.join())){await sub.unsubscribe();sub=null}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+    keep.put('mh-push',1);pushLast='';
+    await pushPost('/sync',{sub:sub.toJSON(),items:pushPlan()});
+    pushLast='';pushTick(true);
+    await pushPost('/test',{});
+    toast('تمّ. وصلك إشعار تجربة، وستصلك التنبيهات حتى لو كان التطبيق مغلقًا.',6000);
+  }catch(e){toast('تعذّر تفعيل الإشعارات، تأكد من الإنترنت ثم حاول مرة أخرى.',6000)}
+  pushUI();
+}
+async function pushDisable(){
+  keep.put('mh-push',0);
+  const sub=await pushSub();
+  if(sub){try{await pushPost('/unsub',{endpoint:sub.endpoint})}catch(e){}try{await sub.unsubscribe()}catch(e){}}
+  pushUI();toast('أوقفت الإشعارات على هذا الجهاز.');
+}
+function pushUI(){
+  const st=$('pushSt');if(!st)return;
+  const can=pushCan(),perm=can?Notification.permission:'',on=can&&pushWant()&&perm==='granted';
+  $('pushUrlBox').hidden=!!PUSH0||!can||ro;
+  if(!PUSH0&&document.activeElement!==$('pushUrlIn'))$('pushUrlIn').value=pushUrl;
+  $('pushGo').hidden=!can||on||!pushUrl||perm==='denied';$('pushTry').hidden=$('pushStop').hidden=!on||!pushUrl;
+  st.textContent=!can?'تعمل بعد تثبيت الموقع كتطبيق من Chrome وتسجيل الدخول.'
+    :!pushUrl?'تحتاج خطوة إعداد واحدة: الصق رابط خدمة الإشعارات هنا واحفظه.'
+    :perm==='denied'?'الإشعارات ممنوعة لهذا الموقع. اسمح بها من إعدادات المتصفح: القفل بجانب العنوان ← الإشعارات.'
+    :on?'مفعّلة على هذا الجهاز: تصلك تنبيهات المهام والصلاة والأذكار حتى لو كان التطبيق مغلقًا. افتح التطبيق مرة كل يوم أو يومين ليصله الجديد.'
+    :'فعّلها لتصلك تنبيهات المهام والصلاة والأذكار حتى لو كان التطبيق مغلقًا.';
+}
+$('pushGo').addEventListener('click',pushEnable);
+$('pushStop').addEventListener('click',pushDisable);
+$('pushTry').addEventListener('click',async()=>{try{const r=await pushPost('/test',{});toast(r.sent?'أُرسل إشعار تجربة.':'لم يصل الإشعار، أوقف الإشعارات ثم فعّلها مرة أخرى.',5000)}catch(e){toast('تعذّر الإرسال، تأكد من الإنترنت.',5000)}});
+$('pushUrlSave').addEventListener('click',async()=>{
+  let v=$('pushUrlIn').value.trim().replace(/\/+$/,'');
+  if(v&&!/^https?:\/\//i.test(v))v='https://'+v;
+  if(v&&!/^https:\/\/[^\s/]+\.[^\s/]+$/i.test(v))return toast('الرابط غير صحيح. انسخه كما هو من Cloudflare.',5000);
+  try{if(v){const r=await fetch(v+'/key');const j=await r.json();if(!j.key)throw 0}}catch(e){return toast('لا يردّ هذا الرابط. تأكد منه ومن ربط قاعدة البيانات.',6000)}
+  if(await put('settings/push',r=>r.set({url:v}))){pushUrl=PUSH0||v;pushLast='';pushUI();toast(v?'حُفظ الرابط. اضغط «فعّل الإشعارات».':'حُذف الرابط.',5000)}
+});
+setInterval(()=>pushTick(),60e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pushTick()});
+
 let autoBusy=false,zkForce=false;
 async function auto(){
   if(autoBusy||!db||ro||!live)return;
@@ -3247,6 +3412,7 @@ function opts(){
   const v=$('oVoice');v.checked=!!pref.voice&&!!tts;v.disabled=!tts;$('oDua').checked=pref.dua!==false;
   const k=$('oBreaks');k.checked=!!cfg.breaks;k.disabled=!db||ro;
   for(const x of document.querySelectorAll('input[name=tone]'))x.checked=x.value===pref.tone;
+  pushUI();
 }
 function paint(){
   const n=Date.now();let ended=false;
@@ -4047,6 +4213,7 @@ function listen(){
   db.collection('checks').where('date','>=',from).onSnapshot(s=>{checks=new Map(s.docs.map(x=>[x.id,x.data()]));done('c',s)},fail);
   db.collection('sessions').where('date','>=',from).onSnapshot(s=>{sess=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));done('s',s)},fail);
   db.collection('dates').onSnapshot(s=>{dates=s.docs.map(x=>Object.assign({},x.data(),{id:x.id})).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date||''));done('d',s);if(!$('datesS').hidden)fillDates()},fail);
+  db.doc('settings/push').onSnapshot(s=>{const u=s.exists?String((s.data()||{}).url||''):'';pushUrl=PUSH0||(/^https:\/\//.test(u)?u.replace(/\/+$/,''):'');pushUI();setTimeout(()=>pushTick(),3000)},()=>{});
   db.doc('settings/nash').onSnapshot(s=>{const d=s.exists?s.data():null;nashMine=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x&&(x.k==='v'||x.k==='l')&&/^[A-Za-z0-9_-]{10,64}$/.test(x.id||'')).map(x=>({k:x.k,id:x.id,t:String(x.t||'').slice(0,120)}));audUI()},()=>{});
   const T0=today(),rr=()=>{if(ready)render()};
   db.doc('settings/features').onSnapshot(s=>{ft=Object.assign({},FT0,s.exists?s.data():{});rr()},()=>{});
