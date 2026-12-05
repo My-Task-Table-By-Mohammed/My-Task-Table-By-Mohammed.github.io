@@ -10,6 +10,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);
   if(u.origin===self.location.origin){
     if(u.pathname.includes('/add/'))return; // links sent by Claude: always fresh
+    if(u.pathname.includes('/img/space/')){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>keepCopy(r,res))));return} // pictures of space never change
     e.respondWith(fetch(r).then(res=>keepCopy(r,res)).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./index.html'))));
     return;
   }

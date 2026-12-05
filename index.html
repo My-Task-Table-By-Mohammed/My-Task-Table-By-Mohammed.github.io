@@ -36,6 +36,12 @@
 [data-bg=nebula]{--bgL:var(--starsA) 0 0/300px 300px,radial-gradient(60% 45% at 78% 22%,rgba(128,88,190,.28),transparent 70%),radial-gradient(55% 40% at 18% 72%,rgba(40,132,150,.22),transparent 70%),radial-gradient(40% 30% at 55% 50%,rgba(205,120,165,.1),transparent 70%),#090a1d}
 [data-bg=aurora]{--bgL:var(--starsB) 0 0/420px 420px,radial-gradient(90% 32% at 50% 14%,rgba(70,215,175,.16),transparent 70%),radial-gradient(60% 22% at 30% 28%,rgba(90,165,235,.12),transparent 70%),linear-gradient(180deg,#041016 0%,#071c24 60%,#0a2630 100%)}
 [data-bg=moon]{--bgL:var(--moonF) left -70px bottom -70px/260px 260px no-repeat,radial-gradient(circle at 60px calc(100% - 60px),rgba(255,244,214,.16),rgba(255,244,214,0) 240px),var(--starsA) 0 0/300px 300px,radial-gradient(130% 90% at 80% 0%,#1d2840 0%,#0e1424 50%,#070a13 100%)}
+[data-bg=earthnow]{--bgL:var(--plLive,none) 50% 0/clamp(440px,124%,760px) auto no-repeat,var(--starsA) 0 0/300px 300px,var(--starsB) 140px 90px/420px 420px,radial-gradient(130% 70% at 50% 100%,#0a1830 0%,#050a17 55%,#02040b 100%)}
+[data-bg=globe]{--bgL:url(img/space/bg-globe.webp) calc(100% + 150px) -30px/clamp(400px,112%,780px) auto no-repeat,var(--starsA) 0 0/300px 300px,var(--starsB) 140px 90px/420px 420px,radial-gradient(70% 45% at 85% 20%,rgba(40,95,200,.2),transparent 70%),linear-gradient(180deg,#03060f,#050b1c)}
+[data-bg=citylights]{--bgL:url(img/space/bg-lights.webp) 50% 72%/clamp(640px,170%,1350px) auto no-repeat,var(--starsA) 0 0/300px 300px,radial-gradient(120% 60% at 50% 100%,#0b1426 0%,#03060d 60%,#010205 100%)}
+[data-bg=earthrise]{--bgL:url(img/space/bg-moonhz.webp) 50% 100%/clamp(720px,200%,1650px) auto no-repeat,url(img/space/bg-earthhalf.webp) 50% 2%/clamp(400px,112%,720px) auto no-repeat,var(--starsA) 0 0/300px 300px,var(--starsB) 140px 90px/420px 420px,linear-gradient(180deg,#010208,#03050c)}
+[data-bg=saturn]{--bgL:url(img/space/bg-saturn.webp) 50% 30%/clamp(380px,125%,920px) auto no-repeat,var(--starsA) 0 0/300px 300px,var(--starsB) 140px 90px/420px 420px,radial-gradient(80% 50% at 50% 30%,rgba(150,120,70,.12),transparent 70%),linear-gradient(180deg,#04060d,#070a14)}
+[data-bg=solar]{--bgL:var(--plSolar,none) 50% 0/clamp(560px,150%,1100px) auto no-repeat,var(--starsA) 0 0/300px 300px,var(--starsB) 140px 90px/420px 420px,radial-gradient(60% 35% at 50% 28%,rgba(255,170,70,.10),transparent 70%),linear-gradient(180deg,#03050c,#060914)}
 [data-bg=marble]{--bgL:var(--veins) 0 0/900px 700px,radial-gradient(120% 80% at 30% 0%,#ffffff,#efebe4)}
 [data-bg=sand]{--bgL:var(--dunes) 50% 100%/100% auto no-repeat,linear-gradient(180deg,#f8f1e4 0%,#efe2c9 100%)}
 *{box-sizing:border-box;min-width:0}
@@ -132,7 +138,9 @@ button:disabled{cursor:default;opacity:.4}
 .luxb:active:not(:disabled){transform:scale(.985)}
 .lux{position:relative;display:block;width:clamp(240px,min(82vw,48vh),440px);aspect-ratio:1}
 .lux svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
-.hH,.hM,.hS{transform-box:view-box;transform-origin:120px 120px}
+.hH,.hM,.hS,.h24,.rH,.rM,.rS{transform-box:view-box;transform-origin:120px 120px}
+.ready .rS{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.ready .aS{transition:stroke-dashoffset .4s ease}
 .ready .hS{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .lux text{font-family:"Playfair Display",serif}
 @media (max-width:480px){.ornc i{display:none}.ornc{justify-content:center}}
@@ -979,9 +987,9 @@ button:disabled{cursor:default;opacity:.4}
 const TZ=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;new Intl.DateTimeFormat('en',{timeZone:z});return z||'Africa/Cairo'}catch(e){return 'Africa/Cairo'}})(),NIGHT=['21:00','22:00'],EVERY=30*60e3,BRK=5*60e3,MAXRUN=3*3600e3,TITLE=document.title;
 const THEMES=[['emerald','زمرّدي وذهبي'],['navy','كحلي ملكي'],['marble','رخام أبيض'],['sand','رملي دافئ'],['charcoal','فحمي وذهبي وردي'],['islamic','نقش إسلامي فيروزي']];
 const KIND_BG={study:'emerald',prayer:'islamic',out:'sand',break:'marble',free:'marble'};
-const BGS=[['إسلامية',[['emerald','زمرّدي ملكي','dark'],['lapis','لازوردي','dark'],['mosque','ليلة هادئة','dark'],['ivory','عاجي بنقش ذهبي','light']]],['فضائية',[['stars','سماء مرصّعة','dark'],['nebula','سديم هادئ','dark'],['aurora','شفق قطبي','dark'],['moon','ضوء القمر','dark']]],['هادئة فاتحة',[['marble','رخام أبيض','light'],['sand','رمال ذهبية','light']]]];
+const BGS=[['كواكب',[['earthnow','الأرض الآن','dark'],['globe','الأرض من الفضاء','dark'],['citylights','أضواء المدن ليلًا','dark'],['earthrise','شروق الأرض من القمر','dark'],['saturn','زحل وحلقاته','dark'],['solar','المجموعة الشمسية اليوم','dark']]],['إسلامية',[['emerald','زمرّدي ملكي','dark'],['lapis','لازوردي','dark'],['mosque','ليلة هادئة','dark'],['ivory','عاجي بنقش ذهبي','light']]],['فضائية',[['stars','سماء مرصّعة','dark'],['nebula','سديم هادئ','dark'],['aurora','شفق قطبي','dark'],['moon','ضوء القمر','dark']]],['هادئة فاتحة',[['marble','رخام أبيض','light'],['sand','رمال ذهبية','light']]]];
 const BGL=BGS.flatMap(g=>g[1]);
-const CLOCKS=[['royal','ذهبية فاخرة'],['classic','كلاسيكية بالأرقام'],['arabesque','مزخرفة إسلامية'],['minimal','بسيطة هادئة']];
+const CLOCKS=[['royal','ذهبية فاخرة'],['classic','كلاسيكية بالأرقام'],['arabesque','مزخرفة إسلامية'],['minimal','بسيطة هادئة'],['solarp','شمسية بأوقات الصلاة'],['rings','حلقات دوّارة'],['orbit','مدارات الكواكب'],['neon','حلقات مضيئة'],['earthc','الكرة الأرضية']];
 const DEF_LOOK={bg:'emerald',clock:'royal'},DATA_DAYS=21;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1045,7 +1053,7 @@ let db=null,tts=null,ro=false,ready=false,live=false;
 const CFG0={breaks:false,plan:true,planBg:'navy',pray:true,prayLead:10};
 let tasks=[],checks=new Map(),sess=[],dates=[],cfg=Object.assign({},CFG0);
 let sel='',picked=false,scrolled=false,soundOn=false,tab='sw',swSel='',tmrOpen=false,raf=0,newBg='emerald',bgTouched=false,popKey='';
-let view='home',curId='',curDate='',depth=0,tvRaf=0,leaving='',editId='',editSimple=true,repWk='',repOpen=false,builtClock='',wvWk='';
+let view='home',curId='',curDate='',depth=0,tvRaf=0,leaving='',editId='',editSimple=true,repWk='',repOpen=false,builtClock='',builtDay='',wvWk='';
 let tmode=['week','later'].includes(keep.get('mh-tmode','day'))?keep.get('mh-tmode','day'):'day',foldOpen=keep.get('mh-fold',false)===true;
 const ord=t=>Number.isFinite(t.order)?t.order:(toMin(t.start)||0);
 const planOf=d=>({id:'plan',date:d,start:NIGHT[0],order:toMin(NIGHT[0]),title:'جهّز مهام الغد',kind:'plan',note:'أضف مهام الغد من زر «+»، وإن كان والدك قد أضافها فراجعها وتأكد منها. إن لم تضع علامة هنا فسيذكّرك المنبّه مرة أخرى الساعة 10.',items:[]});
@@ -2233,6 +2241,7 @@ function copyInfo(){
   $('cInfo').textContent=todo.length?'ستُنسخ '+nTasks(todo.length)+' إلى '+dayLbl(t)+'.'+(dst.length?' في ذلك اليوم '+nTasks(dst.length)+' وستبقى كما هي'+(skip?'، ولن تُكرَّر '+nTasks(skip)+' موجودة فيه بالعنوان والوقت نفسيهما':'')+'.':''):'كل مهام هذا اليوم موجودة بالفعل في '+dayLbl(t)+'.';
 }
 function fillLook(){
+  planetsTick(true);
   setH($('bgPick'),BGS.map(([g,list])=>'<p class="lkg">'+esc(g)+'</p><div class="bgs">'+list.map(([k,n])=>'<button type="button" class="bgt" data-setbg="'+k+'" aria-pressed="'+(look.bg===k)+'"><span class="bgw" aria-hidden="true"><span class="bgv" data-bg="'+k+'"></span></span>'+esc(n)+'</button>').join('')+'</div>').join(''));
   setH($('ckPick'),CLOCKS.map(([k,n])=>{const [b,h]=clockParts(k,false,true);return '<button type="button" class="ckt" data-setck="'+k+'" aria-pressed="'+(look.clock===k)+'"><span class="ckw" aria-hidden="true"><svg viewBox="0 0 240 240">'+b+h+'</svg></span>'+esc(n)+'</button>'}).join(''));
 }
@@ -2241,6 +2250,7 @@ function menuAct(m){closeDrawer();if(m==='focus'){const [d,id]=swDefault().split
 // ---------- the round clock on the home page: original designs, face shows the site background ----------
 let look=Object.assign({},DEF_LOOK,keep.get('mh-look',{}));
 function clockParts(st,ids,fixed){
+  if(CK2.includes(st))return clockParts2(st,ids,fixed);
   const f=n=>n.toFixed(2),pt=(r,deg)=>{const a=deg*Math.PI/180;return [120+r*Math.sin(a),120-r*Math.cos(a)]};
   const num=(n,r,size,fill,extra)=>{const [x,y]=pt(r,n*30);return '<text x="'+f(x)+'" y="'+f(y+size*.36)+'" font-size="'+size+'" fill="'+fill+'" text-anchor="middle"'+(extra||'')+'>'+n+'</text>'};
   const rot=(deg,inner)=>'<g transform="rotate('+deg+' 120 120)">'+inner+'</g>';
@@ -2278,6 +2288,145 @@ function clockParts(st,ids,fixed){
   const g=(c,x,deg,inner)=>fixed?'<g transform="rotate('+deg+' 120 120)">'+inner+'</g>':'<g class="'+c+'"'+(ids?' id="w'+x+'"':'')+'>'+inner+'</g>';
   return [b,g('hH','H',305,hh)+g('hM','M',60,mm)+g('hS','S',210,sec)+cap+'<path d="M40 84A88 88 0 0 1 120 32" fill="none" stroke="url(#gGlass)" stroke-width="12" stroke-linecap="round" opacity=".16"/>'];
 }
+// ---------- planets in the background: the Earth as it is right now, and the solar system today ----------
+const PL={img:{},busy:0,at:0,key:'',url:'',solDay:''};
+function plImg(src){
+  return PL.img[src]||(PL.img[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);ok({w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data})}catch(e){no(e)}};i.onerror=()=>{delete PL.img[src];no(new Error('img'))};i.src=src}));
+}
+// where the sun is overhead right now (a low-precision solar position, good to a fraction of a degree)
+function sunGeo(ms){
+  const d=(ms-Date.UTC(2000,0,1,12))/864e5,r=Math.PI/180,g=(357.529+.98560028*d)*r,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-3.6e-7*d)*r;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gm=(280.46061837+360.98564736629*d)*r,lon=Math.atan2(Math.sin(ra-gm),Math.cos(ra-gm));
+  return [Math.cos(dec)*Math.cos(lon),Math.cos(dec)*Math.sin(lon),Math.sin(dec)];
+}
+// the Earth seen from space above your city: day, night and city lights as they are now (drawn again every 10 minutes)
+async function earthNow(force){
+  const key=LOC.name+'|'+Math.round(LOC.lat)+'|'+Math.round(LOC.lng);
+  if(PL.busy||(!force&&PL.key===key&&Date.now()-PL.at<6e5))return;
+  PL.busy=1;
+  try{
+    const [D,N,C]=await Promise.all(['img/space/earth-day-2k.jpg','img/space/earth-night-2k.jpg','img/space/earth-clouds-1k.jpg'].map(plImg));
+    const W=1000,H=1000,R=455,cx=W/2,cy=H/2,rad=Math.PI/180,UP=0;
+    const la=Math.max(-89,Math.min(89,LOC.lat-UP))*rad,lo=LOC.lng*rad,cl=Math.cos(la),sl=Math.sin(la),co=Math.cos(lo),so=Math.sin(lo);
+    const Ex=-so,Ey=co,Nx=-sl*co,Ny=-sl*so,Nz=cl,Cx=cl*co,Cy=cl*so,Cz=sl,[sx,sy,sz]=sunGeo(Date.now());
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H),o=img.data;
+    const at=(T,u,v)=>{const x=Math.min(T.w-1,(u*T.w)|0),y=Math.min(T.h-1,Math.max(0,(v*T.h)|0));return (y*T.w+x)*4};
+    let t0=performance.now();
+    for(let py=0;py<H;py++){
+      if(performance.now()-t0>12){await new Promise(ok=>setTimeout(ok,0));t0=performance.now()}
+      const y=(cy-py-.5)/R;
+      for(let px=0;px<W;px++){
+        const x=(px+.5-cx)/R,r2=x*x+y*y,i=(py*W+px)*4;
+        if(r2>1){
+          const r=Math.sqrt(r2);if(r>1.09)continue;
+          const lit=Math.max(0,Math.min(1,((x*Ex+y*Nx)*sx+(x*Ey+y*Ny)*sy+y*Nz*sz)/r+.3));
+          o[i]=95;o[i+1]=155;o[i+2]=255;o[i+3]=Math.exp(-(r-1)/.022)*lit*235;continue;
+        }
+        const z=Math.sqrt(1-r2),gx=x*Ex+y*Nx+z*Cx,gy=x*Ey+y*Ny+z*Cy,gz=y*Nz+z*Cz;
+        const u=(Math.atan2(gy,gx)+Math.PI)/(2*Math.PI),v=(Math.PI/2-Math.asin(Math.max(-1,Math.min(1,gz))))/Math.PI;
+        const d=gx*sx+gy*sy+gz*sz,lit=Math.pow(Math.max(0,Math.min(1,d*1.15+.06)),.75)+.02;
+        const j=at(D,u,v),cd=C.d[at(C,u,v)]/255*.78;
+        let r_=(D.d[j]*(1-cd)+255*cd)*lit,g_=(D.d[j+1]*(1-cd)+255*cd)*lit,b_=(D.d[j+2]*(1-cd)+255*cd)*(lit+.01);
+        const t=Math.exp(-(((d-.02)/.09)**2))*.3;r_+=t*80;g_+=t*26;
+        if(d<.1){const lv=Math.max(0,(N.d[at(N,u,v)]/255-.07)/.45),L=Math.pow(lv,1.2)*2.2*Math.min(1,(.1-d)/.25)*(1-.6*cd)*255;r_+=L;g_+=L*.78;b_+=L*.45}
+        const rim=Math.pow(1-z,2.6)*Math.max(0,Math.min(1,d+.25))*190;r_+=rim*.35;g_+=rim*.62;b_+=rim;
+        o[i]=r_;o[i+1]=g_;o[i+2]=b_;o[i+3]=Math.min(1,(1-Math.sqrt(r2))*R+.5)*255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    // a soft golden dot where you are
+    ctx.save();ctx.translate(cx,cy-Math.sin(UP*rad)*R);
+    const gr=ctx.createRadialGradient(0,0,0,0,0,28);gr.addColorStop(0,'rgba(255,214,120,.85)');gr.addColorStop(.3,'rgba(255,196,90,.35)');gr.addColorStop(1,'rgba(255,196,90,0)');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,28,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(255,232,175,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.stroke();
+    ctx.fillStyle='#fff4d2';ctx.beginPath();ctx.arc(0,0,4.2,0,7);ctx.fill();ctx.restore();
+    const b=await new Promise(ok=>cv.toBlob(ok,'image/webp',.9));if(!b)return;
+    const old=PL.url;PL.url=URL.createObjectURL(b);PL.at=Date.now();PL.key=key;
+    document.documentElement.style.setProperty('--plLive','url("'+PL.url+'")');
+    if(old)setTimeout(()=>URL.revokeObjectURL(old),4000);
+  }catch(e){PL.at=Date.now()}finally{PL.busy=0}
+}
+// the planets around the sun where they are today (mean longitudes, enough for a picture)
+function solarNow(){
+  const T=today();if(PL.solDay===T)return;PL.solDay=T;
+  const d=(Date.now()-Date.UTC(2000,0,1,12))/864e5,r=Math.PI/180,cx=400,cy=318,k=.42,f=n=>n.toFixed(1);
+  const P=[[252.25084,4.09233445,58,3,'#d5cec4','#6d665e'],[181.97973,1.60213034,86,4.4,'#f6e6b8','#a8895a'],[100.46435,.9856091,118,5.2,'#8fd0ff','#1d4f9c'],[355.45332,.5240384,150,4,'#f39a6b','#8a3418'],[34.40438,.08308676,204,9.5,'#f3dfc4','#9c7a52'],[49.94432,.03346063,258,8,'#f4dfaa','#a88a4e'],[313.23218,.01173129,304,6,'#c9f3f6','#4c9aa6'],[304.88003,.00598106,342,6,'#9bb3ff','#2a3f9e']];
+  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700"><defs><radialGradient id="s"><stop offset="0" stop-color="#fffbe8"/><stop offset=".16" stop-color="#ffe09a"/><stop offset=".42" stop-color="#ffb24d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>';
+  P.forEach((p,i)=>{s+='<radialGradient id="p'+i+'" cx=".35" cy=".32" r=".8"><stop offset="0" stop-color="'+p[4]+'"/><stop offset="1" stop-color="'+p[5]+'"/></radialGradient>'});
+  s+='</defs><circle cx="'+cx+'" cy="'+cy+'" r="78" fill="url(#s)"/><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#fff4cf"/>';
+  for(const p of P)s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+p[2]+'" ry="'+f(p[2]*k)+'" fill="none" stroke="#e6cf94" stroke-opacity=".24" stroke-width="1.2"/>';
+  const pts=P.map((p,i)=>{const L=((p[0]+p[1]*d)%360)*r;return {i,p,x:cx+p[2]*Math.cos(L),y:cy-p[2]*k*Math.sin(L)}}).sort((a,b)=>a.y-b.y);
+  for(const {i,p,x,y} of pts){
+    s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(p[3]*2.6)+'" fill="'+p[4]+'" fill-opacity=".12"/>';
+    if(i===5)s+='<ellipse cx="'+f(x)+'" cy="'+f(y)+'" rx="'+f(p[3]*2.4)+'" ry="'+f(p[3]*.75)+'" fill="none" stroke="#ecd7a4" stroke-opacity=".85" stroke-width="2.2" transform="rotate(-12 '+f(x)+' '+f(y)+')"/>';
+    s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+p[3]+'" fill="url(#p'+i+')"/>';
+    if(i===2)s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="12" fill="none" stroke="#9fd0ff" stroke-opacity=".6" stroke-width="1.2"/><circle cx="'+f(x+9)+'" cy="'+f(y-6)+'" r="1.6" fill="#ddd"/>';
+  }
+  s+='</svg>';
+  document.documentElement.style.setProperty('--plSolar','url("data:image/svg+xml,'+encodeURIComponent(s)+'")');
+}
+function planetsTick(all){const b=look.bg;if(b==='earthnow'||all)earthNow();if(b==='solar'||all)solarNow()}
+
+// ---------- the newer clock faces (ideas from Apple's Solar Dial and Astronomy faces, and Pixel's Concentric) ----------
+const CK2=['solarp','rings','orbit','neon','earthc'];
+function clockParts2(st,ids,fixed){
+  const f=n=>n.toFixed(2),pt=(r,deg)=>{const a=deg*Math.PI/180;return [120+r*Math.sin(a),120-r*Math.cos(a)]};
+  const g=(cls,deg,inner)=>fixed?'<g transform="rotate('+deg+' 120 120)">'+inner+'</g>':'<g class="'+cls+'">'+inner+'</g>';
+  const SF='font-family:Cairo,system-ui,sans-serif;font-weight:700';
+  const dig=(y,size,fill)=>'<text'+(fixed?'':' class="dT"')+' x="120" y="'+y+'" font-size="'+size+'" fill="'+(fill||'#f6f2ea')+'" text-anchor="middle" direction="ltr" style="'+SF+';letter-spacing:.5px">'+(fixed?'10:10':'')+'</text>';
+  let b='',h='';
+  if(st==='solarp'){
+    let P=null;try{P=prayOf(today())}catch(e){}
+    const M=k=>P&&P[k]?cairo(P[k]).min:NaN,ang=m=>(m-720)/4;
+    const arc=(r,m0,m1,col,w)=>{const a0=ang(m0);let a1=ang(m1);if(a1<=a0)a1+=360;const [x0,y0]=pt(r,a0),[x1,y1]=pt(r,a1);return '<path d="M'+f(x0)+' '+f(y0)+'A'+r+' '+r+' 0 '+(a1-a0>180?1:0)+' 1 '+f(x1)+' '+f(y1)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'};
+    const fj=M('fajr'),sr=M('sunrise'),mg=M('maghrib'),is=M('isha');
+    b+='<defs><linearGradient id="sdDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#e79a3f"/></linearGradient><radialGradient id="sdSun"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs>';
+    b+='<circle cx="120" cy="120" r="115" fill="rgba(6,10,22,.5)" stroke="rgba(255,255,255,.14)"/>';
+    if([fj,sr,mg,is].every(Number.isFinite))b+=arc(103,is,fj,'#1b2547',13)+arc(103,fj,sr,'#5d4b8e',13)+arc(103,sr,mg,'url(#sdDay)',13)+arc(103,mg,is,'#86416f',13);
+    else b+='<circle cx="120" cy="120" r="103" fill="none" stroke="#24304f" stroke-width="13"/>';
+    for(let i=0;i<24;i++){const big=i%6===0;b+='<line x1="120" y1="'+(big?11:13)+'" x2="120" y2="'+(big?20:16.5)+'" stroke="#fff" stroke-opacity="'+(big?.9:.4)+'" stroke-width="'+(big?1.6:.8)+'" transform="rotate('+i*15+' 120 120)"/>'}
+    for(const [k,n] of [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']]){const m=M(k);if(!Number.isFinite(m))continue;const a=ang(m),[x,y]=pt(103,a),[tx,ty]=pt(84,a);b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="2.6" fill="#fff" stroke="rgba(0,0,0,.4)" stroke-width=".6"/><text x="'+f(tx)+'" y="'+f(ty+2.6)+'" font-size="7.6" fill="#f6e7bf" text-anchor="middle" style="'+SF+'">'+n+'</text>'}
+    b+='<circle cx="120" cy="120" r="57" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>';
+    for(let i=0;i<12;i++)b+='<line x1="120" y1="65" x2="120" y2="'+(i%3?68.5:71)+'" stroke="#fff" stroke-opacity="'+(i%3?.5:.9)+'" stroke-width="'+(i%3?.8:1.5)+'" transform="rotate('+i*30+' 120 120)"/>';
+    h=g('h24',62.5,'<circle cx="120" cy="17" r="12" fill="url(#sdSun)"/><circle cx="120" cy="17" r="4.8" fill="#fff6d0"/>')
+      +g('hH',305,'<line x1="120" y1="125" x2="120" y2="89" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>')
+      +g('hM',60,'<line x1="120" y1="127" x2="120" y2="72" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>')
+      +g('hS',210,'<line x1="120" y1="131" x2="120" y2="66" stroke="#ffb02e" stroke-width="1" stroke-linecap="round"/>')+'<circle cx="120" cy="120" r="3.2" fill="#ffb02e"/>';
+  }else if(st==='rings'){
+    b+='<circle cx="120" cy="120" r="115" fill="rgba(6,10,22,.46)" stroke="rgba(255,255,255,.14)"/>';
+    const ring=(r0,r1,n,lab,step,fs,cls,deg,col)=>{const rm=(r0+r1)/2;let s='<circle cx="120" cy="120" r="'+rm+'" fill="none" stroke="'+col+'" stroke-opacity=".09" stroke-width="'+(r1-r0)+'"/>';
+      for(let i=0;i<n;i++){const a=i*360/n,big=i%step===0;s+='<line x1="120" y1="'+(120-r1+1)+'" x2="120" y2="'+(120-r1+(big?5.5:3.2))+'" stroke="'+col+'" stroke-opacity="'+(big?.9:.38)+'" stroke-width="'+(big?1.2:.7)+'" transform="rotate('+a+' 120 120)"/>';
+        if(big){const [x,y]=pt(rm-1.2,a);s+='<text x="'+f(x)+'" y="'+f(y+fs*.36)+'" font-size="'+fs+'" fill="'+col+'" text-anchor="middle" transform="rotate('+a+' '+f(x)+' '+f(y)+')" style="'+SF+'">'+lab(i)+'</text>'}}
+      return g(cls,-deg,s)};
+    h=ring(100,113,60,i=>String(i).padStart(2,'0'),5,6.6,'rS',210,'#9fe8ff')+ring(79,97,60,i=>String(i).padStart(2,'0'),5,8.4,'rM',60,'#ffffff')+ring(57,76,12,i=>String(i||12),1,11,'rH',305,'#f2d28a')
+      +'<rect x="112.5" y="4.5" width="15" height="74" rx="7.5" fill="rgba(255,255,255,.07)" stroke="#f2d28a" stroke-width="1.3"/>'
+      +'<circle cx="120" cy="120" r="50" fill="rgba(4,8,18,.55)"/>'+dig(128,22);
+  }else if(st==='orbit'){
+    b+='<defs><radialGradient id="obSun"><stop offset="0" stop-color="#fffbe8"/><stop offset=".3" stop-color="#ffd56e"/><stop offset=".62" stop-color="#ff9d36" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient><radialGradient id="obE" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#a8d8ff"/><stop offset=".55" stop-color="#2f6fd0"/><stop offset="1" stop-color="#10264f"/></radialGradient><radialGradient id="obM" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".6" stop-color="#d0643c"/><stop offset="1" stop-color="#5a1f0e"/></radialGradient><linearGradient id="obT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe9ff" stop-opacity="0"/><stop offset="1" stop-color="#eaf8ff" stop-opacity=".95"/></linearGradient></defs>';
+    b+='<circle cx="120" cy="120" r="115" fill="rgba(4,8,20,.5)" stroke="rgba(255,255,255,.12)"/>';
+    for(const r of [50,78,104])b+='<circle cx="120" cy="120" r="'+r+'" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width=".8"'+(r===104?' stroke-dasharray="1.5 3.6"':'')+'/>';
+    for(let i=0;i<12;i++){const [x,y]=pt(113,i*30);b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(i%3?.95:1.8)+'" fill="#fff" fill-opacity="'+(i%3?.55:.95)+'"/>'}
+    b+='<circle cx="120" cy="120" r="32" fill="url(#obSun)"/><circle cx="120" cy="120" r="10.5" fill="#fff1c4"/>';
+    const [tx,ty]=pt(104,-40);
+    h=g('hH',305,'<circle cx="120" cy="70" r="12.5" fill="#5aa8ff" fill-opacity=".2"/><circle cx="120" cy="70" r="7.8" fill="url(#obE)"/>')
+      +g('hM',60,'<circle cx="120" cy="42" r="9.5" fill="#ff8a5a" fill-opacity=".17"/><circle cx="120" cy="42" r="5.6" fill="url(#obM)"/><circle cx="129.5" cy="37.5" r="1.7" fill="#dcdcdc"/>')
+      +g('hS',210,'<path d="M'+f(tx)+' '+f(ty)+'A104 104 0 0 1 120 16" fill="none" stroke="url(#obT)" stroke-width="2.6" stroke-linecap="round"/><circle cx="120" cy="16" r="3.1" fill="#f4fbff"/>');
+  }else if(st==='neon'){
+    b+='<defs><linearGradient id="nnH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ffb36b"/></linearGradient><linearGradient id="nnM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3ff5c"/><stop offset="1" stop-color="#2fe0a0"/></linearGradient><linearGradient id="nnS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd4ff"/><stop offset="1" stop-color="#8a7dff"/></linearGradient><filter id="nnG" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+    b+='<circle cx="120" cy="120" r="115" fill="rgba(6,8,18,.58)" stroke="rgba(255,255,255,.14)"/>';
+    for(const [r,c] of [[100,'#ff5fa2'],[84,'#b6ff5c'],[68,'#5fd4ff']])b+='<circle cx="120" cy="120" r="'+r+'" fill="none" stroke="'+c+'" stroke-opacity=".15" stroke-width="12"/>';
+    const arc=(r,c,cls,p)=>'<circle'+(fixed?'':' class="'+cls+'"')+' cx="120" cy="120" r="'+r+'" fill="none" stroke="url(#'+c+')" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(fixed?(100*(1-p)).toFixed(1):'100')+'" transform="rotate(-90 120 120)" filter="url(#nnG)"/>';
+    h=arc(100,'nnH','aH',305/360)+arc(84,'nnM','aM',60/360)+arc(68,'nnS','aS',210/360)+dig(130,27);
+  }else if(st==='earthc'){
+    const sz=1100*96/470;
+    b+='<circle cx="120" cy="120" r="115" fill="rgba(2,5,14,.6)" stroke="rgba(255,255,255,.12)"/><image href="img/space/bg-globe.webp" x="'+f(120-sz/2)+'" y="'+f(120-sz/2)+'" width="'+f(sz)+'" height="'+f(sz)+'"/>';
+    for(let i=0;i<60;i++){const big=i%5===0;b+='<line x1="120" y1="'+(big?6.5:8.5)+'" x2="120" y2="'+(big?15:12)+'" stroke="#fff" stroke-opacity="'+(big?.95:.42)+'" stroke-width="'+(big?2:.7)+'" transform="rotate('+i*6+' 120 120)"/>'}
+    h=g('hH',305,'<path d="M117.4 128 118.3 70Q120 63.5 121.7 70L122.6 128Z" fill="#fff" stroke="rgba(0,0,0,.5)" stroke-width=".8"/>')
+      +g('hM',60,'<path d="M118.3 130 119.1 33Q120 28 120.9 33L121.7 130Z" fill="#fff" stroke="rgba(0,0,0,.5)" stroke-width=".8"/>')
+      +g('hS',210,'<line x1="120" y1="141" x2="120" y2="19" stroke="#ffc65a" stroke-width="1.1" stroke-linecap="round"/><circle cx="120" cy="120" r="3.4" fill="#ffc65a"/>')+'<circle cx="120" cy="120" r="1.5" fill="#1a1a1a"/>';
+  }
+  return [b,h];
+}
 function dialName(y,fs,ls){
   const n=cleanName(pref.name),lat=!n||/^[A-Za-z .'-]+$/.test(n),t=n?(lat?n.toUpperCase():n):(DEFN?'MOHAMED':'');
   if(!t)return '';
@@ -2288,13 +2437,14 @@ function buildClock(){
   const [b,h]=clockParts(look.clock,true),[b2,h2]=clockParts(look.clock,false);
   $('lux').innerHTML='<svg class="wb" viewBox="0 0 240 240" aria-hidden="true">'+b+'</svg><svg class="wh" viewBox="0 0 240 240" aria-hidden="true">'+h+'</svg>';
   $('lux2').innerHTML='<svg viewBox="0 0 240 240" aria-hidden="true">'+b2+'</svg><svg viewBox="0 0 240 240" aria-hidden="true">'+h2+'</svg>';
-  builtClock=look.clock;lxA=-1;luxTick();
+  builtClock=look.clock;builtDay=today()+'|'+LOC.name;lxA=-1;luxTick();
 }
 function applyLook(bg,ck){
   const b=BGL.find(x=>x[0]===bg)||BGL.find(x=>x[0]===DEF_LOOK.bg),c=CLOCKS.some(x=>x[0]===ck)?ck:DEF_LOOK.clock,R=document.documentElement;
   look={bg:b[0],clock:c};R.dataset.bg=b[0];R.dataset.theme=b[2];
   keep.put('mh-look',{bg:b[0],theme:b[2],clock:c});
   if(builtClock!==c)buildClock();
+  planetsTick();
   if(!$('lookS').hidden)fillLook();
 }
 function setLook(p){applyLook(p.bg||look.bg,p.clock||look.clock);if(db&&!ro)setCfg({})}
@@ -2305,11 +2455,17 @@ function luxTick(){
   lxA=a;
   const set=(cl,v)=>{for(const el of document.querySelectorAll('.lux .'+cl+',.lux2 .'+cl))el.style.transform=v};
   set('hS','rotate('+a+'deg)');set('hM','rotate('+((m+sec/60)*6).toFixed(2)+'deg)');set('hH','rotate('+((h+m/60)*30).toFixed(2)+'deg)');
+  if(CK2.includes(builtClock)){
+    set('h24','rotate('+((c.min+sec/60-720)/4).toFixed(2)+'deg)');set('rS','rotate('+(-a)+'deg)');set('rM','rotate('+(-(m+sec/60)*6).toFixed(2)+'deg)');set('rH','rotate('+(-(h+m/60)*30).toFixed(2)+'deg)');
+    const dash=(cl,p)=>{for(const el of document.querySelectorAll('.lux .'+cl+',.lux2 .'+cl))el.style.strokeDashoffset=(100*(1-p)).toFixed(2)};
+    dash('aH',(h+m/60)/12);dash('aM',(m+sec/60)/60);dash('aS',sec/60);
+    const t=(h||12)+':'+String(m).padStart(2,'0');for(const el of document.querySelectorAll('.lux .dT,.lux2 .dT'))if(el.textContent!==t)el.textContent=t;
+  }
   const hm=(h||12)+':'+String(m).padStart(2,'0'),ss=':'+String(sec).padStart(2,'0'),ap=h24<12?'AM':'PM';
   $('dcHM').textContent=hm;$('dcS').textContent=ss;$('dcAP').textContent=ap;
   $('mHM').textContent=hm;$('mAP').textContent=ap;if(sec===0||!$('mDate').textContent)$('mDate').textContent=wday(c.date)+' '+dmon(c.date);
   if(!$('fsc').hidden){$('fsHM').textContent=hm;$('fsS').textContent=ss;$('fsAP').textContent=ap}
-  if(c.min!==lxMin){lxMin=c.min;$('dcDate').textContent=wday(c.date)+' '+dmon(c.date)+' · '+LOC.name;for(const x of document.querySelectorAll('[data-clk]'))x.textContent=hmEn(c.min);$('luxBtn').setAttribute('aria-label','الساعة الآن '+hm12(c.min)+' في '+LOC.name+'، اضغط لعرضها بملء الشاشة');fsInfo()}
+  if(c.min!==lxMin){lxMin=c.min;$('dcDate').textContent=wday(c.date)+' '+dmon(c.date)+' · '+LOC.name;for(const x of document.querySelectorAll('[data-clk]'))x.textContent=hmEn(c.min);$('luxBtn').setAttribute('aria-label','الساعة الآن '+hm12(c.min)+' في '+LOC.name+'، اضغط لعرضها بملء الشاشة');fsInfo();if(builtClock==='solarp'&&builtDay!==c.date+'|'+LOC.name)buildClock();planetsTick()}
 }
 function fsInfo(){
   if($('fsc').hidden)return;
@@ -3942,6 +4098,7 @@ function md(s){
 const AI_FEAT='**مميزات الموقع:**\n- المهام اليومية بأوقاتها، ومنبّه يرنّ في موعد كل مهمة ويقرأ اسمها بالصوت.\n- الجدول الأسبوعي للمحاضرات والمواصلات يُضاف وحده كل أسبوع.\n- صفحة المواد: تقدّم كل مادة وروابطها، والامتحانات بألوان حسب قربها، وأهداف الأسبوع.\n- المراجعة المتباعدة: كل محاضرة تنجزها تعود لك بعد يوم و3 أيام وأسبوع.\n- زر «تأخرت؟» يؤخّر باقي اليوم مع مراعاة أوقات الصلاة، و«نهاية اليوم» ينقل ما لم يكتمل إلى الغد.\n- جلسات تركيز ومؤقّت وساعة إيقاف، ودعاء قبل المذاكرة.\n- مواقيت الصلاة وتنبيه الأذان، وأذكار الصباح والمساء بعدّاد، وآية وقول من أقوال السلف كل يوم.\n- التلاوات والأناشيد من داخل الموقع، وتقرير أسبوعي.\n- لكل حساب مهامه وموادّه الخاصة.';
 const AI_GUIDE=[
   [/مميز|ميزات|خصائص|بيعمل ايه|يعمل ايه|ايه فايده|فوائد|تقدر تعمل|بتعمل ايه|features/,AI_FEAT,[['home','الرئيسية']]],
+  [/خلفي|شكل الساع|ساعه شكل|الساعه الكبيره|مظهر|كوكب|كواكب|الارض|زحل|القمر|ثيم|theme|wallpaper/,'**الخلفية وشكل الساعة:** اضغط زر الفرشاة أعلى الصفحة الرئيسية (أو القائمة ثم «المظهر»). في مجموعة «كواكب»: «الأرض الآن» وهي الأرض من الفضاء كما هي الآن بالضبط، نصفها نهار ونصفها ليل وأضواء المدن، ومدينتك في وسطها وتتحدث كل 10 دقائق، و«الأرض من الفضاء»، و«أضواء المدن ليلًا»، و«شروق الأرض من القمر»، و«زحل وحلقاته»، و«المجموعة الشمسية اليوم» والكواكب فيها في أماكنها الحقيقية اليوم. وأشكال الساعة: ذهبية فاخرة، وكلاسيكية بالأرقام، ومزخرفة إسلامية، وبسيطة هادئة، و«شمسية بأوقات الصلاة» تُظهر النهار والليل ومواعيد الصلوات الخمس والشمس تتحرك عليها، و«حلقات دوّارة»، و«مدارات الكواكب»، و«حلقات مضيئة»، و«الكرة الأرضية». اختيارك يُحفظ ويظهر على كل أجهزتك.',[['look','المظهر']]],
   [/منبه|منبة|نبهني|صحيني|فوقني|ذكرني|تنبيه|alarm|رنه|يرن/,'**المنبّه:** يرنّ الموقع في موعد كل مهمة فعّلت لها «ذكّرني»، ويقرأ اسمها بالصوت، والموقع مفتوح والشاشة مضاءة.\n\nلا يسمح المتصفح لأي موقع بضبط منبّه ساعة الهاتف مباشرة، لذلك أضع لك مع كل منبّه زر «أضف إلى تقويم Google»، فيصلك إشعار من الهاتف في الموعد حتى لو كان الموقع مغلقًا.\n\nاكتب لي مثلًا: **منبه 6:30 الصبح بكرة**.',[['al','المنبّهات']]],
   [/(اضيف|اضافه|ازاي اعمل|اعمل|انشئ).*(مهمه|مهام|تاسك)|مهمه جديده/,'**إضافة مهمة:** افتح صفحة «المهام» واضغط زر **+** في الأسفل. اكتب اسم المهمة، واختر اليوم والوقت ونوعها، وفعّل «ذكّرني» ليرنّ المنبّه في موعدها.\n\nومع المساعد الذكي يمكنك أن تطلبها بالكلام، مثل: «أضف مذاكرة Calculus غدًا 7 مساءً».',[['tasks','المهام']]],
   [/ماده|مواد|كورس|subject/,'**المواد:** من «الإعدادات» ثم «المواد» اضغط «أضف مادة» واكتب اسمها وكودها. ولكل مادة: عدد محاضراتها، ورابط موادها على Drive، وكود Classroom.\n\nوفي صفحة «المواد» ترى نسبة ما أنجزته في كل مادة. تُحسب من مهام المذاكرة التي في اسمها «Lecture» ورقمها، مثل: Calculus — Lecture 5.',[['subjects','المواد'],['settings','الإعدادات']]],
@@ -4153,7 +4310,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('#aiFab,[data-aiopen],[data-aiq],[data-aigo],[data-aiundo],#aiMic');if(!b)return;
   if(b.id==='aiFab'||b.dataset.aiopen){if(b.dataset.aiopen&&typeof closeDrawer==='function')closeDrawer();aiOpen();return}
   if(b.dataset.aiq){aiAsk(b.dataset.aiq);return}
-  if(b.dataset.aigo){const v=b.dataset.aigo,to=b.dataset.goto;closeSheet('aiS');if(v==='al'){menuAct('al');return}navGo(v);if(to)setTimeout(()=>{const x=$(to);if(x){if('open' in x)x.open=true;x.scrollIntoView({block:'center'});const i=x.querySelector('input');if(i)i.focus()}},450);return}
+  if(b.dataset.aigo){const v=b.dataset.aigo,to=b.dataset.goto;closeSheet('aiS');if(v==='al'||v==='look'){menuAct(v);return}navGo(v);if(to)setTimeout(()=>{const x=$(to);if(x){if('open' in x)x.open=true;x.scrollIntoView({block:'center'});const i=x.querySelector('input');if(i)i.focus()}},450);return}
   if(b.dataset.aiundo){const [i,k]=b.dataset.aiundo.split('-').map(Number),r=aiLog[i]&&aiLog[i].acts&&aiLog[i].acts[k];if(r&&!r.undone)aiUndo(r).then(()=>{r.undone=true;aiRender();toast('أُلغي.')});return}
   if(b.id==='aiMic'){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
