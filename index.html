@@ -4849,13 +4849,15 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 function liftNow(el){
   const L=lp;if(!L||L.el!==el)return;clearTimeout(L.t);lp=null;el.classList.remove('lpress');
-  if(!el.isConnected)return; // the page was redrawn under the finger: nothing to lift
+  // the page was redrawn under the finger: lift the new copy of the same task (the finger still talks to the old one)
+  let vis=el;
+  if(!el.isConnected){const q=el.dataset.tid?'[data-tid="'+CSS.escape(el.dataset.tid)+'"]':el.dataset.ib?'#laterV .ibm[data-ib="'+CSS.escape(el.dataset.ib)+'"]':'';vis=q&&document.querySelector(q);if(!vis)return}
   lpFired=Date.now();vib(18);
-  if(ro||!db){srcMenu(el);return}
-  liftStart(el,L.x,L.y,L.pid);
+  if(ro||!db){srcMenu(vis);return}
+  liftStart(vis,L.x,L.y,L.pid,el);
 }
-function liftStart(el,x,y,pid){
-  const src=srcOf(el);if(!src)return;
+function liftStart(el,x,y,pid,lis){
+  const src=srcOf(el);if(!src)return;lis=lis||el;
   const r=el.getBoundingClientRect(),g=el.cloneNode(true);
   g.removeAttribute('id');for(const z of g.querySelectorAll('[id]'))z.removeAttribute('id');
   g.removeAttribute('data-tid');g.removeAttribute('data-ib');g.classList.remove('lpress','droptgt','dropno');g.classList.add('dragghost');g.setAttribute('aria-hidden','true');
@@ -4868,9 +4870,9 @@ function liftStart(el,x,y,pid){
   const tm=e=>{if(!drag)return;e.preventDefault();e.stopPropagation();const t=e.touches[0];if(t)dragMove(t.clientX,t.clientY)};
   const te=e=>{if(!drag)return;e.stopPropagation();if(!e.touches.length)dragEnd(false)};
   const tc=e=>{if(!drag)return;e.stopPropagation();dragEnd(true)};
-  el.addEventListener('touchmove',tm,{passive:false});el.addEventListener('touchend',te);el.addEventListener('touchcancel',tc);
+  lis.addEventListener('touchmove',tm,{passive:false});lis.addEventListener('touchend',te);lis.addEventListener('touchcancel',tc);
   drag={el,g,lab,src,pid,x0:x,y0:y,dx:x-r.left,dy:y-r.top,x,y,moved:false,tg:null,raf:0,dw:0,last:Date.now(),
-    off:()=>{el.removeEventListener('touchmove',tm,{passive:false});el.removeEventListener('touchend',te);el.removeEventListener('touchcancel',tc)}};
+    off:()=>{lis.removeEventListener('touchmove',tm,{passive:false});lis.removeEventListener('touchend',te);lis.removeEventListener('touchcancel',tc)}};
   dropBar();dragLabel();
 }
 // the bar of quick places to drop on
