@@ -112,7 +112,7 @@ button:disabled{cursor:default;opacity:.4}
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.5 11.5A7.5 7.5 0 0 1 17.6 6.4L19.5 8.5M19.5 12.5A7.5 7.5 0 0 1 6.4 17.6L4.5 15.5"/><path d="M19.5 3.5v5h-5M4.5 20.5v-5h5"/></symbol>
 <symbol id="i-select" viewBox="0 0 24 24"><rect x="3.5" y="4" width="6.5" height="6.5" rx="1.6"/><path d="M5.2 7.3l1.3 1.3 2.1-2.4M13.5 7.3h7"/><rect x="3.5" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M13.5 16.8h7"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
 <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5v5"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18V7.5A1.5 1.5 0 0 1 5.5 6h4"/></symbol>
@@ -644,6 +644,7 @@ button:disabled{cursor:default;opacity:.4}
     <button type="button" class="di" data-go="settings"><span class="dic"><svg class="ic"><use href="#i-gear"/></svg></span>الإعدادات</button>
     <button type="button" class="di" data-m="opt"><span class="dic"><svg class="ic"><use href="#i-snd"/></svg></span>نغمة المنبّه والصوت</button>
     <button type="button" class="di" data-m="look"><span class="dic"><svg class="ic"><use href="#i-brush"/></svg></span>المظهر: الخلفية والساعة</button>
+    <button type="button" class="di" id="langDi" data-notr data-lang="en"><span class="dic"><svg class="ic"><use href="#i-globe"/></svg></span>English</button>
   </div>
 </div>
 
@@ -997,6 +998,1097 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>typeof u==='string'&&u.startsWith('https://');
 const keep={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// ---------- the site's language: Arabic (default) or English ----------
+// English works as a layer over the Arabic interface: every Arabic word that appears on the page is looked up and replaced,
+// dates and times are written in English, and the page reads left to right. The Quran, hadith, adhkar and duas stay in Arabic.
+const EN_MODE=keep.get('mh-lang','ar')==='en';
+if(EN_MODE){document.documentElement.lang='en';document.documentElement.dir='ltr'}
+const EN_TXT=`أ+|A+
+أ-|A-
+تم|Done
+من|From
+إلى|To
+أضف|Add
+بدء|Start
+بعد|After
+بند|Item
+حذف|Delete
+حفظ|Save
+ذكر|Dhikr
+مرة|Once
+أبها|Abha
+أحمر|Red
+أخرى|Other
+أخضر|Green
+أزرق|Blue
+أصفر|Yellow
+ابدأ|Start
+اسمك|Your name
+الآن|Now
+الغد|Tomorrow
+الكل|All
+خروج|Out
+راحة|Break
+ساعة|Hour
+صلاة|Prayer
+عامة|General
+غدًا|Tomorrow
+غيره|Another
+غيرها|Another
+قادم|Upcoming
+لفّة|Lap
+محمد|Mohamed
+موعد|Schedule
+نوعه|Type
+إدارة|Manage
+إرسال|Send
+إغلاق|Close
+الظهر|Dhuhr
+العصر|Asr
+الفجر|Fajr
+اللون|Colour
+المدة|Duration
+اليوم|Today
+تصفير|Reset
+تعديل|Edit
+ثوانٍ|seconds
+دقائق|minutes
+ساعات|hours
+عالية|Loud
+فعّله|Turn on
+قائمة|List
+كواكب|Planets
+هادئة|Calm
+أخّرها|Delay it
+أناشيد|Nasheeds
+الأيام|Days
+الحساب|Account
+الساعة|Time
+الشروق|Sunrise
+الصباح|Morning
+الصلاة|Prayer
+العشاء|Isha
+العودة|Return
+المادة|Subject
+المساء|Evening
+المظهر|Appearance
+المغرب|Maghrib
+المكان|Place
+المهام|Tasks
+المهمة|Task
+المواد|Subjects
+الموعد|Time
+النغمة|Ringtone
+بنفسجي|Purple
+تأخرت؟|Running late?
+فضائية|Space
+لاحقًا|Later
+مثبّتة|Pinned
+مذاكرة|Study
+مرحبًا|Welcome
+مشاركة|Share
+ملاحظة|Note
+موادّي|My subjects
+أنجزتها|I did it
+إسلامية|Islamic
+إلى يوم|To a day
+الأذكار|Adhkar
+الأقسام|Sections
+التاريخ|Date
+التطبيق|The app
+القائمة|Menu
+القادمة|Next
+المؤجلة|Later
+المؤقّت|Timer
+المساعد|Assistant
+المنبّه|Alarm
+الميزات|Features
+برتقالي|Orange
+بلا لون|No colour
+ذكر آخر|Another dhikr
+لازوردي|Lapis
+ملاحظات|Notes
+من جديد|Start again
+مواصلات|Commute
+وقت حرّ|Free time
+آية وذكر|Verse & dhikr
+أضف مادة|Add a subject
+أضف مهمة|Add a task
+إلى الغد|To tomorrow
+الأولوية|Priority
+الرئيسية|Home
+بند جديد|New item
+دعاء آخر|Another dua
+شفق قطبي|Aurora
+لم تُنجز|Not done
+من جهازي|From my device
+نحو ساعة|About 1 hour
+يوم آخر…|Another day…
+يوم واحد|One day
+آية اليوم|Verse of the day
+أضف البند|Add item
+الأولوية:|Priority:
+الإعدادات|Settings
+المنبّهات|Alarms
+بعد أسبوع|In a week
+بعد الظهر|Afternoon
+بلا تصنيف|Unsorted
+ثم العشاء|then Isha
+رخام أبيض|White marble
+رملي دافئ|Warm sand
+رواه أحمد|Narrated by Ahmad
+رواه مسلم|Narrated by Muslim
+سديم هادئ|Calm nebula
+ضوء القمر|Moonlight
+كحلي ملكي|Royal navy
+من الساعة|From
+مهم وعاجل|Urgent & important
+نوع الصوت|Sound type
+أضف بندًا…|Add an item…
+احذف البند|Delete item
+اسم المادة|Subject name
+اسم الموعد|Name
+الأرض الآن|Earth now
+الفجر قبله|Fajr before it
+انسخها إلى|Copy it to
+انقلها إلى|Move it to
+بدء المهمة|Start task
+تحديد الكل|Select all
+تصغير الخط|Smaller text
+تكبير الخط|Larger text
+جاهز للبدء|Ready to start
+حتى الساعة|Until
+حديث اليوم|Hadith of the day
+حذف المادة|Delete subject
+حذف المهمة|Delete task
+حفظ المهمة|Save task
+ذكر الصباح|Morning dhikr
+ذكر المساء|Evening dhikr
+رمال ذهبية|Golden sand
+شكل الساعة|Clock style
+صلاة الظهر|Dhuhr prayer
+عند الأذان|At the adhan
+كود المادة|Subject code
+ليلة هادئة|Quiet night
+مهمة جديدة|New task
+نسخ الجدول|Copy the schedule
+نوع المهمة|Task type
+آمين، لنبدأ|Amen, let's begin
+أصوات هادئة|Calm sounds
+إلى المؤجلة|To Later
+اختر مدينتك|Choose your city
+الأسبوع كله|Whole week
+بسيطة هادئة|Simple & calm
+حلقات مضيئة|Glowing rings
+خيارات أخرى|More options
+ذهبية فاخرة|Luxury gold
+رواه الحاكم|Narrated by al-Hakim
+زحل وحلقاته|Saturn and its rings
+زر «تأخرت؟»|“Running late?” button
+زمرّدي ملكي|Royal emerald
+سماء مرصّعة|Starry sky
+صلّيت الظهر|I prayed Dhuhr
+صلّيت العصر|I prayed Asr
+صلّيت الفجر|I prayed Fajr
+صلّيت المغرب|I prayed Maghrib
+صلّيت العشاء|I prayed Isha
+طريقة العرض|View
+عرض ذكر آخر|Show another dhikr
+عرض قول آخر|Show another saying
+قائمة جديدة|New list
+لم تبدأ بعد|Not started yet
+لم يبدأ بعد|Not started yet
+مثلًا: محمد|e.g. Mohamed
+مدة الجلسة:|Session length:
+مذاكرة حرّة|Free study
+مستوى الصوت|Volume
+مكة المكرمة|Makkah
+مواعيد مهمة|Important dates
+نهاية اليوم|End of day
+هادئة فاتحة|Light & calm
+وضع التركيز|Focus mode
+أذكار الصباح|Morning adhkar
+أذكار المساء|Evening adhkar
+أنجزت المهمة|I finished the task
+إضافة الموعد|Add date
+إنهاء المهمة|Finish task
+ابدأ التركيز|Start focus
+افعلها أولًا|Do it first
+الآن والتالي|Now & next
+انتهاء الوقت|Time's up
+تبديل الحساب|Switch account
+تسجيل الخروج|Sign out
+تعديل المهمة|Edit task
+تقدّم المواد|Subject progress
+تنبيه الصلاة|Prayer alert
+حلقات دوّارة|Rotating rings
+خلفية المهمة|Task background
+خلفية الموقع|Site background
+رواه الترمذي|Narrated by al-Tirmidhi
+رواه النسائي|Narrated by al-Nasa'i
+زمرّدي وذهبي|Emerald & gold
+ساعة الإيقاف|Stopwatch
+شجرة التركيز|Focus tree
+طريقة الحساب|Calculation method
+عنوان المهمة|Task title
+مفتاح Gemini|Gemini key
+ملاحظة جديدة|New note
+موعد التنبيه|Alert time
+نسخ جدول يوم|Copy a day's schedule
+نغمة التنبيه|Alert tone
+وقت المذاكرة|Study time
+وقت المذاكرة:|Study time:
+أهداف الأسبوع|Weekly goals
+إغلاق القائمة|Close menu
+إلغاء التثبيت|Unpin
+إنهاء التحديد|Done selecting
+الدار البيضاء|Casablanca
+القرآن الكريم|The Holy Quran
+الكرة الأرضية|Planet Earth
+المساعد الذكي|Smart assistant
+النغمة: هادئة|Tone: Calm
+انسخ مهام يوم|Copy a day's tasks
+بماذا نناديك؟|What should we call you?
+تثبيت التطبيق|Install the app
+تشغيل المنبّه|Turn on the alarm
+تنبيه الأذكار|Adhkar reminder
+جارٍ التحميل…|Loading…
+حديقة الأسبوع|This week's garden
+رواه أبو داود|Narrated by Abu Dawud
+رواه الطبراني|Narrated by al-Tabarani
+رواه البخاري|Narrated by al-Bukhari
+رواه ابن ماجه|Narrated by Ibn Majah
+رواه أبو داود والترمذي|Narrated by Abu Dawud and al-Tirmidhi
+رواه الترمذي وأبو داود|Narrated by al-Tirmidhi and Abu Dawud
+رواه أبو داود وابن ماجه|Narrated by Abu Dawud and Ibn Majah
+متفق عليه|Agreed upon
+عاجل وغير مهم|Urgent, not important
+عدد المحاضرات|Number of lectures
+كود Classroom|Classroom code
+محاضرات اليوم|Today's lectures
+مراجعات اليوم|Today's reviews
+مهم وغير عاجل|Important, not urgent
+غير مهم وغير عاجل|Neither urgent nor important
+مواقيت الصلاة|Prayer times
+نبتة المذاكرة|Study plant
+افتح Classroom|Open Classroom
+الأسبوع التالي|Next week
+الأسبوع السابق|Previous week
+الصلاة القادمة|Next prayer
+الصوت: بلا صوت|Sound: none
+المادة العلمية|Course material
+المهام المنجزة|Tasks done
+المهام المنجزة:|Tasks done:
+تحديد عدة مهام|Select several tasks
+جهّز مهام الغد|Plan tomorrow's tasks
+عاجي بنقش ذهبي|Ivory with gold pattern
+كيف أضيف مهمة؟|How do I add a task?
+محاضرة أنجزتها|lectures done
+مدارات الكواكب|Planet orbits
+مزخرفة إسلامية|Islamic ornament
+ملاحظات المادة|Subject notes
+ملاحظات المواد|Subject notes
+من أقوال السلف|From the sayings of the Salaf
+نقلها إلى الغد|Move it to tomorrow
+أو اختر المدينة|Or choose the city
+إعدادات المنبّه|Alarm settings
+الأرض من الفضاء|Earth from space
+التنبيه والمظهر|Alerts & appearance
+الجدول الأسبوعي|Weekly timetable
+المدينة المنورة|Madinah
+حدّد لها موعدًا|Give it a time
+حدّد موقعي الآن|Find my location
+رجوع إلى المهام|Back to tasks
+عرض صفحة المواد|Subjects page view
+فحمي وذهبي وردي|Charcoal, gold & rose
+كرّرها كل أسبوع|Repeat every week
+ما مهامي اليوم؟|What are my tasks today?
+مثلًا: Calculus|e.g. Calculus
+وقت فراغ|Free time
+استمع إلى النغمة|Hear the tone
+التقرير الأسبوعي|Weekly report
+الصلوات المسجّلة|Prayers logged
+المكان (اختياري)|Place (optional)
+المهام المحدَّدة|Selected tasks
+تنبيه قبل الأذان|Alert before the adhan
+ذكّرني في موعدها|Remind me on time
+كيف أضيف موادّي؟|How do I add my subjects?
+مشاركة هذا القول|Share this saying
+مصفوفة الأولويات|Priority matrix
+أضواء المدن ليلًا|City lights at night
+إضافة موعد امتحان|Add an exam date
+ابحث في الملاحظات|Search notes
+ابحث في الملاحظات…|Search notes…
+العنوان (اختياري)|Title (optional)
+النغمة والإعدادات|Tone & settings
+تكلّم بدل الكتابة|Speak instead of typing
+دعاء قبل المذاكرة|Dua before studying
+رجوع إلى الرئيسية|Back to home
+كلاسيكية بالأرقام|Classic with numbers
+لاحقًا، أو احذفها|Later, or delete it
+ما مميزات الموقع؟|What can the site do?
+نقش إسلامي فيروزي|Turquoise Islamic pattern
+أضف مهمة بلا موعد…|Add a task with no date…
+اكتب ملاحظة جديدة…|Write a new note…
+الأولوية (اختياري)|Priority (optional)
+المؤجلة (بلا موعد)|Later (no date)
+المراجعة المتباعدة|Spaced review
+المواد والامتحانات|Subjects & exams
+جارٍ تحميل المهام…|Loading tasks…
+قبل الأذان أو عنده|Before or at the adhan
+محاضرة أو Tutorial|Lecture or tutorial
+مذاكرة هذا الأسبوع|Study this week
+مراجعة نهاية اليوم|End-of-day review
+الخلفية وشكل الساعة|Background & clock style
+الصوت أثناء التركيز|Sound during focus
+المذاكرة حسب المادة|Study by subject
+المذاكرة يومًا بيوم|Study day by day
+جارٍ تحميل الأسبوع…|Loading the week…
+جارٍ تحميل التقرير…|Loading the report…
+شروق الأرض من القمر|Earthrise from the Moon
+شمسية بأوقات الصلاة|Solar dial with prayer times
+عرض آية أو حديث آخر|Show another verse or hadith
+مسجّل الدخول بحساب:|Signed in as:
+مهمة جديدة بلا موعد|New task with no date
+نغمة التنبيه والصوت|Alert tone & sound
+نغمة المنبّه والصوت|Alarm tone & sound
+أذكار الصباح والمساء|Morning & evening adhkar
+أضف إلى تقويم Google|Add to Google Calendar
+احصل على مفتاح مجاني|Get a free key
+الامتحانات والمواعيد|Exams & dates
+الموقع وطريقة الحساب|Location & method
+رابط الملف (اختياري)|File link (optional)
+قبل الأذان بربع ساعة|15 minutes before the adhan
+قبل الأذان بنصف ساعة|30 minutes before the adhan
+قراءة التنبيه بالصوت|Read the alert aloud
+كود Google Classroom|Google Classroom code
+كود المادة (اختياري)|Subject code (optional)
+منبه 6:30 الصبح بكرة|Alarm at 6:30 am tomorrow
+الخروج من وضع التركيز|Leave focus mode
+الموقع ومواقيت الصلاة|Location & prayer times
+تنبيه كل مهمة على حدة|An alert for each task
+رابطة العالم الإسلامي|Muslim World League
+قبل الأذان بخمس دقائق|5 minutes before the adhan
+قبل الأذان بعشر دقائق|10 minutes before the adhan
+قبل الأذان بعشرين دقيقة|20 minutes before the adhan
+مثلًا: Phy2 Lecture 4|e.g. Phy2 Lecture 4
+مواعيد مهمة وامتحانات|Important dates & exams
+هدف جديد لهذا الأسبوع|New goal for this week
+أم القرى (مكة المكرمة)|Umm al-Qura (Makkah)
+اضغط في أي مكان للعودة|Tap anywhere to go back
+المجموعة الشمسية اليوم|The solar system today
+ساعات المذاكرة والمهام|Study hours & tasks
+مثلًا: امتحان Calculus|e.g. Calculus exam
+يرنّ المنبّه في موعدها|The alarm rings on time
+المظهر: الخلفية والساعة|Appearance: background & clock
+بلا موعد · في «المؤجلة»|No date · in “Later”
+تبدأ في النمو مع الجلسة|It starts growing with the session
+أيام متتالية بإنجاز كامل|Days in a row fully done
+شروق الشمس، ليس وقت صلاة|Sunrise, not a prayer time
+أضف موعدًا يتكرر كل أسبوع|Add a weekly appointment
+ابدأ المذاكرة لتنمو نبتتك|Start studying to grow your plant
+تسجيل الدخول بحساب Google|Sign in with Google
+خطّط لها وحدّد لها موعدًا|Plan it and give it a time
+لا توجد مهام في هذا اليوم.|No tasks on this day.
+مثال: Calculus 1 — Lecture|e.g. Calculus 1 — Lecture
+استراحة 5 دقائق كل نصف ساعة|5-minute break every half hour
+استراحة 5 دقائق كل نصف ساعة مذاكرة|5-minute break every half hour of study
+انسخ الخطوات والملفات أيضًا|Copy the steps and files too
+رابط المادة العلمية (Drive)|Course material link (Drive)
+أضفها أيضًا إلى تقويم Google|Also add it to Google Calendar
+أظهر دعاءً عند بدء كل مذاكرة|Show a dua when each study starts
+أُنجزت فيها كل مهام المذاكرة|All study tasks done
+اسم المادة، مثال: Calculus 1|Subject name, e.g. Calculus 1
+التقدّم والروابط والامتحانات|Progress, links & exams
+المنبّه يعمل على هذا الجهاز.|The alarm is on for this device.
+رئاسة الشؤون الدينية التركية|Diyanet (Turkey)
+سنغافورة وماليزيا وإندونيسيا|Singapore, Malaysia & Indonesia
+سيد الاستغفار|The master of seeking forgiveness
+لم تُسجَّل محاضرات منجزة بعد|No lectures done yet
+الهيئة المصرية العامة للمساحة|Egyptian General Authority of Survey
+أهداف تكتبها كل أسبوع وتتابعها|Goals you set and follow each week
+بعد صلاة الفجر|After Fajr prayer
+جامعة العلوم الإسلامية بكراتشي|University of Islamic Sciences, Karachi
+قادم، هذا الأسبوع، عاجل، اليوم|Upcoming, this week, urgent, today
+نسخ جدول هذا اليوم إلى يوم آخر|Copy this day's schedule to another day
+ألوان العدّ التنازلي للامتحانات|Exam countdown colours
+بعلامة «صلّيت» في صفحة المواقيت|With “I prayed” on the prayer page
+وقت المذاكرة اليوم: لم يبدأ بعد|Study time today: not started yet
+يرنّ المنبّه ويقرأ اسمها بالصوت|The alarm rings and reads its name aloud
+الساعة بملء الشاشة، اضغط للإغلاق|Full-screen clock, tap to close
+لتنقلها أو تنجزها أو تحذفها معًا|To move, finish or delete them together
+نسبة ما أُنجز من محاضرات كل مادة|How much of each subject's lectures is done
+الخطوات، كل خطوة في سطر (اختياري)|Steps, one per line (optional)
+لم تُسجَّل مذاكرة هذا الأسبوع بعد|No study logged this week yet
+هذا الأسبوع · من السبت إلى الجمعة|This week · Saturday to Friday
+مهام هذا الحساب وموادّه خاصة به.|This account's tasks and subjects are its own.
+الجمعية الإسلامية لأمريكا الشمالية|ISNA (North America)
+كود المادة (اختياري)، مثال: MTH002|Subject code (optional), e.g. MTH002
+أنجزها بسرعة، ولا تأخذ وقتًا كثيرًا|Do it quickly; don't spend long on it
+حان وقت أذكار الصباح|Time for the morning adhkar
+حان وقت أذكار المساء|Time for the evening adhkar
+لكل ذكر عدده|Each dhikr has its count
+مثال: إنهاء Calculus حتى Lecture 12|e.g. Finish Calculus up to Lecture 12
+النغمة، والقراءة بالصوت، والاستراحات|Tone, reading aloud and breaks
+في المساء: ما لم يكتمل يذهب إلى الغد|In the evening: what isn't done goes to tomorrow
+خطوات هذه المهمة وملفاتها تبقى كما هي.|This task's steps and files stay as they are.
+يؤخر باقي اليوم مع مراعاة أوقات الصلاة|Shifts the rest of the day around prayer times
+مراجعة كل محاضرة بعد يوم و3 أيام وأسبوع|Review each lecture after 1 day, 3 days and a week
+ومرة أخرى الساعة 10 إن لم تُنجز|and again at 10 if not done
+لا شيء الآن، وقتك حرّ حتى الموعد التالي.|Nothing now; you're free until the next one.
+المحاضرات والمواصلات تُضاف وحدها كل أسبوع|Lectures and commutes are added every week automatically
+أوقف أي ميزة لا تريدها، وتعود متى شغّلتها.|Turn off any feature you don't want; turn it back on any time.
+اختر وقتًا جاهزًا أو اكتب الساعات والدقائق|Pick a ready time or type hours and minutes
+المادة (اختياري، تظهر في التقرير الأسبوعي)|Subject (optional, shown in the weekly report)
+بعد صلاة الفجر وصلاة العصر|After Fajr and Asr prayers
+على هذا الجهاز|on this device
+عند بدء مهمة أو جلسة تركيز|When a task or focus session starts
+حسب توقيت جهازك|By your device's time
+فيصلك إشعار من الهاتف حتى لو كان الموقع مغلقًا|so your phone notifies you even when the site is closed
+لكل حساب مهامه وموادّه الخاصة، ولا يراها غيره.|Each account has its own tasks and subjects; no one else sees them.
+دعاء قبل المذاكرة عند بدء كل مهمة أو جلسة تركيز|A dua before studying when each task or focus session starts
+المنبّه متوقف: اضغط في أي مكان من الصفحة لتشغيله.|The alarm is paused: tap anywhere on the page to turn it on.
+يظهر في الصفحة الرئيسية كم يومًا بقي على كل موعد.|The home page shows how many days are left until each date.
+يُحفظ ما تكتبه تلقائيًا|What you write is saved automatically
+اكتب اسمك، فيناديك به المنبّه ويظهر في أعلى الصفحة.|Write your name: the alarm calls you by it and it shows at the top.
+بعد النسخ تستطيع تعديل أي مهمة من صفحتها بزر «تعديل المهمة».|After copying you can edit any task from its page with “Edit task”.
+لم تنمُ أشجار بعد هذا الأسبوع. كل نصف ساعة مذاكرة تزرع شجرة.|No trees grew this week yet. Every half hour of study plants a tree.
+اقترحت أقرب وقت فارغ: بعيدًا عن المحاضرات والمواصلات والصلاة.|I suggested the nearest free time, away from lectures, commutes and prayers.
+يناديك به المنبّه ويظهر في أعلى الصفحة. يُحفظ على هذا الجهاز.|The alarm calls you by it and it shows at the top. Saved on this device.
+تُحفظ في «المؤجلة» بلا يوم ولا ساعة، وتحدّد لها موعدًا متى شئت.|Saved in “Later” with no day or time; give it a time whenever you like.
+تنبيه بأذكار الصباح بعد صلاة الفجر، وبأذكار المساء بعد صلاة العصر|Morning adhkar reminder after Fajr, evening adhkar after Asr
+أنا مساعدك في الموقع. أشرح لك المميزات وطريقة الاستخدام، وأضع لك المنبّهات والمهام.|I'm your assistant on the site. I explain the features and how to use them, and set alarms and tasks for you.
+جدولك في مكان واحد: المهام والمحاضرات، والمذاكرة والمراجعة، ومواقيت الصلاة والأذكار.|Your schedule in one place: tasks and lectures, study and review, prayer times and adhkar.
+يعمل الآن بالإجابات الجاهزة والمنبّهات. لفهم أي طلب بالكلام فعّل المساعد الذكي مجانًا.|It now works with ready answers and alarms. To understand any spoken request, turn on the smart assistant for free.
+يرنّ المنبّه ما دام الموقع مفتوحًا فقط. علامات الإنجاز ووقت المذاكرة تصل إلى والدك مباشرة.|The alarm only rings while the site is open. Ticks and study time reach your father right away.
+ليعمل المنبّه في موعد كل مهمة، اضغط «تشغيل المنبّه» واترك الموقع مفتوحًا وشاشة الجهاز مضاءة.|For the alarm to ring at each task's time, tap “Turn on the alarm” and keep the site open and the screen on.
+تُضاف مواعيد الأسبوعين القادمين إلى المهام وحدها. وإن حذفت محاضرة من يومها فلا تعود في ذلك اليوم.|The next two weeks are added to your tasks automatically. If you delete a lecture from its day, it won't come back that day.
+المساعد يعمل الآن بالإجابات الجاهزة. ولكي يفهم أي طلب بالكلام، أضف مفتاح Gemini المجاني من Google.|The assistant now uses ready answers. To understand any request, add a free Gemini key from Google.
+يُحفظ اختيارك ويظهر على كل جهاز يفتح الموقع. اضغط على الساعة في الصفحة الرئيسية لعرضها بملء الشاشة.|Your choice is saved and shows on every device. Tap the clock on the home page for full screen.
+عدد المحاضرات لحساب نسبة التقدّم، والروابط تظهر في صفحة المواد. وتُعرف المادة في مهامك من اسمها أو كودها.|The number of lectures sets the progress; links show on the subjects page. Tasks are matched to a subject by its name or code.
+المهام المؤجلة بلا يوم. والمهام التي لها يوم وأولوية تظهر هنا أيضًا، فتراها كلها في مكان واحد حسب أهميتها.|“Later” tasks have no day. Tasks with a day and a priority show here too, so you see them all in one place by importance.
+يناديك به المنبّه: «حان الآن وقت المهمة يا …»، ويظهر في أعلى الصفحة. يُحفظ على هذا الجهاز فقط، فلكل جوال اسم صاحبه.|The alarm calls you by it (“It's time for the task, …”) and it shows at the top. Saved on this device only.
+مع «أضفها أيضًا إلى تقويم Google» يفتح التقويم بموعدها، فتضغط «حفظ»، ويصلك إشعار من الهاتف حتى لو كان الموقع مغلقًا.|With “Also add it to Google Calendar” the calendar opens at its time; tap “Save” and your phone will notify you even when the site is closed.
+من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». فيظهر الموقع أيقونةً بين تطبيقاتك ويفتح بملء الشاشة.|From the browser menu ⋮ choose “Install app” or “Add to Home screen”. The site then shows as an icon among your apps and opens full screen.
+يُحفظ المفتاح في حسابك فقط. والخطة المجانية لها حدّ يومي، وقد تستخدم Google ما يُرسل إليها لتحسين خدماتها، فلا تكتب للمساعد أسرارًا.|The key is saved in your account only. The free plan has a daily limit, and Google may use what is sent to improve its services, so don't tell the assistant secrets.
+هذه المنبّهات ترنّ من الموقع ما دام مفتوحًا. لترنّ أيضًا في تطبيق الساعة على هاتفك، أرسل إلى Claude في المحادثة «أضف منبّهات مهام الغد».|These alarms ring from the site while it's open. To also ring in your phone's Clock app, ask Claude in the chat: “Add alarms for tomorrow's tasks”.
+يُحسب التقدّم من مهام المذاكرة التي فيها «Lecture» ورقمها، ومن مهامك التي اخترت لها المادة. حدّد عدد محاضرات كل مادة وروابطها من الإعدادات.|Progress comes from study tasks with “Lecture” and its number, and from tasks you assigned to the subject. Set each subject's lectures and links in Settings.
+اضغط على الذكر كلما قلته، فينقص العدد حتى يكتمل. الأذكار من «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، ومع كل ذكر مصدره. يُحفظ تقدّمك اليوم على هذا الجهاز.|Tap the dhikr each time you say it and the count goes down until it's complete. The adhkar are from “Hisn al-Muslim” by Sheikh Saeed al-Qahtani, each with its source. Today's progress is saved on this device.
+قد تختلف المواقيت دقيقة أو دقيقتين عن تقويم مسجدك، والتاريخ الهجري قد يختلف يومًا عن الإعلان الرسمي. ضع علامة «صلّيت» بعد كل صلاة لتظهر في التقرير الأسبوعي. يرنّ التنبيه ما دام الموقع مفتوحًا.|Times may differ by a minute or two from your mosque, and the Hijri date may differ by a day from the official announcement. Mark “I prayed” after each prayer to see it in the weekly report. The alert rings while the site is open.
+بِسْمِ اللَّهِ|In the name of Allah
+مثلًا: Physics|e.g. Physics
+مهام|tasks
+لا مذاكرة|No study
+لم يأتِ بعد|Not yet
+لا مهام|No tasks
+الأهداف|Goals
+الأسبوع الماضي|Last week
+هذا الأسبوع|This week
+الأسبوع القادم|Next week
+أمس|Yesterday
+اضغط لعرض هذا اليوم|Tap to view this day
+وقت الصلاة|Prayer time
+رابط|link
+كود|code
+مجلد|Folder
+مجلدات أخرى|Other folders
+اسم الدكتور|Doctor's name
+ملاحظات عن المادة (اختياري)|Notes about the subject (optional)
+ملاحظات عن المادة (اختياري): اسم الدكتور، مواعيد مكتبه، طريقة الامتحان…|Notes about the subject (optional): the doctor's name, office hours, exam format…
+أضف|Add
+مشاركة|Share
+تثبيت|Pin
+حذف|Delete
+اللون|Colour
+بلا عنوان|Untitled
+اكتب ملاحظتك… (الروابط تُفتح بالضغط عليها في البطاقة)|Write your note… (links open when tapped on the card)
+الملاحظات|Notes
+لا ملاحظات هنا بعد|No notes here yet
+لا توجد ملاحظات بهذه الكلمة|No notes with that word
+جرّب كلمة أخرى.|Try another word.
+اكتب أي شيء تريد تذكّره عن المادة: ملخص محاضرة، قوانين، أسئلة للدكتور، مواعيد التسليم، أو قائمة لما ستراجعه. ويمكنك تثبيت المهم وتلوينه.|Write anything you want to remember about a subject: a lecture summary, formulas, questions for the doctor, deadlines, or a list of what to review. Pin and colour the important ones.
+الأخرى|Others
+ملاحظة جديدة|New note
+بند|Item
+تم|Done
+أضف بندًا…|Add an item…
+المادة|Subject
+عرض|View
+اختر لها أولوية|Choose a priority
+لا مهام مؤجلة بعد|No “Later” tasks yet
+اكتب هنا أي مهمة لم تحدّد لها يومًا، واختر أولويتها، ثم حدّد لها موعدًا متى شئت. أو اختر «بلا موعد» عند إضافة مهمة جديدة.|Write any task without a day here, choose its priority, then give it a time whenever you like. Or choose “No date” when adding a new task.
+أنجزتها|Done
+احذف المنجزة كلها|Delete all done
+إرجاعها|Restore
+حدّد موعدًا|Schedule
+اليوم|Today
+الغد|Tomorrow
+يوم آخر…|Another day…
+اختر اليوم|Choose the day
+من الساعة|From
+المدة|Length
+جدولها|Schedule it
+جديدة|New
+موجودة|Existing
+الرياضيات|Mathematics
+كيف أستخدم الموقع؟|How do I use the site?
+قطر|Qatar
+AQ.… أو AIza…|AQ.… or AIza…
+إضافة|Add
+أضف مواعيد الامتحانات ليظهر كم يومًا بقي عليها.|Add exam dates to see how many days are left.
+لا امتحانات قادمة|No upcoming exams
+لا مواعيد قادمة بعد.|No upcoming dates yet.
+لا يوجد جدول ثابت بعد.|No fixed timetable yet.
+لا توجد مهام فاتت في هذا الأسبوع.|No missed tasks this week.
+بعد غد|In 2 days
+إلغاء|Cancel
+تمّ|Done
+تمّ.|Done.
+ابحث|Search
+افتح|Open
+عاجل|Urgent
+مهمة|Task
+مراجعة|Review
+محاضرة|Lecture
+امتحان|Exam
+استراحة|Break
+تلاوة|Recitation
+أنشودة|Nasheed
+الملف|File
+بصوت|Aloud
+هدوء|Quiet
+أمواج|Waves
+مطر|Rain
+شجرة|Tree
+بلا صوت|No sound
+صوت هادئ|Calm sound
+وقت حر|Free time
+خارج البيت|Out
+جارية الآن|Happening now
+بعد موعدها|After its time
+بعد يومين|In 2 days
+أسبوع سابق|Previous week
+جلسة جديدة|New session
+جلسة واحدة|1 session
+جلستان|2 sessions
+جلسات|sessions
+استمع الآن|Listen now
+إيقاف مؤقت|Pause
+إلغاء الكل|Cancel all
+مهمة مؤجلة|Later task
+اختر المهام|Choose tasks
+حصيلة اليوم|Today's summary
+بدون موسيقى|No music
+ملفك الصوتي|Your audio file
+تعذّر الحفظ|Couldn't save
+إلى المفضلة|To favourites
+حذف المفتاح|Delete key
+تلاوة خاشعة|Moving recitation
+تأكيد الحذف|Confirm delete
+لا مهام بعد|No tasks yet
+تكرار الملف|Repeat the file
+حفظ التعديل|Save changes
+جارٍ النقل…|Moving…
+دقيقة واحدة|1 minute
+لا مواد بعد.|No subjects yet.
+طبّق التأخير|Apply the delay
+نعم، أنهيتها|Yes, I finished it
+أُضيف الملف.|File added.
+لم تكتمل بعد|Not complete yet
+لم أنتهِ بعد|Not finished yet
+أقل من دقيقة|Less than a minute
+قائمة أناشيد|Nasheed playlist
+أنجزتها كلها|I did them all
+اكتملت شجرتك|Your tree is complete
+تكرار السورة|Repeat the surah
+انتهت الجلسة|Session ended
+تلاوات مميزة|Favourite recitations
+أناشيد هادئة|Calm nasheeds
+العنوان ناقص|The title is missing
+أضف مهام الغد|Add tomorrow's tasks
+أكمل المذاكرة|Keep studying
+إنهاء التركيز|End focus
+انتهى المؤقّت|Timer finished
+طريقة التشغيل|Play mode
+اختر التاريخ.|Choose the date.
+دعاء المذاكرة|Study dua
+استراحة قصيرة|Short break
+إيقاف المؤقّت|Stop the timer
+حُفظت المهمة.|Task saved.
+اخترتها بنفسك|You chose them
+لم يحن موعدها|Not due yet
+أمر غير معروف|Unknown command
+أناشيد أضفتها|Nasheeds you added
+افتح المراجعة|Open the review
+إلغاء الإنجاز|Mark not done
+لم يُنسخ شيء.|Nothing was copied.
+أضف مهمة للغد|Add a task for tomorrow
+الوقت غير واضح|The time isn't clear
+لم يتغيّر شيء.|Nothing changed.
+اعرض مهام الغد|Show tomorrow's tasks
+الجلسة متوقّفة|Session paused
+المنبّه متوقف.|The alarm is off.
+مراجعة بعد يوم|Review after 1 day
+جلسة أخرى الآن|Another session now
+استمع إلى سورة|Listen to a surah
+ابدأ جلسة جديدة|Start a new session
+تشغيله مرة أخرى|Play it again
+أضف ملفات صوتية|Add audio files
+جهّزت مهام الغد|I planned tomorrow's tasks
+اسم المادة ناقص|The subject name is missing
+أُضيفت الملفات.|Files added.
+استراحة 5 دقائق|5-minute break
+انتهت الاستراحة|Break is over
+بدء المهمة الآن|Start the task now
+نقلها إلى اليوم|Move it to today
+اكتب اسم الموعد.|Write the name.
+أناشيد رفع الهمة|Motivating nasheeds
+مراجعات لم تُنجز|Reviews not done
+البيانات السابقة|Previous data
+احذف هذه القائمة|Delete this list
+التاريخ غير واضح|The date isn't clear
+مراجعة بعد أسبوع|Review after a week
+مراجعة بعد 3 أيام|Review after 3 days
+من مهام المذاكرة|of study tasks
+متبقٍّ من الجلسة|left in the session
+جارٍ تحديد موقعك…|Finding your location…
+أُنجزت بعد موعدها|Done after its time
+مهام المذاكرة فقط|Study tasks only
+تم تشغيل المنبّه.|The alarm is on.
+تعذّر النسخ الآن.|Couldn't copy right now.
+أناشيد داخل الموقع|Nasheeds inside the site
+ثبّت الموقع كتطبيق|Install the site as an app
+تعذّر تسجيل الدخول|Couldn't sign in
+ذكّرني بعد 5 دقائق|Remind me in 5 minutes
+لا مهام اليوم بعد.|No tasks today yet.
+لكل ذكر عدد تكراره|Each dhikr has its count
+جارٍ تحميل المهمة…|Loading the task…
+لم تُضف ملفات بعد.|No files added yet.
+اكتب عنوان المهمة.|Write the task title.
+في تلاواتك المميزة|In your favourite recitations
+لا يتّسع لها اليوم|The day can't fit it
+استراحة كل نصف ساعة|A break every half hour
+حُدّد من موقع جهازك|Set from your device's location
+لا توجد مواعيد بعد.|No dates yet.
+الوقت متوقّف مؤقتًا|Time is paused
+ابحث عن أنشودة أخرى|Find another nasheed
+المادة موجودة من قبل|The subject already exists
+عدّل الجدول الأسبوعي|Edit the weekly timetable
+متأكد؟ اضغط مرة أخرى|Sure? Tap again
+قم وتحرّك واشرب ماءً|Get up, move and drink water
+فُعّل المساعد الذكي.|Smart assistant turned on.
+مهام المذاكرة المنجزة|Study tasks done
+روابط المواد وأكوادها|Subject links and codes
+لم تُحدَّد مدينتك بعد|Your city isn't set yet
+انقلها إلى هذا الحساب|Move it to this account
+انسخ جدول يوم إلى الغد|Copy a day's schedule to tomorrow
+تكبر مع كل دقيقة تركيز|It grows with every minute of focus
+هيا نعود إلى المذاكرة.|Let's get back to studying.
+لا توجد مهام للغد بعد.|No tasks for tomorrow yet.
+اكتملت شجرة هذه الجلسة|This session's tree is complete
+أحسنت! أنهيت جلسة تركيز|Well done! You finished a focus session
+ولا توجد مهام للغد بعد.|and there are no tasks for tomorrow yet.
+أناشيد تحفيزية للمذاكرة|Motivating nasheeds for study
+تقبّل الله منك، أتممتها|May Allah accept it; you completed them
+أناشيد مؤثرة بدون إيقاع|Moving nasheeds without rhythm
+أناشيد عن الهمة والنجاح|Nasheeds about ambition and success
+لا يوجد وقت فارغ يكفيها|No free time long enough
+يُحمَّل مشغّل الأناشيد…|Loading the nasheed player…
+أُوقف منبّه هذه المهمة.|This task's alarm is off.
+تعذّر تحميل الجدول الآن.|Couldn't load the schedule right now.
+سيرنّ المنبّه في موعدها.|The alarm will ring on time.
+أحسنت! أنجزت هذه المهمة.|Well done! You finished this task.
+كل شجرة نصف ساعة مذاكرة.|Each tree is half an hour of study.
+متوقّف، اضغط تشغيل ليكمل|Paused; press play to continue
+المؤقّت يعمل · اضغط لفتحه|Timer running · tap to open
+أُضيف التحديث إلى الجدول.|The update was added to the schedule.
+أكمل المذاكرة دون استراحة|Keep studying without a break
+لم تعد هذه المهمة موجودة.|This task no longer exists.
+انتهت مواعيد اليوم. أحسنت!|Today's schedule is done. Well done!
+أرسل Claude تحديثًا للجدول:|Claude sent a schedule update:
+ثبّت التطبيق على هذا الجهاز|Install the app on this device
+تعذّر الحفظ، حاول مرة أخرى.|Couldn't save; try again.
+ابحث عن قارئ آخر على يوتيوب|Find another reciter on YouTube
+لم يصلني ردّ. حاول مرة أخرى.|No reply came. Try again.
+انقل كل ما لم يكتمل إلى الغد|Move everything unfinished to tomorrow
+لا توجد مهام لهذا اليوم بعد.|No tasks for this day yet.
+ابحث عن أناشيد أخرى في يوتيوب|Find more nasheeds on YouTube
+أضف أنشودة أو قائمة من يوتيوب|Add a nasheed or playlist from YouTube
+تعذّر الاتصال بالمساعد الذكي.|Couldn't reach the smart assistant.
+ينقص الاسم أو الأيام أو الوقت|The name, days or time is missing
+اضغط مرة أخرى لحذف هذه القائمة|Tap again to delete this list
+هل أنت جاهز لجلسة تركيز جديدة؟|Ready for a new focus session?
+الحفظ هنا في حسابك على Claude.|Saving here is in your Claude account.
+لم تكن في هذا اليوم مهام مذاكرة|There were no study tasks that day
+امتلأت المساحة، احذف مهامّ قديمة.|Storage is full; delete old tasks.
+أنجزت مهام المذاكرة اليوم، أحسنت.|You finished today's study tasks. Well done.
+تُحفظ الملفات على هذا الجهاز فقط.|Files are saved on this device only.
+هذا الحساب يستطيع عرض الجدول فقط.|This account can only view the schedule.
+المذاكرة جارية · اضغط لفتح المهمة|Studying · tap to open the task
+مسار الشمس اليوم، والوقت الآن ليل|The sun today; it's night now
+لا توجد مهام للغد بعد، أضفها الآن.|No tasks for tomorrow yet; add them now.
+انقل ما لا يتّسع له اليوم إلى الغد|Move what doesn't fit today to tomorrow
+أحسنت! أنجزت كل مهام المذاكرة اليوم.|Well done! You finished all of today's study tasks.
+لا توجد مذاكرة مسجّلة في هذا الأسبوع.|No study logged this week.
+لا يمكن الحفظ الآن: سجّل الدخول أولًا.|Can't save now: sign in first.
+نُقلت البيانات السابقة إلى هذا الحساب.|The previous data was moved to this account.
+لا توجد مهام متبقية اليوم يمكن تأخيرها.|No tasks left today to delay.
+يجب أن تكون ساعة الانتهاء بعد ساعة البدء.|The end time must be after the start time.
+أنت تستخدم التطبيق المثبّت على هذا الجهاز.|You're using the installed app on this device.
+تعذّر تحديد الموقع. اختر مدينتك من القائمة.|Couldn't find your location. Choose your city from the list.
+المحدَّدة منجزة من قبل، أو ليست مهام مذاكرة.|The selected tasks are already done or aren't study tasks.
+تظهر أسماء الأناشيد واحدة واحدة بعد بدء القائمة.|Nasheed names appear one by one once the list starts.
+اختر ساعة بدء المهمة، أو اختر في «اليوم»: بلا موعد.|Choose the start time, or choose “No date” under Day.
+قم وتحرّك واشرب ماءً، وسأنبّهك عند انتهاء الاستراحة.|Get up, move and drink water; I'll alert you when the break ends.
+هذا المتصفح لا يحفظ الملفات، فستبقى حتى تُغلق الصفحة.|This browser doesn't keep files; they stay until you close the page.
+ميزات هذه الصفحة متوقفة، ويمكنك تشغيلها من الإعدادات.|This page's features are off; you can turn them on in Settings.
+وصل المساعد الذكي إلى حدّه المجاني الآن. حاول بعد دقيقة.|The smart assistant reached its free limit. Try again in a minute.
+مفعّل. يفهم طلباتك بالكلام ويضيف المهام والمنبّهات والمواد.|On. It understands your requests and adds tasks, alarms and subjects.
+في Safari اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».|In Safari tap Share, then “Add to Home Screen”.
+يفتح من أيقونة على شاشة هاتفك، بملء الشاشة ودون شريط المتصفح.|Opens from an icon on your phone, full screen without the browser bar.
+بعد صلاة الفجر: ابدأ يومك بأذكار الصباح، ولكل ذكر عدد تكراره.|After Fajr: start your day with the morning adhkar, each with its count.
+مفتاح المساعد الذكي غير صحيح أو غير مفعّل. راجعه من «الإعدادات».|The smart assistant key is wrong or not active. Check it in Settings.
+هذا موعد من الجدول الأسبوعي، وما تغيّره هنا يخصّ هذا اليوم وحده.|This is from the weekly timetable; changes here affect this day only.
+بعد صلاة العصر: أذكار المساء حصنك حتى الصباح، ولكل ذكر عدد تكراره.|After Asr: the evening adhkar protect you until morning, each with its count.
+لا وقت فارغ يتّسع لها في هذا اليوم. اختر الساعة بنفسك أو يومًا آخر.|No free time fits it on this day. Pick the time yourself or another day.
+ذاكرت نصف ساعة. قم وتحرّك واشرب ماءً، وسأنبّهك عند انتهاء الاستراحة.|You studied half an hour. Get up, move and drink water; I'll alert you when the break ends.
+لم أفهم الوقت. اكتبه هكذا: **منبه 6:30 الصبح** أو **منبه 9 مساء بكرة**.|I didn't get the time. Write it like: **alarm 6:30 am** or **alarm 9 pm tomorrow**.
+الجدول محفوظ في حساب Claude؛ افتح الموقع من التطبيق وأنت مسجّل الدخول ليظهر.|The schedule is saved in the Claude account; open the site from the app while signed in.
+التقرير محفوظ في حساب Claude؛ افتح الموقع من التطبيق وأنت مسجّل الدخول ليظهر.|The report is saved in the Claude account; open the site from the app while signed in.
+لم تسمح بمعرفة الموقع. اسمح به من إعدادات المتصفح، أو اختر مدينتك من القائمة.|Location access wasn't allowed. Allow it in the browser settings, or choose your city.
+هذه تُفتح في يوتيوب. وإن أعجبتك أنشودة فانسخ رابطها وأضفه هنا لتعمل داخل الموقع.|These open in YouTube. If you like one, copy its link and add it here to play inside the site.
+ثبّت الموقع كتطبيق، فيفتح من أيقونة على شاشة هاتفك، بملء الشاشة ودون شريط المتصفح.|Install the site as an app: it opens from an icon on your phone, full screen, without the browser bar.
+تعمل التلاوة مع الجلسة: تتوقف مع الإيقاف، وتخفت حتى تسكت عند نهايتها، وتكمل من حيث توقفت.|The recitation follows the session: it pauses with it, fades out at the end, and resumes where it stopped.
+هل أنهيت هذه المهمة؟ إن لم تنتهِ فأكملها ثم ضع علامة الإنجاز، أو انقلها إلى الغد من صفحتها.|Did you finish this task? If not, finish it then tick it, or move it to tomorrow from its page.
+لم تُضف أي مادة بعد. أضف موادّك، ولكل مادة رابطها وعدد محاضراتها، فتظهر هنا مع نسبة ما أنجزته.|No subjects yet. Add your subjects with their links and number of lectures to see your progress here.
+أصوات طبيعية تعمل داخل الموقع: تبدأ مع الجلسة وتتوقف مع نهايتها. وتتوقف تلقائيًا إذا شغّلت تلاوة.|Nature sounds inside the site: they start and stop with the session, and stop if you play a recitation.
+تذهب كل مهمة إلى أقرب وقت فارغ في الغد قريب من وقتها، بعيدًا عن المحاضرات والمواصلات وأوقات الصلاة.|Each task goes to the nearest free time tomorrow close to its time, away from lectures, commutes and prayers.
+ولتعمل التلاوة داخل وضع التركيز وتخفت مع نهاية الجلسة: نزّلها من قائمة المتصفح، ثم أضفها من «من جهازي».|To play a recitation in focus mode and fade it at the end, download it from the browser menu, then add it from “From my device”.
+وعليكم السلام ورحمة الله. أنا مساعدك في الموقع: أشرح لك مميزاته وطريقة استخدامه، وأضع لك المنبّهات. بماذا أساعدك؟|Wa alaykum as-salam. I'm your assistant on the site: I explain its features and how to use it, and set alarms. How can I help?
+تعمل الأنشودة داخل الموقع، وتتوقف مع الإيقاف، وتخفت حتى تسكت عند نهاية الجلسة. وما تضيفه يُحفظ في الجدول فيظهر لك ولمحمد.|The nasheed plays inside the site, pauses with the session and fades out at its end. What you add is saved for you and Mohamed.
+أضف تلاوات أو أناشيد محفوظة على جهازك، فتعمل داخل وضع التركيز: تبدأ مع الجلسة، وتتوقف مع الإيقاف، وتخفت حتى تسكت عند نهايتها.|Add recitations or nasheeds saved on your device to play in focus mode: they start with the session, pause with it and fade out at its end.
+لم أفهم طلبك تمامًا. اسألني عن مميزات الموقع، أو كيف تضيف مهمة أو مادة أو موعدًا أسبوعيًا، أو اطلب منبّهًا بوقته، مثل: **منبه 7 الصبح**.|I didn't fully understand. Ask me about the site's features, how to add a task, subject or weekly appointment, or ask for an alarm with its time, like: **alarm 7 am**.
+اختر كم تأخرت، فتتأخر كل المهام القادمة معًا وتبقى الفواصل بينها. المحاضرات والمواصلات والمواعيد خارج البيت تبقى في وقتها، ولا توضع مذاكرة في وقت الصلاة.|Choose how late you are: all upcoming tasks shift together, keeping the gaps. Lectures, commutes and appointments stay at their times, and no study is placed at prayer time.
+تُفتح التلاوة في المتصفح، لأن Claude لا يسمح بتشغيل صوت من الإنترنت داخل الموقع. للعودة إلى الموقع استخدم زر التطبيقات في الجوال لا زر الرجوع، حتى تستمر التلاوة.|The recitation opens in the browser, because Claude doesn't allow online audio inside the site. To come back, use the phone's apps button, not Back, so it keeps playing.
+ماهر المعيقلي|Maher Al-Muaiqly
+ياسر الدوسري|Yasser Al-Dosari
+ناصر القطامي|Nasser Al-Qatami
+محمد صديق المنشاوي|Mohamed Siddiq Al-Minshawi
+عبد الرحمن العوسي|Abdulrahman Al-Ossi
+إدريس أبكر|Idrees Abkar
+إسلام صبحي|Islam Sobhi
+هزاع البلوشي|Hazza Al-Balushi
+منصور السالمي|Mansour Al-Salimi
+عبد الله الموسى|Abdullah Al-Mousa
+عبد الله الجهني|Abdullah Al-Juhany
+عبد الله القرافي|Abdullah Al-Qarafi
+أحمد النفيس|Ahmed Al-Nufais
+التقرير|Report
+منبّهات|Alarms
+مراجعات|Reviews
+خطوات|Steps
+متتالية|in a row
+صباحًا|Morning
+مساءً|Evening
+مؤجلة|Later
+حُفظ.|Saved.
+حُفظت.|Saved.
+أُلغي.|Cancelled.
+حُفظ الاسم.|Name saved.
+تعذّر النسخ.|Couldn't copy.
+اختر الساعة.|Choose the time.
+حُذف المفتاح.|Key deleted.
+حُفظ التعديل.|Changes saved.
+جارٍ الإضافة…|Adding…
+حُذفت المادة.|Subject deleted.
+أُضيف الموعد.|Date added.
+حُذفت الملاحظة|Note deleted
+أُلغي التكرار.|Repeat cancelled.
+حُفظت الملاحظة.|Note saved.
+اكتب اسم المادة.|Write the subject's name.
+تعذّر الحفظ الآن.|Couldn't save right now.
+اكتب الوقت أولًا.|Write the time first.
+أُضيفت إلى المؤجلة|Added to Later
+هذه المادة موجودة.|This subject already exists.
+تغيّرت طريقة الحساب.|Calculation method changed.
+تعذّر تشغيل الأنشودة.|Couldn't play the nasheed.
+حُذفت المهام المنجزة.|Done tasks deleted.
+تعذّر تشغيل هذا الملف.|Couldn't play this file.
+هذه موجودة في القائمة.|It's already in the list.
+لا توجد مهام لنسخها بعد.|No tasks to copy yet.
+تعذّر ذلك، حاول مرة أخرى.|That didn't work, try again.
+لا يحتوي الرابط على مهام.|The link has no tasks.
+أُجّلت المراجعة إلى الغد.|Review moved to tomorrow.
+أُضيف إلى الجدول الأسبوعي.|Added to the weekly timetable.
+نُسخ القول، الصقه حيث تريد.|Saying copied; paste it anywhere.
+اضغط زر التشغيل لبدء الصوت.|Press play to start the sound.
+الرابط يجب أن يبدأ بـ https://|The link must start with https://
+حُذف الموعد من الجدول الأسبوعي.|Removed from the weekly timetable.
+حسنًا، ضع علامة الإنجاز عندما تنتهي.|OK, tick it when you finish.
+الصق رابط أنشودة أو قائمة من يوتيوب.|Paste a YouTube nasheed or playlist link.
+تعذّر تشغيل هذه الأنشودة، جرّب غيرها.|Couldn't play this nasheed; try another.
+من قائمة المتصفح ⋮ اختر «تثبيت التطبيق».|From the browser menu ⋮ choose “Install app”.
+لم يصل الجدول بعد… تأكد من اتصال الإنترنت.|The schedule hasn't arrived yet… check your internet connection.
+تعذّر تحميل التلاوة، تأكد من اتصال الإنترنت.|Couldn't load the recitation; check your internet connection.
+تعذّر تحميل الجدول، أعد فتح الموقع بعد قليل.|Couldn't load the schedule; reopen the site in a moment.
+ثُبّت التطبيق على جهازك، وتجده بين تطبيقاتك.|The app is installed; you'll find it among your apps.
+لا يتّسع اليوم لتأخيرها أكثر. انقلها إلى الغد.|The day can't fit a longer delay. Move it to tomorrow.
+توقّف الجدول الأسبوعي، وحُذفت مواعيده القادمة.|Weekly timetable stopped; its upcoming entries were removed.
+تعذّر تحميل خدمة الحفظ، تأكد من اتصال الإنترنت.|Couldn't load the saving service; check your internet connection.
+تعذّرت قراءة الرابط، اطلب من Claude رابطًا جديدًا.|Couldn't read the link; ask Claude for a new one.
+تعذّر تحميل مشغّل الأناشيد، تأكد من اتصال الإنترنت.|Couldn't load the nasheed player; check your internet connection.
+وأُضيفت مراجعاتها: بعد يوم، وبعد 3 أيام، وبعد أسبوع.|Its reviews were added: after 1 day, 3 days and a week.
+قد لا يكون المعروض آخر تحديث؛ الاتصال بالإنترنت ضعيف.|This may not be the latest; the internet connection is weak.
+اكتب الاسم واختر يومًا واحدًا على الأقل ووقت البداية.|Write the name and choose at least one day and a start time.
+المتصفح لا يدعم تحديد الموقع. اختر مدينتك من القائمة.|The browser can't find your location. Choose your city from the list.
+اضغط على المهام لتحديدها، ثم اختر ما تفعله بها في الأسفل.|Tap tasks to select them, then choose what to do at the bottom.
+لا يمكن تشغيل التلاوة داخل الموقع هنا، فافتحها في المتصفح.|The recitation can't play inside the site here; open it in the browser.
+هذا لا يشبه مفتاح Gemini. انسخه كما هو من الصفحة بزر Copy key.|That doesn't look like a Gemini key. Copy it as is with the Copy key button.
+التحديث لم يصل إلى الموقع بعد. انتظر دقيقة ثم أعد تحميل الصفحة.|The update hasn't reached the site yet. Wait a minute, then reload the page.
+لن يظهر الدعاء عند بدء المذاكرة. يمكنك إعادته من إعدادات المنبّه.|The dua won't show when studying starts. You can turn it back on in the alarm settings.
+جديد: اضغط مطولًا على أي مهمة واسحبها: فوق مهمة أخرى لتتبادلا مكانيهما، أو فوق وقت فارغ أو يوم آخر لتنتقل إليه، أو إلى الشريط السفلي.|New: press and hold any task, then drag it onto another task to swap them, onto free time or another day to move it, or to the bar at the bottom.
+إلغاء — تبقى كما هي|Cancel — it stays as it is
+احذفها (ويمكنك التراجع)|Delete it (you can undo)
+اختر لها يومًا وساعة|Choose a day and time
+هي في هذا المربع|It's already in this box
+يومها|Its day
+هذا وقتها|That's its time
+فوق مهمة لتتبادلا، أو وقت فارغ، أو يوم|Over a task to swap, free time, or a day
+اسحبها إلى يوم أو إلى مربع أولوية|Drag it to a day or a priority box
+حرّكها لتنقلها، أو اتركها لتفتحها|Move it, or let go to open it
+حرّكها لتنقلها، أو اتركها لتظهر خياراتها|Move it, or let go for its options
+المحاضرات والمشاوير والصلاة مواعيدها ثابتة، فغيّرها من قائمتها|Classes, trips and prayers keep their time; change them from their menu
+← المؤجلة (بلا موعد)|→ Later (no date)
+تراجع|Undo
+تم تحديد|Selected
+بعد يوم|after 1 day
+يوم|day
+في اليوم|a day
+المدة المخطّطة|Planned length
+وقت المهمة|Task time
+من السبت حتى الآن|Since Saturday
+جهّز مهام الغد|Plan tomorrow's tasks
+مصر|Egypt
+السعودية|Saudi Arabia
+الإمارات|UAE
+الكويت|Kuwait
+البحرين|Bahrain
+عُمان|Oman
+الأردن|Jordan
+فلسطين|Palestine
+سوريا|Syria
+لبنان|Lebanon
+العراق|Iraq
+اليمن|Yemen
+السودان|Sudan
+ليبيا|Libya
+موريتانيا|Mauritania
+تركيا|Turkey
+موقعي الحالي|My current location
+تشغيل|Turn on
+إيقاف|Turn off
+حدّد موعدًا|Schedule
+أنجزت|Done
+ملاحظة|Note
+أُعيدت المهمة.|Task restored.
+حُفظت في «المؤجلة». حدّد لها يومًا متى شئت.|Saved in “Later”. Give it a day whenever you like.
+وقت فراغ|Free time
+الأسبوع|Week
+أسبوع|week
+مضى|passed
+مهمة واحدة|1 task
+الصبح|morning
+بكرة|tomorrow
+العربية|العربية
+English|English
+اللغة|Language
+لغة الموقع|Site language
+تغيير اللغة يعيد فتح الصفحة.|Changing the language reloads the page.`;
+const EN=new Map(),EN_PH=[];
+if(EN_MODE){
+  for(const ln of EN_TXT.split('\n')){const i=ln.indexOf('|');if(i>0){const a=ln.slice(0,i).replace(/\s+/g,' ').trim(),b=ln.slice(i+1).trim();if(a&&b&&!EN.has(a))EN.set(a,b)}}
+}
+const AR_RE=/[؀-ۿ]/;
+const enQ=s=>s.replace(/«/g,'“').replace(/»/g,'”');
+// one piece of text
+function trS(s){
+  if(!EN_MODE||!s||!AR_RE.test(s))return null;
+  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),core=m[2].replace(/\s+/g,' ');
+  const t=trCore(core);return t==null?null:m[1]+t+m[3];
+}
+function trCore(k){
+  if(!AR_RE.test(k))return k;
+  let v=EN.get(k);if(v)return v;
+  v=cityEN(k);if(v)return v;
+  if(/^· /.test(k)){const r=trCore(k.slice(2));return r==null?null:'· '+r}
+  for(const [re,f] of EN_P){const m=re.exec(k);if(m){let r=null;try{r=f(m)}catch(e){r=null}if(r!=null&&!AR_RE.test(r.replace(/\u0001[\s\S]*?\u0002/g,'')))return enQ(r.replace(/[\u0001\u0002]/g,''))}}
+  // pieces joined by « · », « – », «، » or «: », each translated on its own (all of them, or none)
+  const parts=k.split(/( · | – | — |، |: | \| )/);
+  if(parts.length>1){let ok=true;const o=parts.map((p,i)=>{if(i%2)return p==='، '?', ':p;if(!p.trim())return p;const x=trCore(p);if(x==null){ok=false;return p}return x});if(ok)return enQ(o.join(''))}
+  // known words inside a short text, if nothing Arabic is left
+  if(k.length>48)return null;
+  const w=trWords(k);return w!==k&&!AR_RE.test(w)?enQ(w):null;
+}
+const cityEN=k=>{try{if(typeof CITIES==='undefined')return null;const c=CITIES.find(x=>x[0]===k);return c?c[1]:null}catch(e){return null}};
+const isAr=c=>!!c&&AR_RE.test(c);
+let EN_WRE=null;
+function trWords(k){
+  if(!EN_WRE){const ws=[...EN.keys()].filter(x=>x.length>=3&&!/[.؟?!:]$/.test(x)).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));EN_WRE=ws.length?new RegExp(ws.join('|'),'g'):/$^/}
+  return k.replace(EN_WRE,(m,o,str)=>isAr(str[o-1])||isAr(str[o+m.length])?m:EN.get(m));
+}
+const T_=x=>{const r=trCore(String(x).trim());if(r==null)throw 0;return r};
+// someone's own words: translated if the whole of it is known, otherwise kept as written
+const U_=x=>{const r=trCore(String(x).trim());return '\u0001'+(r==null?x:r)+'\u0002'};
+const PRAY_EN={'الفجر':'Fajr','الشروق':'Sunrise','الظهر':'Dhuhr','العصر':'Asr','المغرب':'Maghrib','العشاء':'Isha','الجمعة':'Jumu\'ah'};
+const EN_P=[
+  [/^أُنجز (\d+) من (\d+)$/,m=>'Done '+m[1]+' of '+m[2]],
+  [/^أنجزت (\d+) من (\d+)$/,m=>'Done '+m[1]+' of '+m[2]],
+  [/^(\d+) من (\d+)$/,m=>m[1]+' of '+m[2]],
+  [/^من (\d+)$/,m=>'of '+m[1]],
+  [/^(\d+)\/(\d+)$/,m=>m[0]],
+  [/^(\d+) محاضرة$/,m=>m[1]+' lectures'],
+  [/^(\d+) دقيقة$/,m=>m[1]+' min'],
+  [/^(\d+) دقائق$/,m=>m[1]+' min'],
+  [/^(\d+) ساعات$/,m=>m[1]+' hours'],
+  [/^(\d+) ساعة$/,m=>m[1]+' hours'],
+  [/^(\d+) أيام$/,m=>m[1]+' days'],
+  [/^(\d+) يومًا$/,m=>m[1]+' days'],
+  [/^(\d+) لم تُنجز$/,m=>m[1]+' not done'],
+  [/^(\d+) لم يحن موعدها$/,m=>m[1]+' not due yet'],
+  [/^أنجزت (\d+)(?: من (\d+))? Lecture$/,m=>'Done '+m[1]+(m[2]?' of '+m[2]:'')+' lectures'],
+  [/^متأخر: Lecture (.+)$/,m=>'Behind: Lecture '+m[1]],
+  [/^المؤجلة \((\d+)\)$/,m=>'Later ('+m[1]+')'],
+  [/^الملاحظات \((\d+)\)$/,m=>'Notes ('+m[1]+')'],
+  [/^ملاحظات \((\d+)\)$/,m=>'Notes ('+m[1]+')'],
+  [/^ملاحظات المادة \((\d+)\)$/,m=>'Subject notes ('+m[1]+')'],
+  [/^ملاحظة جديدة في (.+)…$/,m=>'New note in '+m[1]+'…'],
+  [/^ملاحظة: (.+)$/,m=>'Note: '+U_(m[1])],
+  [/^(الفجر|الشروق|الظهر|العصر|المغرب|العشاء|الجمعة) (.+)$/,m=>PRAY_EN[m[1]]+' '+T_(m[2])],
+  [/^صلّيت (.+)$/,m=>'I prayed '+T_(m[1])],
+  [/^صلاة (.+)$/,m=>T_(m[1])+' prayer'],
+  [/^ثم (.+)$/,m=>'then '+T_(m[1])],
+  [/^بعد (.+)$/,m=>'in '+T_(m[1])],
+  [/^قبل (.+)$/,m=>T_(m[1])+' ago'],
+  [/^الساعة (.+)$/,m=>'at '+T_(m[1])],
+  [/^من (.+) حتى (.+)$/,m=>'From '+m[1]+' to '+m[2]],
+  [/^كل (.+) الساعة (.+)$/,m=>'Every '+T_(m[1])+' at '+m[2]],
+  [/^كل (.+)$/,m=>'Every '+T_(m[1])],
+  [/^منبّه (.+?): (.+)$/,m=>'Alarm '+m[1]+': '+U_(m[2])],
+  [/^منبّهات اليوم (.+)$/,m=>'Alarms for '+T_(m[1])],
+  [/^النغمة:? (.+)$/,m=>'Tone: '+T_(m[1])],
+  [/^ضع علامة الإنجاز: (.+)$/,m=>'Mark done: '+U_(m[1])],
+  [/^الساعة الآن (.+) في (.+)، اضغط لعرضها بملء الشاشة$/,m=>'It\'s '+m[1]+' in '+T_(m[2])+'. Tap for full screen'],
+  [/^(.+): لا مهام\. اضغط لعرض هذا اليوم$/,m=>T_(m[1])+': no tasks. Tap to view this day'],
+  [/^(.+): (.+)، أُنجز (\d+) من (\d+)\. اضغط لعرض هذا اليوم$/,m=>T_(m[1])+': '+T_(m[2])+', done '+m[3]+' of '+m[4]+'. Tap to view this day'],
+  [/^ستُنسخ (.+?) إلى (.+?)\. في ذلك اليوم (.+) وستبقى كما هي\.$/,m=>T_(m[1])+' will be copied to '+T_(m[2])+'. That day already has '+T_(m[3])+', which stay as they are.'],
+  [/^ستُنسخ (.+?) إلى (.+?)\.$/,m=>T_(m[1])+' will be copied to '+T_(m[2])+'.'],
+  [/^مسار الشمس اليوم: مضى (\d+)٪ من النهار$/,m=>'The sun today: '+m[1]+'% of daylight has passed'],
+  [/^اضغط بعد قوله، متبقٍّ (\d+)$/,m=>'Tap after saying it · '+m[1]+' left'],
+  [/^اضغط مع كل ذكر · (\d+)$/,m=>'Tap with each dhikr · '+m[1]],
+  [/^([\s\S]+)\. اضغط مع كل مرة تذكره فيها$/,m=>U_(m[1])+'. Tap each time you say it'],
+  [/^أنجزت (\d+) من (\d+)$/,m=>'Done '+m[1]+' of '+m[2]],
+  [/^آخر تعديل (.+)$/,m=>'Last edited '+T_(m[1])],
+  [/^تلقائي حسب البلد \((.+)\)$/,m=>'Automatic by country ('+T_(m[1])+')'],
+  [/^طريقة (.+)$/,m=>'Method: '+T_(m[1])],
+  [/^الصلاة القادمة: (.+)$/,m=>'Next prayer: '+T_(m[1])],
+  [/^المهمة التالية: (.+)$/,m=>'Next task: '+U_(m[1])],
+  [/^التالية: (.+)$/,m=>'Next: '+U_(m[1])],
+  [/^التالي$/,()=>'Next'],
+  [/^الآن: (.+)$/,m=>'Now: '+U_(m[1])],
+  [/^القادمة: (.+)$/,m=>'Next: '+U_(m[1])],
+  [/^ذاكرت هذا الأسبوع: (.+)$/,m=>'Studied this week: '+T_(m[1])],
+  [/^المذاكرة جارية: (.+)$/,m=>'Studying: '+U_(m[1])],
+  [/^المذاكرة جارية · (.+)$/,m=>'Studying · '+T_(m[1])],
+  [/^استراحة · متبقٍّ (.+)$/,m=>'Break · '+T_(m[1])+' left'],
+  [/^اليوم: (.+)$/,m=>'Today: '+T_(m[1])],
+  [/^الأهداف: (.+)$/,m=>'Goals: '+T_(m[1])],
+  [/^أنجزت: (.+)$/,m=>'Done: '+U_(m[1])],
+  [/^حذف: (.+)$/,m=>'Delete: '+U_(m[1])],
+  [/^تشغيل: (.+)$/,m=>'Turn on: '+U_(m[1])],
+  [/^إيقاف: (.+)$/,m=>'Turn off: '+U_(m[1])],
+  [/^حدّد موعدًا: (.+)$/,m=>'Schedule: '+U_(m[1])],
+  [/^ملاحظة: (.+)$/,m=>'Note: '+U_(m[1])],
+  [/^احذف البند$/,()=>'Delete item'],
+  [/^نُقلت «(.+)» إلى المؤجلة\.$/,m=>'Moved «'+m[1]+'» to Later.'],
+  [/^نُقلت «(.+)» إلى (.+?) الساعة (.+)\.$/,m=>'Moved «'+m[1]+'» to '+T_(m[2])+' at '+m[3]+'.'],
+  [/^نُقلت «(.+)» إلى (.+)\.$/,m=>'Moved «'+m[1]+'» to '+T_(m[2])+'.'],
+  [/^نُقلت إلى الغد: (.+)$/,m=>'Moved to tomorrow: '+U_(m[1])],
+  [/^نُقلت المهمة إلى (.+)$/,m=>'Task moved to '+T_(m[1])],
+  [/^نُسخت «(.+)» إلى (.+)\.$/,m=>'Copied «'+m[1]+'» to '+T_(m[2])+'.'],
+  [/^حُذفت «(.+)»\.?$/,m=>'Deleted «'+m[1]+'».'],
+  [/^حُذفت الملاحظة «(.+)»\.$/,m=>'Deleted the note «'+m[1]+'».'],
+  [/^حُذفت الملاحظة\.$/,()=>'Note deleted.'],
+  [/^حُذفت (.+)$/,m=>'Deleted '+T_(m[1])],
+  [/^أُعيدت (.+)\.$/,m=>'Restored '+T_(m[1])+'.'],
+  [/^تبادلتا: (.+)، و(.+)\.$/,m=>'Swapped: '+T_(m[1])+' and '+T_(m[2])+'.'],
+  [/^«(.+)» (.+?) ?(\d{1,2}:\d{2} [AP]M)$/,m=>'«'+U_(m[1])+'» '+T_(m[2])+' '+m[3]],
+  [/^«(.+)» (\d{1,2}:\d{2} [AP]M)$/,m=>'«'+U_(m[1])+'» '+m[2]],
+  [/^«(.+)» صارت (.+)\.$/,m=>'«'+U_(m[1])+'» is now '+T_(m[2])+'.'],
+  [/^جُدولت «(.+)» (.+) الساعة (.+)\.$/,m=>'Scheduled «'+m[1]+'» '+T_(m[2])+' at '+m[3]+'.'],
+  [/^أُضيفت «(.+)» إلى المؤجلة، فحدّد لها يومًا متى شئت\.$/,m=>'Added «'+m[1]+'» to Later; give it a day whenever you like.'],
+  [/^أُضيفت إلى المؤجلة(?: · (.+))?\.$/,m=>'Added to Later'+(m[1]?' · '+T_(m[1]):'')+'.'],
+  [/^أُخّرت «(.+)» (.+)\.$/,m=>'Delayed «'+m[1]+'» by '+T_(m[2])+'.'],
+  [/^أُلغي إنجاز «(.+)»\.$/,m=>'Unmarked «'+m[1]+'».'],
+  [/^أحسنت! أنجزت «(.+)»\.?(.*)$/,m=>'Well done! You finished «'+m[1]+'».'+(m[2]?' '+T_(m[2]):'')],
+  [/^أحسنت! أنجزت (.+)$/,m=>'Well done! You finished '+T_(m[1])],
+  [/^ستتكرر «(.+)» كل (.+)\.$/,m=>'«'+U_(m[1])+'» will repeat every '+T_(m[2])+'.'],
+  [/^أُضيفت المادة: (.+)$/,m=>'Subject added: '+U_(m[1])],
+  [/^أُضيفت: (.+)$/,m=>'Added: '+U_(m[1])],
+  [/^أهلًا يا (.+)$/,m=>'Hello, '+U_(m[1])],
+  [/^بقيت (.+)$/,m=>T_(m[1])+' left'],
+  [/^المواقيت الآن لمدينة (.+)$/,m=>'Times now for '+T_(m[1])],
+  [/^حُدّد موقعك: (.+)$/,m=>'Your location: '+T_(m[1])],
+  [/^انتهى الوقت · المدة: (.+)$/,m=>'Time\'s up · Duration: '+T_(m[1])],
+  [/^نُسخ الكود: (.+)$/,m=>'Code copied: '+m[1]],
+  [/^الكود: (.+)$/,m=>'Code: '+m[1]],
+  [/^تعذّر تسجيل الدخول: (.+)$/,m=>'Couldn\'t sign in: '+m[1]],
+  [/^تعذّر النقل: (.+)$/,m=>'Couldn\'t move: '+m[1]],
+  [/^لا مهام في «(.+)»$/,m=>'No tasks in «'+m[1]+'»'],
+  [/^تقبّل الله منك، أتممت (.+)$/,m=>'May Allah accept it; you completed '+T_(m[1])],
+  [/^أتممت (.+)، جعلها الله حصنًا لك\.$/,m=>'You completed '+T_(m[1])+'. May Allah make it a protection for you.'],
+  [/^نحو (.+)$/,m=>'About '+T_(m[1])],
+  [/^← (.+) الساعة (.+)$/,m=>'→ '+T_(m[1])+' at '+m[2]],
+  [/^← (.+)$/,m=>'→ '+T_(m[1])],
+  [/^⇄ تبادل مع «(.+)»$/,m=>'⇄ Swap with «'+U_(m[1])+'»'],
+  [/^⏱ (.+?)( \(وقت صلاة\))?$/,m=>'⏱ '+m[1]+(m[2]?' (prayer time)':'')],
+  [/^«(.+)» موعدها ثابت$/,m=>'«'+U_(m[1])+'» has a fixed time'],
+  [/^لا يوجد وقت فارغ يكفيها (.+)$/,m=>'No free time long enough '+T_(m[1])],
+  [/^الوقت الفارغ هنا (.+) فقط، والمهمة (.+)$/,m=>'Only '+T_(m[1])+' free here; the task needs '+T_(m[2])],
+  [/^تم تحديد (\d+)$/,m=>m[1]+' selected'],
+  [/^عُدّلت (.+)$/,m=>'Edited '+T_(m[1])],
+  [/^من (.+) إلى (.+)$/,m=>'From '+T_(m[1])+' to '+T_(m[2])],
+  [/^ضعها في جدول (.+)$/,m=>'Put it in the schedule: '+T_(m[1])],
+  [/^المدة المخطّطة: (.+)$/,m=>'Planned: '+T_(m[1])],
+  [/^\(القادمة بعد (\d+) د\)$/,m=>'(next in '+m[1]+' min)'],
+  [/^(\d+) د$/,m=>m[1]+'m'],
+  [/^(\d+) (ص|م)$/,m=>m[1]+(m[2]==='ص'?' AM':' PM')],
+  [/^(.+) \((.+)\)$/,m=>{const a=T_(m[1]),b=T_(m[2]);return a!==m[1]||b!==m[2]?a+' ('+b+')':null}],
+];
+function trText(n){const v=n.nodeValue;if(!v||!AR_RE.test(v))return;const p=n.parentElement;if(!p||p.closest(TR_SKIP))return;const t=trS(v);if(t!=null&&t!==v)n.nodeValue=t}
+const TR_SKIP='script,style,textarea,.ayt,.ayr,.slq,.slw,.dhk span,.dhk small,.zk p,.dut,.dus,#fsAyah,[data-notr],.zkdone';
+const TR_ATTR=['placeholder','aria-label','title','alt','label'];
+function trAttr(el,a){const v=el.getAttribute(a);if(!v||!AR_RE.test(v)||el.closest('[data-notr]'))return;const t=trS(v);if(t!=null&&t!==v)el.setAttribute(a,t)}
+function trTree(root){
+  if(!EN_MODE||!root)return;
+  if(root.nodeType===3){trText(root);return}
+  if(root.nodeType!==1)return;
+  if(root.matches&&root.matches(TR_SKIP))return;
+  for(const a of TR_ATTR)if(root.hasAttribute(a))trAttr(root,a);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&n.matches(TR_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else for(const a of TR_ATTR)if(n.hasAttribute(a))trAttr(n,a)}
+}
+if(EN_MODE){
+  const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trText(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName);else for(const n of m.addedNodes)trTree(n)}});
+  mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TR_ATTR});
+  trTree(document.body);
+  const tt=document.querySelector('title');if(tt&&AR_RE.test(tt.textContent)){const x=trS(tt.textContent);if(x)tt.textContent=x}
+}
+function setLang(v){keep.put('mh-lang',v==='en'?'en':'ar');location.reload()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;if((b.dataset.lang==='en')!==EN_MODE)setLang(b.dataset.lang)});
+
+function langBox(){
+  return '<section class="pg" data-notr><h2><svg class="ic"><use href="#i-globe"/></svg>'+(EN_MODE?'Language · اللغة':'اللغة · Language')+'</h2><div class="lngs"><button type="button" class="'+(EN_MODE?'ghost':'pri')+'" data-lang="ar" aria-pressed="'+!EN_MODE+'">العربية</button><button type="button" class="'+(EN_MODE?'pri':'ghost')+'" data-lang="en" aria-pressed="'+EN_MODE+'">English</button></div><p class="hint">'+(EN_MODE?'The page reloads in the language you choose. The Quran, hadith, adhkar and duas stay in Arabic.':'تُفتح الصفحة من جديد باللغة التي تختارها. القرآن والحديث والأذكار والأدعية تبقى بالعربية.')+'</p></section>';
+}
 const DEV=(()=>{let d=keep.get('mh-dev','');if(!d){d=Math.random().toString(36).slice(2,10);keep.put('mh-dev',d)}return d})();
 const pref=Object.assign({voice:true,tone:'soft'},keep.get('mh-pref',{}));
 // the name the reminders call out and the home page shows (this device only); the schedule was made for Mohamed
@@ -1034,18 +2126,19 @@ const fp=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-di
 function cairo(ms){const o={};for(const p of fp.formatToParts(new Date(ms??Date.now())))o[p.type]=p.value;return{date:o.year+'-'+o.month+'-'+o.day,min:(Number(o.hour)%24)*60+Number(o.minute)}}
 const today=()=>cairo().date;
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
-const wdF=new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:'UTC'}),moF=new Intl.DateTimeFormat('ar-EG',{month:'long',timeZone:'UTC'});
+const wdF=new Intl.DateTimeFormat(EN_MODE?'en-US':'ar-EG',{weekday:EN_MODE?'short':'long',timeZone:'UTC'}),moF=new Intl.DateTimeFormat(EN_MODE?'en-US':'ar-EG',{month:EN_MODE?'short':'long',timeZone:'UTC'});
 const wday=d=>wdF.format(new Date(d+'T12:00:00Z'));
-const dmon=d=>Number(d.slice(8,10))+' '+moF.format(new Date(d+'T12:00:00Z'));
+const dmon=d=>EN_MODE?moF.format(new Date(d+'T12:00:00Z'))+' '+Number(d.slice(8,10)):Number(d.slice(8,10))+' '+moF.format(new Date(d+'T12:00:00Z'));
 const toMin=hm=>{const m=/^(\d{1,2}):(\d{2})/.exec(hm||'');return m?Number(m[1])*60+Number(m[2]):NaN};
 const hmOnly=m=>{const h=Math.floor(m/60)%24;return (h%12||12)+':'+String(m%60).padStart(2,'0')};
-const hm12=m=>hmOnly(m)+' '+(Math.floor(m/60)%24<12?'ص':'م');
+const hm12=m=>hmOnly(m)+' '+(Math.floor(m/60)%24<12?(EN_MODE?'AM':'ص'):(EN_MODE?'PM':'م'));
 const hmEn=m=>hmOnly(m)+' '+(Math.floor(m/60)%24<12?'AM':'PM');
-const part=m=>{const h=Math.floor(m/60)%24;return h<12?'صباحًا':h<18?'بعد الظهر':'مساءً'};
+const part=m=>{const h=Math.floor(m/60)%24;return EN_MODE?(h<12?'Morning':h<18?'Afternoon':'Evening'):h<12?'صباحًا':h<18?'بعد الظهر':'مساءً'};
 const num=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+' '+few:n+' '+many;
-const nTasks=n=>num(n,'مهمة واحدة','مهمتان','مهام','مهمة');
-const dur=(ms,g)=>{const m=Math.round(ms/60e3),h=Math.floor(m/60),r=m%60,mm=x=>num(x,'دقيقة واحدة',g?'دقيقتين':'دقيقتان','دقائق','دقيقة');return h<1?mm(m):num(h,'ساعة',g?'ساعتين':'ساعتان','ساعات','ساعة')+(r?' و'+(r===1?'دقيقة':mm(r)):'')};
-const durOr=(ms,g)=>ms>=60e3?dur(ms,g):'أقل من دقيقة';
+const nTasks=n=>EN_MODE?n+(n===1?' task':' tasks'):num(n,'مهمة واحدة','مهمتان','مهام','مهمة');
+const durEn=ms=>{const m=Math.round(ms/60e3),h=Math.floor(m/60),r=m%60;return h<1?m+' min':h+' h'+(r?' '+r+' min':'')};
+const dur=(ms,g)=>{if(EN_MODE)return durEn(ms);const m=Math.round(ms/60e3),h=Math.floor(m/60),r=m%60,mm=x=>num(x,'دقيقة واحدة',g?'دقيقتين':'دقيقتان','دقائق','دقيقة');return h<1?mm(m):num(h,'ساعة',g?'ساعتين':'ساعتان','ساعات','ساعة')+(r?' و'+(r===1?'دقيقة':mm(r)):'')};
+const durOr=(ms,g)=>ms>=60e3?dur(ms,g):EN_MODE?'less than a minute':'أقل من دقيقة';
 const clk=ms=>{const s=Math.max(0,Math.floor(ms/1e3)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const t3=ms=>{const s=Math.max(0,Math.floor(ms/1e3));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
 const sw2=ms=>{const c=Math.floor(Math.max(0,ms)/10),s=Math.floor(c/100),h=Math.floor(s/3600),m=String(Math.floor(s%3600/60)).padStart(2,'0');return (h?h+':':'')+m+':'+String(s%60).padStart(2,'0')+'.'+String(c%100).padStart(2,'0')};
@@ -1388,8 +2481,8 @@ function streak(){
   for(let i=0;i<DATA_DAYS;i++,d=addDays(d,-1)){const f=full(d);if(f===null)continue;if(!f)break;n++}
   return n;
 }
-const nDays=n=>n===0?'لم تبدأ بعد':num(n,'يوم واحد','يومان','أيام','يومًا');
-const daysLeft=d=>{const n=Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(today()+'T12:00:00Z'))/864e5);return n<0?'مضى':n===0?'اليوم':n===1?'غدًا':n===2?'بعد يومين':n<=10?'بعد '+n+' أيام':'بعد '+n+' يومًا'};
+const nDays=n=>EN_MODE?(n===0?'not started yet':n+(n===1?' day':' days')):n===0?'لم تبدأ بعد':num(n,'يوم واحد','يومان','أيام','يومًا');
+const daysLeft=d=>{const n=Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(today()+'T12:00:00Z'))/864e5);if(EN_MODE)return n<0?'passed':n===0?'today':n===1?'tomorrow':'in '+n+' days';return n<0?'مضى':n===0?'اليوم':n===1?'غدًا':n===2?'بعد يومين':n<=10?'بعد '+n+' أيام':'بعد '+n+' يومًا'};
 const PLANT=[0,5,15,30,60,90];
 function plantSVG(m){
   const st=PLANT.filter(x=>m>=x).length-1;
@@ -2222,7 +3315,7 @@ async function moveTask(t){
   const T=today(),to=t.date<T?T:addDays(t.date,1);
   if(await moveSmart(t,to)){sel=to;picked=true;toast('نُقلت المهمة إلى '+dayLbl(to)+'.')}
 }
-const dayLbl=d=>{const T=today(),rel=d===T?'اليوم':d===addDays(T,1)?'غدًا':d===addDays(T,-1)?'أمس':'';return (rel?rel+' · ':'')+wday(d)+' '+dmon(d)};
+const dayLbl=d=>{const T=today(),rel=d===T?(EN_MODE?'Today':'اليوم'):d===addDays(T,1)?(EN_MODE?'Tomorrow':'غدًا'):d===addDays(T,-1)?(EN_MODE?'Yesterday':'أمس'):'';return (rel?rel+' · ':'')+wday(d)+' '+dmon(d)};
 function openCopy(toDay){
   const ds=[...new Set(tasks.map(t=>t.date))].filter(d=>dayT(d).length&&d!==toDay).sort();
   if(!ds.length)return toast('لا توجد مهام لنسخها بعد.');
@@ -2534,7 +3627,7 @@ function nextPrayer(n){
   for(const d of [d0,addDays(d0,1)]){const p=prayOf(d);for(const [k] of PRN){if(k!=='sunrise'&&p[k]>n)return{k,d,at:p[k],name:prName(k,d)}}}
   return null;
 }
-const hijF=(()=>{try{const f=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});return f.resolvedOptions().calendar==='islamic-umalqura'?f:null}catch(e){return null}})();
+const hijF=(()=>{try{const f=new Intl.DateTimeFormat(EN_MODE?'en-u-ca-islamic-umalqura-nu-latn':'ar-EG-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});return f.resolvedOptions().calendar==='islamic-umalqura'?f:null}catch(e){return null}})();
 const hijri=d=>{try{return hijF?hijF.format(new Date(d+'T12:00:00Z')):''}catch(e){return ''}};
 function prayUI(){
   const n=Date.now(),T=cairo(n).date,np=nextPrayer(n);
@@ -2571,7 +3664,7 @@ function arcSVG(n,p){
 
 // ---------- weekly report (Saturday to Friday) ----------
 const wkStart=d=>addDays(d,-((new Date(d+'T12:00:00Z').getUTCDay()+1)%7));
-const hmS=ms=>{const m=Math.round(ms/60e3),h=Math.floor(m/60),r=m%60;return h?h+' س'+(r?' '+r+' د':''):r+' د'};
+const hmS=ms=>{const m=Math.round(ms/60e3),h=Math.floor(m/60),r=m%60;if(EN_MODE)return h?h+'h'+(r?' '+r+'m':''):r+'m';return h?h+' س'+(r?' '+r+' د':''):r+' د'};
 function weekStats(ws){
   const n=Date.now(),c=cairo(n),days=[...Array(7)].map((_,i)=>addDays(ws,i)),we=days[6],inW=d=>d>=ws&&d<=we;
   const perDay={},subs={},S=k=>subs[k]||(subs[k]={ms:0,done:0,tot:0});let total=0;
@@ -3042,7 +4135,7 @@ let ft=Object.assign({},FT0),routines=[],reviews=[],goalDocs={},subjCfg={},genAt
 const fOn=k=>ft[k]!==false;
 const hmOf=m=>{m=Math.max(0,Math.min(1439,Math.round(m)));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const wdOf=d=>new Date(d+'T12:00:00Z').getUTCDay();
-const WDN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const WDN=EN_MODE?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const ovl=(a0,a1,b0,b1)=>a0<b1&&b0<a1;
 // a task that keeps its time when the day is shifted: classes, commute, prayer, appointments outside
 const fixedT=t=>t.by==='routine'||t.kind==='prayer'||t.kind==='out';
@@ -3236,6 +4329,7 @@ const nrm=s=>String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أ
 const linkify=h=>h.replace(/https:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener" dir="ltr">'+u.replace(/^https:\/\/(www\.)?/,'').slice(0,34)+(u.length>44?'…':'')+'</a>');
 function agoT(ms){
   if(!ms)return '';const m=Math.round((Date.now()-ms)/60e3);
+  if(EN_MODE){if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const k=cairo(ms).date;return k===addDays(today(),-1)?'yesterday':wday(k)+' '+dmon(k)}
   if(m<1)return 'الآن';if(m<60)return 'قبل '+(m===1?'دقيقة':m===2?'دقيقتين':m<11?m+' دقائق':m+' دقيقة');
   const h=Math.round(m/60);if(h<24)return 'قبل '+(h===1?'ساعة':h===2?'ساعتين':h<11?h+' ساعات':h+' ساعة');
   const d=new Date(ms),k=cairo(ms).date;return k===addDays(today(),-1)?'أمس':wday(k)+' '+dmon(k);
@@ -3470,7 +4564,7 @@ function setPage(){
   const el=$('setB'),a=document.activeElement;
   if(!setForce&&a&&el.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox')return;setForce=false;
   const fire=fireOn(),dis=ro||!db?' disabled':'';let u=null;try{u=fire?firebase.auth().currentUser:null}catch(e){}
-  let h='<section class="pg"><h2><svg class="ic"><use href="#i-user"/></svg>الحساب</h2><label class="sfield" for="sName"><b>اسمك</b><input id="sName" type="text" maxlength="24" placeholder="محمد" autocomplete="off" enterkeyhint="done" value="'+esc(cleanName(pref.name))+'"></label><p class="hint">يناديك به المنبّه ويظهر في أعلى الصفحة. يُحفظ على هذا الجهاز.</p>';
+  let h=langBox()+'<section class="pg"><h2><svg class="ic"><use href="#i-user"/></svg>الحساب</h2><label class="sfield" for="sName"><b>اسمك</b><input id="sName" type="text" maxlength="24" placeholder="محمد" autocomplete="off" enterkeyhint="done" value="'+esc(cleanName(pref.name))+'"></label><p class="hint">يناديك به المنبّه ويظهر في أعلى الصفحة. يُحفظ على هذا الجهاز.</p>';
   if(fire)h+=u?'<p class="hint">مسجّل الدخول بحساب: <b dir="ltr">'+esc(u.email||'')+'</b> · مهام هذا الحساب وموادّه خاصة به.</p>'+oldBox()+'<div class="sbt"><button type="button" class="ghost" data-acct="switch">تبديل الحساب</button><button type="button" class="ghost dang" data-acct="out">تسجيل الخروج</button></div>':'<div class="sbt"><button type="button" class="pri" data-acct="in">تسجيل الدخول بحساب Google</button></div>';
   else h+='<p class="hint">الحفظ هنا في حسابك على Claude.</p>';
   h+='</section><section class="pg"><h2><svg class="ic"><use href="#i-bell"/></svg>التنبيه والمظهر</h2>'
@@ -3541,9 +4635,10 @@ function locUI(){
   const el=$('locBox');if(!el||view!=='prayer')return;
   const a=document.activeElement;if(a&&el.contains(a)&&a.tagName==='SELECT')return;
   const groups={EG:'مصر',SA:'السعودية',AE:'الإمارات',KW:'الكويت',QA:'قطر',BH:'البحرين',OM:'عُمان',JO:'الأردن',PS:'فلسطين',SY:'سوريا',LB:'لبنان',IQ:'العراق',YE:'اليمن',SD:'السودان',LY:'ليبيا',TN:'تونس',DZ:'الجزائر',MA:'المغرب',MR:'موريتانيا'};
-  const opt=c=>'<option value="'+esc(c[1])+'"'+(LOC.src!=='gps'&&LOC.latin===c[1]?' selected':'')+'>'+esc(c[0])+'</option>';
+  const opt=c=>'<option value="'+esc(c[1])+'"'+(LOC.src!=='gps'&&LOC.latin===c[1]?' selected':'')+'>'+esc(EN_MODE?c[1]:c[0])+'</option>';
   let cs='<option value=""'+(LOC.src==='gps'?' selected':'')+' disabled>'+(LOC.src==='gps'?'موقعي الحالي':'اختر مدينتك')+'</option>';
-  for(const cc of Object.keys(groups))cs+='<optgroup label="'+groups[cc]+'">'+CITIES.filter(c=>c[4]===cc).map(opt).join('')+'</optgroup>';
+  const GEN={EG:'Egypt',SA:'Saudi Arabia',AE:'UAE',KW:'Kuwait',QA:'Qatar',BH:'Bahrain',OM:'Oman',JO:'Jordan',PS:'Palestine',SY:'Syria',LB:'Lebanon',IQ:'Iraq',YE:'Yemen',SD:'Sudan',LY:'Libya',TN:'Tunisia',DZ:'Algeria',MA:'Morocco',MR:'Mauritania'};
+  for(const cc of Object.keys(groups))cs+='<optgroup label="'+(EN_MODE?GEN[cc]||groups[cc]:groups[cc])+'">'+CITIES.filter(c=>c[4]===cc).map(opt).join('')+'</optgroup>';
   cs+='<optgroup label="مدن أخرى">'+CITIES.filter(c=>!groups[c[4]]).map(opt).join('')+'</optgroup>';
   const m=methOf();
   setH(el,'<div class="locn"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>'+esc(LOC.name)+'</b><small>'+(LOC.src==='gps'?'حُدّد من موقع جهازك':LOC.src==='tz'?'حسب توقيت جهازك':LOC.src==='none'?'لم تُحدَّد مدينتك بعد':'اخترتها بنفسك')+' · طريقة '+esc(METHODS[m][0])+'</small></span></div>'
@@ -4391,7 +5486,7 @@ const AI_TOOLS=[
 function aiSys(){
   const c=cairo(),T=c.date,L=dayT(T),S=sjList(),up=dates.filter(x=>x.date>=T).sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
   let pr='';try{const p=prayOf(T);pr=['fajr','dhuhr','asr','maghrib','isha'].map(k=>prName(k,T)+' '+hmOf(cairo(p[k]).min)).join('، ')}catch(e){}
-  return ['You are the assistant inside the study-planner website «Time Management». Always reply in clear, simple Modern Standard Arabic, briefly (a few short lines; a short list when listing). Keep subject names and words like Lecture/Sheet/Tutorial in English.',
+  return ['You are the assistant inside the study-planner website «Time Management». '+(EN_MODE?'Always reply in clear, simple English':'Always reply in clear, simple Modern Standard Arabic')+', briefly (a few short lines; a short list when listing). Keep subject names and words like Lecture/Sheet/Tutorial in English.',
     'Use the tools to act (add alarms, tasks, exams, subjects, weekly entries; add tasks with no date to «المؤجلة» with a priority; read a day\'s tasks or the backlog; open a page). A task with no day or time asked for goes to «المؤجلة» (add_backlog). If the time or date of an alarm/task is missing or unclear, ask one short question instead of guessing. After an action, confirm in one sentence what was added.',
     'A website cannot set the phone\'s own Clock alarm. An alarm here rings inside the site while it is open, and its card has a button «أضف إلى تقويم Google» that gives a phone notification even when the site is closed. Say this when relevant; never claim you set the phone\'s clock.',
     'Do not give medical, legal or financial advice; for religious rulings refer to scholars. Do not invent features.',
@@ -4496,6 +5591,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='aiKey')return;const v=S
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aikeydel]');if(!b||!sure(b))return;setForce=true;put('settings/ai',r=>r.set({key:''})).then(ok=>{if(ok)toast('حُذف المفتاح.')})});
 
 try{freshPicks()}catch(e){}
+if(EN_MODE){const l=$('langDi');if(l){l.dataset.lang='ar';l.lastChild.textContent='العربية'}}
 applyName();setInterval(greet,60000);applyLook(look.bg,look.clock);setMode(tmode,true);buildDials();buildTD();fillDays();fillBg();opts();route();boot(0);beat();
 }
 </script>
@@ -4848,6 +5944,9 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .ibsc .two{margin:6px 0}
 .ibsc select,.ibsc input[type=time]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .ibsc .wide{margin-top:10px}
+/* ---------- English (left to right) ---------- */
+html[dir=ltr] use[href="#i-back"],html[dir=ltr] use[href="#i-fwd"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
+.lngs{display:flex;gap:10px;flex-wrap:wrap}.lngs button{min-width:130px}
 /* ---------- notes ---------- */
 .sjm{margin-bottom:14px}
 .ntbar{display:grid;gap:10px;margin-bottom:6px}
