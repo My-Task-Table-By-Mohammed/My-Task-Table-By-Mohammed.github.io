@@ -8,7 +8,7 @@
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0f1416",
   "theme_color": "#0f1416",
   "icons": [

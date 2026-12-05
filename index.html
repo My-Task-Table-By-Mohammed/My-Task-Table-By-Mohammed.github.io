@@ -204,11 +204,13 @@ button:disabled{cursor:default;opacity:.4}
     <div class="brand" dir="ltr"><span class="bt">Time Management</span><span class="bs" id="brandFor">for Mohamed</span></div>
     <button type="button" class="hb" id="lookBtn" data-m="look" aria-label="المظهر: الخلفية والساعة"><svg class="ic"><use href="#i-brush"/></svg></button>
   </div>
+  <div class="hcols"><div class="hca">
   <div class="osen" id="luxSen" aria-hidden="true"></div>
   <div class="orn ornc" id="luxDock"><span class="mtime" aria-hidden="true"><b dir="ltr"><span id="mHM">--:--</span><small id="mAP"></small></b><span class="msp"></span><small id="mDate"></small></span><i></i><button type="button" class="luxb" id="luxBtn" aria-label="الساعة بتوقيت القاهرة، اضغط لعرضها بملء الشاشة"><span class="lux" id="lux"></span></button><i></i></div>
   <div class="dclock" dir="ltr" aria-hidden="true"><span id="dcHM">--:--</span><span class="ds" id="dcS">:--</span><span class="dap" id="dcAP"></span></div>
   <p class="ddate" id="dcDate"></p>
   <p class="hgreet" id="hGreet" hidden></p>
+  </div><div class="hcb">
   <form class="namec" id="nameCard" hidden autocomplete="off"><b>بماذا نناديك؟</b><span>اكتب اسمك، فيناديك به المنبّه ويظهر في أعلى الصفحة.</span><div class="namer"><input id="nameIn" type="text" maxlength="24" placeholder="مثلًا: محمد" aria-label="اسمك" enterkeyhint="done"><button type="submit">حفظ</button></div><button type="button" class="namel" id="nameLater">لاحقًا</button></form>
   <section class="ayah" id="ayah" aria-label="آية وذكر"></section>
   <section class="instc" id="instCard" hidden aria-label="تثبيت التطبيق"></section>
@@ -218,6 +220,7 @@ button:disabled{cursor:default;opacity:.4}
   <div class="tiles"><button type="button" class="tile" data-go="prayer"><span class="tic"><svg class="ic"><use href="#i-mosque"/></svg></span><b>مواقيت الصلاة</b><span class="ts" id="praySub">الجيزة</span></button><button type="button" class="tile tzk" data-go="azkar"><span class="tic"><svg class="ic"><use href="#i-star"/></svg></span><b>الأذكار</b><span class="ts" id="zkSub">لكل ذكر عدد تكراره</span></button><button type="button" class="tile sb" data-go="subjects"><span class="tic"><svg class="ic"><use href="#i-cap"/></svg></span><b>المواد</b><span class="ts" id="sjSub">التقدّم والروابط والامتحانات</span></button><button type="button" class="tile rep" data-go="report"><span class="tic"><svg class="ic"><use href="#i-chart"/></svg></span><b>التقرير الأسبوعي</b><span class="ts" id="repSub">ساعات المذاكرة والمهام</span></button></div>
   <p class="note" id="note"></p>
   <div class="snd" id="snd"><p>ليعمل المنبّه في موعد كل مهمة، اضغط «تشغيل المنبّه» واترك الموقع مفتوحًا وشاشة الجهاز مضاءة.</p><button type="button" class="pri" id="sndOn">تشغيل المنبّه</button></div>
+  </div></div>
  </div>
 </section>
 
@@ -5946,6 +5949,30 @@ body{padding-bottom:calc(var(--barh,0px) + var(--navh,0px) + 100px)}
 .ibsc .two{margin:6px 0}
 .ibsc select,.ibsc input[type=time]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .ibsc .wide{margin-top:10px}
+/* ---------- tablets: wider pages, and two columns where there is room (both orientations) ---------- */
+.hcols,.hca,.hcb{display:contents}
+@media (min-width:900px){
+  .wrap{max-width:1040px}
+  .sjg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ntg{columns:3 200px}
+  #setB{columns:2 400px;column-gap:16px}
+  #setB>*{break-inside:avoid}
+  .tiles{max-width:720px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ayah,.upn,.homebtn,.dts,.snd,.instc{max-width:720px}
+}
+@media (min-width:1100px){.wdays{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px) and (orientation:landscape){
+  .wrap.home{max-width:1280px}
+  .hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 40px;align-items:start}
+  .hca{display:flex;flex-direction:column;align-items:center;position:sticky;top:8px}
+  .hcb{display:block;padding-top:4px}
+  .hcb .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hcb>.ayah:first-of-type,.hcb>section:first-child{margin-top:8px}
+  #vPrayer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"bar bar" "day day" "next list" "arc list" "loc set" "hint hint";gap:0 32px;align-items:start;max-width:1200px}
+  #vPrayer .pbar{grid-area:bar}#vPrayer .pday{grid-area:day}#vPrayer .pn{grid-area:next}#vPrayer .arc{grid-area:arc}
+  #vPrayer .prl{grid-area:list}#vPrayer .prs{grid-area:set}#vPrayer .locb{grid-area:loc}#vPrayer .wrap>.hint{grid-area:hint}
+  .zkl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+}
 /* ---------- English (left to right) ---------- */
 html[dir=ltr] use[href="#i-back"],html[dir=ltr] use[href="#i-fwd"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
 .lngs{display:flex;gap:10px;flex-wrap:wrap}.lngs button{min-width:130px}
