@@ -201,7 +201,7 @@ button:disabled{cursor:default;opacity:.4}
  <div class="wrap home">
   <div class="hbar">
     <button type="button" class="hb" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="drw"><svg class="ic"><use href="#i-menu"/></svg></button>
-    <div class="brand" dir="ltr"><span class="bt">Time Management</span><span class="bs" id="brandFor">for Mohamed</span></div>
+    <div class="brand" dir="ltr"><span class="bt">Time Management</span><span class="bs" id="brandFor">for Mohamed Mahmoud</span></div>
     <button type="button" class="hb" id="lookBtn" data-m="look" aria-label="المظهر: الخلفية والساعة"><svg class="ic"><use href="#i-brush"/></svg></button>
   </div>
   <div class="hcols"><div class="hca">
@@ -2156,7 +2156,7 @@ function acctName(em){em=String(em||'').toLowerCase();if(!em)return;DEFN=em==='m
 function setName(v){pref.name=cleanName(v);pref.nameAsked=true;nameKeep();applyName()}
 function applyName(){
   const n=NM(),bf=$('brandFor');
-  if(bf){if(n&&n!=='محمد'&&!/^mohamed$/i.test(n))bf.innerHTML='for <bdi>'+esc(n)+'</bdi>';else bf.textContent=n?'for Mohamed':''}
+  if(bf){if(n&&n!=='محمد'&&!/^mohamed$/i.test(n))bf.innerHTML='for <bdi>'+esc(n)+'</bdi>';else bf.textContent=n?'for Mohamed Mahmoud':''}
   document.title='Time Management'+(n?' for '+(n==='محمد'?'Mohamed':n):'');
   greet();
   const c=$('nameCard');if(c)c.hidden=!!(n||pref.nameAsked);
