@@ -117,6 +117,11 @@ button:disabled{cursor:default;opacity:.4}
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18V7.5A1.5 1.5 0 0 1 5.5 6h4"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-4.6-4.6L6 19.5"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.3l1-1.6a1 1 0 0 1 .9-.4h4.6a1 1 0 0 1 .9.4l1 1.6h1.3A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.7" r="3.2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9.5h8M8 12.5h8M8 15.5h5"/></symbol>
 <symbol id="i-star" viewBox="0 0 40 28"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="4" width="20" height="20"/><rect x="10" y="4" width="20" height="20" transform="rotate(45 20 14)"/><circle cx="20" cy="14" r="3.5"/></g></symbol>
 </svg>
 
@@ -654,6 +659,8 @@ button:disabled{cursor:default;opacity:.4}
 <div class="sheet" id="ibS" hidden role="dialog" aria-modal="true" aria-labelledby="ibH"><div class="panel tmp"><div class="ph"><h2 id="ibH"></h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="ibB"></div></div></div>
 <div class="sheet" id="tmS" hidden role="dialog" aria-modal="true" aria-labelledby="tmH"><div class="panel tmp"><div class="ph"><h2 id="tmH"></h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="tmB"></div></div></div>
 <div class="sheet" id="ntS" hidden role="dialog" aria-modal="true" aria-labelledby="ntH"><div class="panel tmp"><div class="ph"><h2 id="ntH">ملاحظة</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="ntB"></div></div></div>
+<input type="file" id="ntPi" accept="image/*" multiple hidden tabindex="-1" aria-hidden="true"><input type="file" id="ntPc" accept="image/*" capture="environment" hidden tabindex="-1" aria-hidden="true"><input type="file" id="ntPf" multiple hidden tabindex="-1" aria-hidden="true">
+<div class="ntv" id="ntV" hidden role="dialog" aria-modal="true" aria-labelledby="ntVn"><div class="ntvh"><button type="button" class="x" id="ntVx" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button><b id="ntVn" dir="auto" data-notr></b><small id="ntVi"></small></div><div class="ntvb" id="ntVb"></div><button type="button" class="ntvn p" id="ntVp" aria-label="السابق" hidden><svg class="ic"><use href="#i-back"/></svg></button><button type="button" class="ntvn n" id="ntVq" aria-label="التالي" hidden><svg class="ic"><use href="#i-fwd"/></svg></button><div class="ntvf" id="ntVf"></div></div>
 <div class="sheet" id="aiS" hidden role="dialog" aria-modal="true" aria-labelledby="aiH"><div class="panel aip"><div class="ph"><h2 id="aiH"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>المساعد</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="aibn" id="aiBn" hidden></div><div class="ailog" id="aiLog" aria-live="polite"></div><form class="aif" id="aiF" autocomplete="off"><button type="button" class="aimic" id="aiMic" aria-label="تكلّم بدل الكتابة"><svg class="ic"><use href="#i-mic"/></svg></button><textarea id="aiIn" rows="1" maxlength="600" enterkeyhint="send" placeholder="اكتب سؤالك أو طلبك…" aria-label="رسالتك إلى المساعد"></textarea><button type="submit" class="pri aisend" aria-label="إرسال"><svg class="ic"><use href="#i-send"/></svg></button></form></div></div>
 <div class="sheet" id="shutS" hidden role="dialog" aria-modal="true" aria-labelledby="shutH"><div class="panel"><div class="ph"><h2 id="shutH">مراجعة نهاية اليوم</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="shutB"></div></div></div>
 <div class="sheet" id="lateS" hidden role="dialog" aria-modal="true" aria-labelledby="lateH"><div class="panel"><div class="ph"><h2 id="lateH">تأخرت؟</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="lateB"></div></div></div>
@@ -1947,6 +1954,52 @@ AQ.… أو AIza…|AQ.… or AIza…
 English|English
 اللغة|Language
 لغة الموقع|Site language
+المرفقات|Attachments
+صورة|Picture
+كاميرا|Camera
+ملف|File
+تسجيل صوتي|Voice recording
+تسجيل|Record
+جارٍ التسجيل…|Recording…
+إيقاف وحفظ|Stop and save
+احذف المرفق|Remove the attachment
+أضف صورة من الكاميرا أو المعرض، أو ملفًا (PDF أو Word أو غيره) حتى 10 ميجابايت، أو سجّل صوتك. الصور تُصغَّر تلقائيًا لتُرفع بسرعة.|Add a picture from the camera or the gallery, a file (PDF, Word or anything else) up to 10 MB, or record your voice. Pictures are made smaller automatically so they upload quickly.
+جارٍ التجهيز…|Preparing…
+في الانتظار…|Waiting…
+جارٍ الرفع…|Uploading…
+لا مرفقات بهذا الاسم|No attachments with that name
+لا مرفقات بعد|No attachments yet
+افتح أي ملاحظة وأضف إليها صورة أو ملفًا أو تسجيلًا صوتيًّا، وستجد كل مرفقاتك مجموعة هنا.|Open any note and add a picture, a file or a voice recording to it. All your attachments are gathered here.
+استخراج النص|Extract text
+فتح|Open
+تنزيل|Download
+الملاحظة|Note
+السابق|Previous
+ملاحظة بصورة|New note with a picture
+اكتب سؤالك أو طلبك…|Type your question or request…
+ابحث في المرفقات…|Search attachments…
+ابحث في المرفقات|Search attachments
+أنت غير متصل بالإنترنت، فلا يمكن رفع المرفقات الآن.|You are offline, so attachments can't be uploaded now.
+أنت غير متصل بالإنترنت.|You are offline.
+تعذّر حفظ المرفق: قاعدة البيانات لا تسمح بذلك لهذا الحساب.|Couldn't save the attachment: the database doesn't allow it for this account.
+إلغاء الرفع|Cancel upload
+امتلأت المساحة المجانية أو انتهى حدّ اليوم. احذف مرفقات قديمة أو حاول غدًا.|The free storage is full, or today's limit is used up. Remove old attachments or try tomorrow.
+تعذّر الحذف، حاول مرة أخرى.|Couldn't remove it. Try again.
+تعذّر التراجع.|Couldn't undo.
+تعذّر فتح المرفق. تأكد من الإنترنت ثم حاول مرة أخرى.|Couldn't open the attachment. Check the internet and try again.
+هذا المتصفح لا يدعم مشاركة الملفات، استخدم «تنزيل».|This browser can't share files. Use “Download”.
+لاستخراج النص أضف أولًا مفتاح Gemini المجاني من «الإعدادات» ثم «المساعد الذكي».|To extract text, first add the free Gemini key in Settings, under “Smart assistant”.
+جارٍ قراءة النص من الصورة…|Reading the text in the picture…
+لم أجد نصًّا واضحًا في هذه الصورة.|I found no clear text in this picture.
+أُضيف النص إلى الملاحظة، واختُصر لأنه طويل.|The text was added to the note, shortened because it is long.
+أُضيف النص إلى الملاحظة.|The text was added to the note.
+وصلت إلى حدّ الاستخدام المجاني للمفتاح الآن، حاول بعد قليل.|The key's free limit is reached for now. Try again shortly.
+مفتاح Gemini غير صالح، راجعه من «الإعدادات».|The Gemini key is not valid. Check it in Settings.
+تعذّر استخراج النص، حاول مرة أخرى.|Couldn't extract the text. Try again.
+هذا المتصفح لا يدعم التسجيل الصوتي.|This browser doesn't support voice recording.
+لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح لهذا الموقع.|The microphone was not allowed. Allow it for this site in the browser's settings.
+تعذّر بدء التسجيل.|Couldn't start recording.
+وصل التسجيل إلى 30 دقيقة فحُفظ.|The recording reached 30 minutes, so it was saved.
 تغيير اللغة يعيد فتح الصفحة.|Changing the language reloads the page.`;
 const EN=new Map(),EN_PH=[];
 if(EN_MODE){
@@ -1983,8 +2036,21 @@ function trWords(k){
 const T_=x=>{const r=trCore(String(x).trim());if(r==null)throw 0;return r};
 // someone's own words: translated if the whole of it is known, otherwise kept as written
 const U_=x=>{const r=trCore(String(x).trim());return '\u0001'+(r==null?x:r)+'\u0002'};
+// a name that must stay exactly as it is (a file's name)
+const K_=x=>'\u0001'+x+'\u0002';
 const PRAY_EN={'الفجر':'Fajr','الشروق':'Sunrise','الظهر':'Dhuhr','العصر':'Asr','المغرب':'Maghrib','العشاء':'Isha','الجمعة':'Jumu\'ah'};
 const EN_P=[
+  [/^مراجعة Lecture حل Sheet$/,()=>'Review the lecture\nSolve the sheet'],
+  [/^جارٍ الرفع… (\d+)٪$/,m=>'Uploading… '+m[1]+'%'],
+  [/^جارٍ التحميل… (\d+)٪$/,m=>'Loading… '+m[1]+'%'],
+  [/^«(.+)» أكبر من 10 ميجابايت، فلم يُرفع\.$/,m=>'“'+K_(m[1])+'” is larger than 10 MB, so it was not uploaded.'],
+  [/^الملف «(.+)» فارغ، فلم يُرفع\.$/,m=>'The file “'+K_(m[1])+'” is empty, so it was not uploaded.'],
+  [/^تعذّر رفع «(.+)»\. تأكد من الإنترنت ثم حاول مرة أخرى\.$/,m=>'Couldn\'t upload “'+K_(m[1])+'”. Check the internet and try again.'],
+  [/^حُذف المرفق «(.+)»\.$/,m=>'Removed “'+K_(m[1])+'”.'],
+  [/^أقصى عدد للمرفقات في الملاحظة الواحدة (\d+)\.$/,m=>'A note can hold at most '+m[1]+' attachments.'],
+  [/^الصور \((\d+)\)$/,m=>'Pictures ('+m[1]+')'],
+  [/^الملفات \((\d+)\)$/,m=>'Files ('+m[1]+')'],
+  [/^حجم المرفقات كلها: (.+)$/,m=>'All attachments: '+m[1]],
   [/^بقيت 5 دقائق على نهاية وقت (.+)$/,m=>'5 minutes left for '+U_(m[1])],
   [/^انتهى وقت (.+)$/,m=>"Time's up for "+U_(m[1])],
   [/^حان وقت صلاة (.+)$/,m=>"It's time for "+(PRAY_EN[m[1]]||T_(m[1]))+' prayer'],
@@ -2123,10 +2189,11 @@ function trTree(root){
   if(!EN_MODE||!root)return;
   if(root.nodeType===3){trText(root);return}
   if(root.nodeType!==1)return;
-  if(root.matches&&root.matches(TR_SKIP))return;
+  if(root.matches&&root.matches(TR_SKIP)){if(root.tagName==='TEXTAREA')for(const a of TR_ATTR)if(root.hasAttribute(a))trAttr(root,a);return}
   for(const a of TR_ATTR)if(root.hasAttribute(a))trAttr(root,a);
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&n.matches(TR_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else for(const a of TR_ATTR)if(n.hasAttribute(a))trAttr(n,a)}
+  for(const t of root.querySelectorAll('textarea'))for(const a of TR_ATTR)if(t.hasAttribute(a))trAttr(t,a);   // what is typed in a text box is left alone, its hint is not
 }
 if(EN_MODE){
   const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trText(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName);else for(const n of m.addedNodes)trTree(n)}});
@@ -2329,7 +2396,7 @@ function route(){
 }
 
 // ---------- overlays ----------
-function lock(){document.body.style.overflow=(tmrOpen||view==='task'||['addS','optS','copyS','lookS','datesS','shutS','lateS','aiS','tmS','ibS','ntS','drw','fsc','foc'].some(id=>!$(id).hidden))?'hidden':''}
+function lock(){document.body.style.overflow=(tmrOpen||view==='task'||['addS','optS','copyS','lookS','datesS','shutS','lateS','aiS','tmS','ibS','ntS','ntV','drw','fsc','foc'].some(id=>!$(id).hidden))?'hidden':''}
 function showEl(el){clearTimeout(el._hT);el.classList.remove('out');el.hidden=false;lock()}
 function hideEl(el,after){if(el.hidden)return;el.classList.add('out');clearTimeout(el._hT);el._hT=setTimeout(()=>{el.hidden=true;el.classList.remove('out');lock();if(after)after()},190)}
 let ringOpen=false,spec=null,alT=0;
@@ -3931,7 +3998,7 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 document.addEventListener('click',unlock,true);
 document.addEventListener('keydown',unlock,true);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ringOpen)closeRing();else if(!$('duaW').hidden)hideEl($('duaW'));else if(!$('fsc').hidden)closeFs();else if(!$('foc').hidden)focEnd();else if(!$('addS').hidden)closeSheet('addS');else if(!$('copyS').hidden)closeSheet('copyS');else if(!$('lookS').hidden)closeSheet('lookS');else if(!$('datesS').hidden)closeSheet('datesS');else if(!$('shutS').hidden)closeSheet('shutS');else if(!$('lateS').hidden)closeSheet('lateS');else if(!$('aiS').hidden)closeSheet('aiS');else if(!$('ntS').hidden)closeSheet('ntS');else if(!$('tmS').hidden)closeSheet('tmS');else if(!$('ibS').hidden)closeSheet('ibS');else if(!$('optS').hidden)closeSheet('optS');else if(!$('drw').hidden){closeDrawer();$('menuBtn').focus()}else if(tmrOpen)closeTimer();else if(view!=='home')back()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(ringOpen)closeRing();else if(!$('ntV').hidden)ntvClose();else if(!$('duaW').hidden)hideEl($('duaW'));else if(!$('fsc').hidden)closeFs();else if(!$('foc').hidden)focEnd();else if(!$('addS').hidden)closeSheet('addS');else if(!$('copyS').hidden)closeSheet('copyS');else if(!$('lookS').hidden)closeSheet('lookS');else if(!$('datesS').hidden)closeSheet('datesS');else if(!$('shutS').hidden)closeSheet('shutS');else if(!$('lateS').hidden)closeSheet('lateS');else if(!$('aiS').hidden)closeSheet('aiS');else if(!$('ntS').hidden)closeSheet('ntS');else if(!$('tmS').hidden)closeSheet('tmS');else if(!$('ibS').hidden)closeSheet('ibS');else if(!$('optS').hidden)closeSheet('optS');else if(!$('drw').hidden){closeDrawer();$('menuBtn').focus()}else if(tmrOpen)closeTimer();else if(view!=='home')back()});
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-close]');if(c)return closeSheet(c.closest('.sheet').id);
   if(e.target.closest('[data-dclose]')||e.target.id==='drw')return closeDrawer();
@@ -4217,7 +4284,7 @@ function listen(){
   db.doc('settings/nash').onSnapshot(s=>{const d=s.exists?s.data():null;nashMine=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x&&(x.k==='v'||x.k==='l')&&/^[A-Za-z0-9_-]{10,64}$/.test(x.id||'')).map(x=>({k:x.k,id:x.id,t:String(x.t||'').slice(0,120)}));audUI()},()=>{});
   const T0=today(),rr=()=>{if(ready)render()};
   db.doc('settings/features').onSnapshot(s=>{ft=Object.assign({},FT0,s.exists?s.data():{});rr()},()=>{});
-  db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();if(!$('ntS').hidden)ntFill()},()=>{});
+  db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));ntfSeen(s);rr();if(!$('ntS').hidden)ntFill()},()=>{});
   db.collection('inbox').onSnapshot(s=>{inbox=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();if(!$('ibS').hidden)ibFill()},()=>{});
   db.doc('settings/ai').onSnapshot(s=>{aiCfg=s.exists?s.data()||{}:{};rr();if(!$('aiS').hidden)aiRender()},()=>{});
   db.doc('settings/subjects').onSnapshot(s=>{subjCfg=s.exists?s.data()||{}:{};rr()},()=>{});
@@ -4552,11 +4619,11 @@ function agoT(ms){
   const h=Math.round(m/60);if(h<24)return 'قبل '+(h===1?'ساعة':h===2?'ساعتين':h<11?h+' ساعات':h+' ساعة');
   const d=new Date(ms),k=cairo(ms).date;return k===addDays(today(),-1)?'أمس':wday(k)+' '+dmon(k);
 }
-const ntEmpty=n=>!String(n.title||'').trim()&&!String(n.text||'').trim()&&!(n.items||[]).some(x=>String(x.t||'').trim());
-function ntOf(k){return notes.filter(n=>k==='*'||(n.sj||'')===k)}
+const ntEmpty=n=>!String(n.title||'').trim()&&!String(n.text||'').trim()&&!(n.items||[]).some(x=>String(x.t||'').trim())&&!ntfList(n).length;
+function ntOf(k){return notes.filter(n=>k==='*'||(k==='@'?ntfList(n).length>0:(n.sj||'')===k))}
 function ntShown(){
   const q=nrm(ntQ).trim();
-  return ntOf(ntSj).filter(n=>!q||nrm([n.title,n.text,...(n.items||[]).map(x=>x.t),(SJ().find(s=>s[0]===n.sj)||[])[1]].join(' ')).includes(q))
+  return ntOf(ntSj).filter(n=>!q||nrm([n.title,n.text,...(n.items||[]).map(x=>x.t),...ntfList(n).map(f=>f.name),(SJ().find(s=>s[0]===n.sj)||[])[1]].join(' ')).includes(q))
     .sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.up||0)-(a.up||0));
 }
 function ntCard(n){
@@ -4566,42 +4633,67 @@ function ntCard(n){
     +(s?'<span class="ntsj" style="--sc:'+s[3]+'" dir="auto">'+esc(s[1])+'</span>':'')
     +(n.title?'<b class="ntt" dir="auto">'+esc(n.title)+'</b>':'')
     +(n.text?'<p class="ntx" dir="auto">'+linkify(esc(String(n.text).slice(0,600)))+'</p>':'')
+    +ntfCard(n)
     +(it.length?'<ul class="ntl">'+it.slice(0,6).map(x=>'<li class="'+(x.d?'on':'')+'"><button type="button" class="ntck" data-ntck="'+esc(n.id+'|'+x.id)+'" aria-pressed="'+!!x.d+'" aria-label="'+esc(x.t)+'"><svg class="ic"><use href="#i-check"/></svg></button><span dir="auto">'+esc(x.t)+'</span></li>').join('')+(it.length>6?'<li class="more">+'+(it.length-6)+'</li>':'')+'</ul><small class="ntp">'+dn+' من '+it.length+'</small>':'')
     +'<small class="ntm">'+esc(agoT(n.up||n.at))+'</small></article>';
 }
 function ntGridHTML(){
+  if(ntSj==='@')return ntGalHTML();
   const L=ntShown(),P=L.filter(n=>n.pin),O=L.filter(n=>!n.pin);
   if(!L.length)return '<div class="ibe"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg><b>'+(ntQ?'لا توجد ملاحظات بهذه الكلمة':'لا ملاحظات هنا بعد')+'</b><p>'+(ntQ?'جرّب كلمة أخرى.':'اكتب أي شيء تريد تذكّره عن المادة: ملخص محاضرة، قوانين، أسئلة للدكتور، مواعيد التسليم، أو قائمة لما ستراجعه. ويمكنك تثبيت المهم وتلوينه.')+'</p></div>';
   return (P.length?'<h3 class="nth">مثبّتة</h3><div class="ntg">'+P.map(ntCard).join('')+'</div>':'')+(O.length?(P.length?'<h3 class="nth">الأخرى</h3>':'')+'<div class="ntg">'+O.map(ntCard).join('')+'</div>':'');
 }
 function notesHTML(){
-  const S=SJ(),ch=(k,lb,col,n)=>'<button type="button" class="ntc'+(ntSj===k?' on':'')+'" data-ntsjf="'+esc(k)+'"'+(col?' style="--sc:'+col+'"':'')+'>'+(col?'<i></i>':'')+'<span dir="auto">'+esc(lb)+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';
-  let h='<div class="ntbar"><label class="ntsr"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ntQ" type="search" value="'+esc(ntQ)+'" placeholder="ابحث في الملاحظات…" aria-label="ابحث في الملاحظات" autocomplete="off"></label>'
-    +'<div class="ntcs" role="group" aria-label="المادة">'+ch('*','الكل','',notes.length)+S.map(([k,n,,col])=>ch(k,n,col,ntOf(k).length)).join('')+ch('','عامة','#8b9098',ntOf('').length)+'</div>';
-  if(!ro&&db)h+='<form class="ntadd" id="ntF" autocomplete="off"><input id="ntIn" maxlength="300" placeholder="'+esc(ntSj!=='*'&&ntSj?'ملاحظة جديدة في '+((S.find(x=>x[0]===ntSj)||[])[1]||'المادة')+'…':'اكتب ملاحظة جديدة…')+'" aria-label="ملاحظة جديدة" enterkeyhint="done"><button type="submit" class="pri" aria-label="أضف"><svg class="ic"><use href="#i-plus"/></svg></button><button type="button" class="ghost" data-ntnew="list" aria-label="قائمة جديدة" title="قائمة"><svg class="ic"><use href="#i-check"/></svg></button></form>';
+  const S=SJ(),nf=notes.reduce((a,n)=>a+ntfList(n).length,0),ch=(k,lb,col,n)=>'<button type="button" class="ntc'+(ntSj===k?' on':'')+'" data-ntsjf="'+esc(k)+'"'+(col?' style="--sc:'+col+'"':'')+'>'+(col?'<i></i>':'')+'<span dir="auto">'+esc(lb)+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';
+  let h='<div class="ntbar"><label class="ntsr"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="ntQ" type="search" value="'+esc(ntQ)+'" placeholder="'+(ntSj==='@'?'ابحث في المرفقات…':'ابحث في الملاحظات…')+'" aria-label="'+(ntSj==='@'?'ابحث في المرفقات':'ابحث في الملاحظات')+'" autocomplete="off"></label>'
+    +'<div class="ntcs" role="group" aria-label="المادة">'+ch('*','الكل','',notes.length)+'<button type="button" class="ntc ntca'+(ntSj==='@'?' on':'')+'" data-ntsjf="@"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg><span>المرفقات</span>'+(nf?'<em>'+nf+'</em>':'')+'</button>'+S.map(([k,n,,col])=>ch(k,n,col,ntOf(k).length)).join('')+ch('','عامة','#8b9098',ntOf('').length)+'</div>';
+  if(!ro&&db&&ntSj!=='@')h+='<form class="ntadd" id="ntF" autocomplete="off"><input id="ntIn" maxlength="300" placeholder="'+esc(ntSj!=='*'&&ntSj?'ملاحظة جديدة في '+((S.find(x=>x[0]===ntSj)||[])[1]||'المادة')+'…':'اكتب ملاحظة جديدة…')+'" aria-label="ملاحظة جديدة" enterkeyhint="done"><button type="submit" class="pri" aria-label="أضف"><svg class="ic"><use href="#i-plus"/></svg></button><button type="button" class="ghost" data-ntnew="list" aria-label="قائمة جديدة" title="قائمة"><svg class="ic"><use href="#i-check"/></svg></button><button type="button" class="ghost" data-ntq="img" aria-label="ملاحظة بصورة" title="صورة"><svg class="ic"><use href="#i-img"/></svg></button></form>';
   return h+'</div><div id="ntGrid">'+ntGridHTML()+'</div>';
 }
 async function ntAdd(o,open){
   if(!db||ro)return '';
-  const id=db.collection('notes').doc().id,n=Object.assign({sj:ntSj==='*'?'':ntSj,title:'',text:'',items:[],pin:false,color:'',at:Date.now(),up:Date.now()},o);
-  if(!(await put('notes/'+id,r=>r.set(n))))return '';
-  if(open)ntOpen(id);return id;
+  const id=db.collection('notes').doc().id,n=Object.assign({sj:ntSj==='*'||ntSj==='@'?'':ntSj,title:'',text:'',items:[],pin:false,color:'',at:Date.now(),up:Date.now()},o),here=()=>notes.some(x=>x.id===id);
+  let w;try{w=db.doc('notes/'+id).set(n).then(()=>true,e=>{oops(e);return false})}catch(e){oops(e);return ''}
+  // the note shows here at once, before the server answers; only if it does not is the answer waited for
+  for(let i=0;i<40&&!here();i++)await wait(25);
+  if(!here()&&!(await w))return '';
+  for(let i=0;i<20&&!here();i++)await wait(25);
+  if(open&&here())ntOpen(id);
+  return id;
 }
-function ntOpen(id){ntId=id;ntPend=null;ntFill(true);openSheet('ntS')}
+function ntOpen(id){ntFlush();ntId=id;ntPend=null;ntFill(true);openSheet('ntS')}
+// --- writing a note
+// Each change is handed to the database at once, in the order the keys and taps came. The database keeps that order and
+// shows the change here before the server answers, so a slow connection (or a file being uploaded) never makes a later
+// change wait or be dropped. ntOv is what has been sent and not answered yet, so the sheet is always drawn from the latest words.
+const ntOv={};
+function ntWrite(id,p){
+  if(!db||ro||!id)return Promise.resolve(false);
+  const o=ntOv[id]||(ntOv[id]={p:{},c:0});Object.assign(o.p,p);o.c++;
+  const end=ok=>{if(--o.c<=0&&ntOv[id]===o)delete ntOv[id];return ok};
+  try{return db.doc('notes/'+id).update(p).then(()=>end(true),e=>{if(!e||e.code!=='not-found')oops(e);return end(false)})}
+  catch(e){oops(e);return Promise.resolve(end(false))}
+}
+// the note as it reads now: what the database has, plus what was sent a moment ago, plus what is being typed
+const ntView=id=>{const n=notes.find(x=>x.id===id);return n?Object.assign({},n,ntOv[id]&&ntOv[id].p,id===ntId?ntPend:null):null};
+// a change made by a tap (tick, add or remove an item), worked out from the note as it reads at that moment
+const ntEdit=(id,make)=>{const n=ntView(id);return n?ntWrite(id,Object.assign(make(n),{up:Date.now()})):Promise.resolve(false)};
 function ntSave(up,now){
   const id=ntId;if(!id)return;ntPend=Object.assign(ntPend||{},up,{up:Date.now()});clearTimeout(ntT);
-  const go=()=>{const p=ntPend;ntPend=null;if(p)put('notes/'+id,r=>r.update(p))};
+  const go=()=>{const p=ntPend;ntPend=null;if(p)ntWrite(id,p)};
   if(now)go();else ntT=setTimeout(go,500);
 }
-function ntFlush(){clearTimeout(ntT);if(ntPend&&ntId){const p=ntPend,id=ntId;ntPend=null;put('notes/'+id,r=>r.update(p))}}
+function ntFlush(){clearTimeout(ntT);if(ntPend&&ntId){const p=ntPend,id=ntId;ntPend=null;ntWrite(id,p)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ntFlush()});   // leaving the app: send what was just typed
 function ntFill(force){
-  const n=notes.find(x=>x.id===ntId);if(!n){if(!$('ntS').hidden)closeSheet('ntS');return}
-  const a=document.activeElement;if(!force&&a&&$('ntB').contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;
+  const n=ntView(ntId);if(!n){if(!$('ntS').hidden)closeSheet('ntS');return}
+  const a=document.activeElement;if(!force&&a&&$('ntB').contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')){ntfUI();return}
   const S=SJ(),R=ro||!db,it=n.items||[];
   $('ntH').textContent=n.title||'ملاحظة';
   let h='<div class="tmrow"><span>المادة</span><div>'+[['','عامة']].concat(S.map(x=>[x[0],x[1]])).map(([k,lb])=>'<button type="button" class="tmc'+((n.sj||'')===k?' on':'')+'" data-ntsj="'+esc(k)+'"'+(R?' disabled':'')+'><bdi>'+esc(lb)+'</bdi></button>').join('')+'</div></div>';
   h+='<input id="ntT" class="ntti" maxlength="90" dir="auto" placeholder="العنوان (اختياري)" value="'+esc(n.title||'')+'"'+(R?' readonly':'')+'>';
   h+='<textarea id="ntX" class="ntxa" rows="5" dir="auto" placeholder="اكتب ملاحظتك… (الروابط تُفتح بالضغط عليها في البطاقة)"'+(R?' readonly':'')+'>'+esc(n.text||'')+'</textarea>';
+  h+='<div class="ntfs" id="ntFs"></div>';   // filled by ntfUI(), so adding a picture never re-draws what is being typed
   h+='<div class="ntil"><h3><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>قائمة'+(it.length?' <small>'+it.filter(x=>x.d).length+' من '+it.length+'</small>':'')+'</h3><ul>'+it.map(x=>'<li class="'+(x.d?'on':'')+'"><button type="button" class="ntck" data-ntic="'+esc(x.id)+'" aria-pressed="'+!!x.d+'" aria-label="تم"'+(R?' disabled':'')+'><svg class="ic"><use href="#i-check"/></svg></button><input data-nti="'+esc(x.id)+'" value="'+esc(x.t||'')+'" maxlength="200" dir="auto" aria-label="بند"'+(R?' readonly':'')+'>'+(R?'':'<button type="button" class="x" data-ntid="'+esc(x.id)+'" aria-label="احذف البند"><svg class="ic"><use href="#i-x"/></svg></button>')+'</li>').join('')+'</ul>'
     +(R?'':'<form class="ntadd sm" id="ntIF" autocomplete="off"><input id="ntIi" maxlength="200" placeholder="أضف بندًا…" aria-label="بند جديد" enterkeyhint="done"><button type="submit" class="ghost" aria-label="أضف البند"><svg class="ic"><use href="#i-plus"/></svg></button></form>')+'</div>';
   if(!R){
@@ -4612,14 +4704,26 @@ function ntFill(force){
       +'<button type="button" class="tmq dang" data-ntact="del"><span><svg class="ic"><use href="#i-trash"/></svg></span>حذف</button></div>';
   }
   h+='<p class="hint">'+esc((n.up?'آخر تعديل '+agoT(n.up):'')+(R?'':' · يُحفظ ما تكتبه تلقائيًا'))+'</p>';
-  setH($('ntB'),h);
+  const P=$('ntB').parentNode,top=P.scrollTop;
+  setH($('ntB'),h);ntfUI();
   const x=$('ntX');if(x){x.style.height='auto';x.style.height=Math.min(420,Math.max(110,x.scrollHeight+2))+'px'}
+  if(P.scrollTop!==top)P.scrollTop=top;   // re-drawing (after a tick, a colour, a picture) never moves the page under the finger
 }
-async function ntDel(n){
-  const saved=Object.assign({},n);delete saved.id;
-  if(await put('notes/'+n.id,r=>r.delete()))snack('حُذفت الملاحظة'+(n.title?' «'+n.title+'»':'')+'.','تراجع',()=>put('notes/'+n.id,r=>r.set(saved)));
+function ntDel(n){
+  if(!db||ro)return;
+  const v=ntView(n.id)||n,saved=Object.assign({},v),F=ntfList(v);delete saved.id;   // with the words typed a moment ago, so «تراجع» brings them back too
+  for(const f of F)ntfMark(f);   // its files are erased a little later, unless «تراجع» brings the note back
+  try{db.doc('notes/'+n.id).delete().catch(oops)}catch(e){oops(e);return}
+  if(F.length)ntfSweepSoon();
+  snack('حُذفت الملاحظة'+(v.title?' «'+v.title+'»':'')+'.','تراجع',()=>{try{db.doc('notes/'+n.id).set(saved).catch(oops)}catch(e){oops(e)}});
 }
-function ntClosed(){ntFlush();const n=notes.find(x=>x.id===ntId);if(n&&ntEmpty(n)&&db&&!ro)put('notes/'+n.id,r=>r.delete());ntId=''}
+function ntClosed(){
+  const id=ntId;ntFlush();
+  if(ntRec&&ntRec.note===id)ntRecStop(true);
+  ntId='';
+  const n=ntView(id);
+  if(n&&ntEmpty(n)&&!ntBusy(id)&&db&&!ro){try{db.doc('notes/'+id).delete().catch(()=>{})}catch(e){}}   // a new note left empty is not kept
+}
 function ntGridUpd(){const g=$('ntGrid');if(g)setH(g,ntGridHTML())}
 function showNotes(k){sjMode='notes';keep.put('mh-sjmode','notes');if(k!==undefined)ntSj=k;ntQ='';if(view!=='subjects')navGo('subjects');else{progForce=true;subjPage()}window.scrollTo(0,0)}
 function ntShare(n){
@@ -4635,7 +4739,7 @@ document.addEventListener('click',async e=>{
   if(!t.closest('#sjB'))return;
   const f=t.closest('[data-ntsjf]');if(f){ntSj=f.dataset.ntsjf;progForce=true;subjPage();return}
   const nw=t.closest('[data-ntnew]');if(nw){const i=$('ntIn'),v=i?String(i.value||'').trim():'';if(i)i.value='';ntAdd(v?{title:v.slice(0,90),items:[{id:rid(),t:'',d:false}]}:{items:[{id:rid(),t:'',d:false}]},true);return}
-  const ck=t.closest('[data-ntck]');if(ck){e.stopPropagation();if(ro||!db)return;const [id,iid]=ck.dataset.ntck.split('|'),n=notes.find(x=>x.id===id);if(!n)return;buzz();put('notes/'+id,r=>r.update({items:(n.items||[]).map(x=>x.id===iid?Object.assign({},x,{d:!x.d}):x),up:Date.now()}));return}
+  const ck=t.closest('[data-ntck]');if(ck){e.stopPropagation();if(ro||!db)return;const [id,iid]=ck.dataset.ntck.split('|');buzz();ntEdit(id,m=>({items:(m.items||[]).map(x=>x.id===iid?Object.assign({},x,{d:!x.d}):x)}));return}
   if(t.closest('a'))return;
   const c=t.closest('[data-nt]');if(c)ntOpen(c.dataset.nt);
 });
@@ -4646,27 +4750,505 @@ document.addEventListener('input',e=>{
   if(!t.closest||!t.closest('#ntB'))return;
   if(t.id==='ntT'){ntSave({title:String(t.value).slice(0,90)});$('ntH').textContent=t.value||'ملاحظة';return}
   if(t.id==='ntX'){ntSave({text:String(t.value).slice(0,8000)});t.style.height='auto';t.style.height=Math.min(420,Math.max(110,t.scrollHeight+2))+'px';return}
-  if(t.dataset.nti){const n=notes.find(x=>x.id===ntId);if(!n)return;const base=(ntPend&&ntPend.items)||n.items||[];ntSave({items:base.map(x=>x.id===t.dataset.nti?Object.assign({},x,{t:String(t.value).slice(0,200)}):x)})}
+  if(t.dataset.nti){const n=ntView(ntId);if(!n)return;ntSave({items:(n.items||[]).map(x=>x.id===t.dataset.nti?Object.assign({},x,{t:String(t.value).slice(0,200)}):x)})}
 });
 document.addEventListener('submit',async e=>{
   const f=e.target;
   if(f.id==='ntF'){e.preventDefault();const i=$('ntIn'),v=String(i.value||'').trim();if(!v){ntAdd({},true);return}i.value='';const id=await ntAdd({text:v.slice(0,8000)});if(id){buzz();toast('حُفظت الملاحظة.')}return}
-  if(f.id==='ntIF'){e.preventDefault();const i=$('ntIi'),v=String(i.value||'').trim();if(!v)return;const n=notes.find(x=>x.id===ntId);if(!n)return;ntFlush();i.value='';await put('notes/'+n.id,r=>r.update({items:(n.items||[]).filter(x=>String(x.t||'').trim()).concat([{id:rid(),t:v.slice(0,200),d:false}]),up:Date.now()}));setTimeout(()=>{ntFill(true);const j=$('ntIi');if(j)j.focus()},120)}
+  if(f.id==='ntIF'){e.preventDefault();const i=$('ntIi'),v=String(i.value||'').trim();if(!v||!ntView(ntId))return;ntFlush();i.value='';ntEdit(ntId,m=>({items:(m.items||[]).filter(x=>String(x.t||'').trim()).concat([{id:rid(),t:v.slice(0,200),d:false}])}));ntFill(true);const j=$('ntIi');if(j)j.focus()}
 });
 $('ntB').addEventListener('click',async e=>{
   const b=e.target.closest('[data-ntsj],[data-ntic],[data-ntid],[data-ntcol],[data-ntact]');if(!b||b.disabled||ro||!db)return;
-  const n=notes.find(x=>x.id===ntId);if(!n)return;const d=b.dataset;
-  if('ntsj' in d){ntSave({sj:d.ntsj},true);setTimeout(()=>ntFill(true),200);return}
-  if(d.ntic){ntFlush();buzz();await put('notes/'+n.id,r=>r.update({items:(n.items||[]).map(x=>x.id===d.ntic?Object.assign({},x,{d:!x.d}):x),up:Date.now()}));setTimeout(()=>ntFill(true),150);return}
-  if(d.ntid){ntFlush();await put('notes/'+n.id,r=>r.update({items:(n.items||[]).filter(x=>x.id!==d.ntid),up:Date.now()}));setTimeout(()=>ntFill(true),150);return}
-  if('ntcol' in d){ntSave({color:d.ntcol},true);setTimeout(()=>ntFill(true),200);return}
+  const n=ntView(ntId);if(!n)return;const d=b.dataset;   // the note as it reads now, with what was typed a moment ago
+  if('ntsj' in d){ntSave({sj:d.ntsj},true);ntFill(true);return}
+  if(d.ntic){ntFlush();buzz();ntEdit(n.id,m=>({items:(m.items||[]).map(x=>x.id===d.ntic?Object.assign({},x,{d:!x.d}):x)}));ntFill(true);return}
+  if(d.ntid){ntFlush();ntEdit(n.id,m=>({items:(m.items||[]).filter(x=>x.id!==d.ntid)}));ntFill(true);return}
+  if('ntcol' in d){ntSave({color:d.ntcol},true);ntFill(true);return}
   const a=d.ntact;
-  if(a==='pin'){ntSave({pin:!n.pin},true);setTimeout(()=>ntFill(true),200);return}
-  if(a==='share'){ntFlush();ntShare(Object.assign({},n,ntPend||{}));return}
+  if(a==='pin'){ntSave({pin:!n.pin},true);ntFill(true);return}
+  if(a==='share'){ntFlush();ntShare(n);return}
   if(a==='task'){ntFlush();const s=SJ().find(x=>x[0]===n.sj),title=(n.title||String(n.text||'').split('\n')[0]||'ملاحظة').slice(0,80);
     const it={title,pri:'',kind:'study',bg:KIND_BG.study,remind:true,items:(n.items||[]).filter(x=>!x.d&&String(x.t||'').trim()).slice(0,20).map((x,i)=>({id:i,text:x.t})),links:[],len:60,at:Date.now(),done:false};if(s)it.subject=s[1];
     if(await put('inbox/'+db.collection('inbox').doc().id,r=>r.set(it)))toast('أُضيفت «'+title+'» إلى المؤجلة، فحدّد لها يومًا متى شئت.');return}
-  if(a==='del'){ntFlush();closeSheet('ntS');ntId='';ntDel(n);return}
+  if(a==='del'){ntFlush();if(ntRec&&ntRec.note===n.id)ntRecStop(false);closeSheet('ntS');ntId='';ntDel(n);return}
+});
+
+// ---------- notes: pictures, files and voice recordings ----------
+// Ideas from Google Keep, Apple Notes, OneNote and Notion: pictures on the card, the camera, voice notes,
+// the words of a picture typed out, dropping or pasting a file, and one place that shows every attachment.
+// The note itself keeps only a short list (name, size, a tiny preview). The file is cut into parts kept
+// beside the notes as noteFiles/<file>_<part>, because one database document holds less than 1 MiB.
+// noteTrash/<file> marks a file to erase: one that was removed, or one whose upload was cut short.
+const NTF_MAX=10*1024*1024,NTF_PART=720000,NTF_LIM=30,NTF_SIDE=1800,NTF_TH=200,NTF_CACHE='tm-files',NTF_REC=30*60e3;
+const NTF_GONE=180e3;   // a removed file's bytes are erased this long after: well past «تراجع», even when the connection is slow
+const NTF_OPEN=/^(application\/pdf|text\/plain|audio\/|video\/)/;   // what is safe to show in a tab of its own
+const NTF_TOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+const ntUp=new Map(),ntfMem=new Map(),ntfJobs=new Map();           // uploads going on · files fetched this session · fetches going on
+let ntUpQ=Promise.resolve(),ntv=null,ntvBack=null,ntvT=null,ntRec=null,ntPickFor='',ntGot=false,ntSwT=0;
+const fsz=b=>{b=Number(b)||0;const kb=b/1024;return kb<1000?Math.max(1,Math.round(kb))+(EN_MODE?' KB':' كيلو'):(kb/1024).toFixed(kb<10240?1:0).replace(/\.0$/,'')+(EN_MODE?' MB':' ميجا')};
+const ntfExt=n=>{const m=/\.([A-Za-z0-9]{1,5})$/.exec(String(n||''));return m?m[1].toLowerCase():''};
+const ntfTh=f=>f&&typeof f.th==='string'&&f.th.length<40000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f.th)?f.th:'';
+const ntfList=n=>n&&Array.isArray(n.files)?n.files.filter(f=>f&&typeof f.id==='string'&&/^[a-z0-9]{6,40}$/.test(f.id)).sort((a,b)=>(a.at||0)-(b.at||0)):[];
+const ntfPic=f=>f.k==='i'&&!!ntfTh(f);
+const ntBusy=id=>!!(ntRec&&ntRec.note===id)||[...ntUp.values()].some(u=>u.note===id);
+const ntfFV=()=>firebase.firestore.FieldValue;
+const ntfId=()=>{let s='';while(s.length<16)s+=Math.random().toString(36).slice(2);return s.slice(0,16)};
+function ntfCls(f){
+  const t=String(f.type||''),x=ntfExt(f.name);
+  if(/^audio\//.test(t))return 'aud';if(/^video\//.test(t))return 'vid';
+  if(x==='pdf'||t==='application/pdf')return 'pdf';
+  if(/^(docx?|rtf|odt|txt)$/.test(x))return 'doc';if(/^(xlsx?|csv|ods)$/.test(x))return 'xls';if(/^(pptx?|odp)$/.test(x))return 'ppt';
+  if(/^(zip|rar|7z|gz)$/.test(x))return 'zip';
+  return 'oth';
+}
+const ntfBadge=f=>{const c=ntfCls(f);return '<span class="ntfb t-'+c+'" aria-hidden="true">'+(c==='aud'?'<svg class="ic"><use href="#i-mic"/></svg>':c==='vid'?'<svg class="ic"><use href="#i-play"/></svg>':esc((ntfExt(f.name)||'file').slice(0,4).toUpperCase()))+'</span>'};
+const ntfSt=u=>u.st==='up'?(u.one?'جارٍ الرفع…':'جارٍ الرفع… '+(u.pct||0)+'٪'):u.st==='wait'?'في الانتظار…':'جارٍ التجهيز…';
+
+// --- what the note sheet and the cards show
+function ntfHTML(n,R){
+  const F=ntfList(n),U=[...ntUp.values()].filter(u=>u.note===n.id&&!u.cancel&&!F.some(f=>f.id===u.id));
+  if(R&&!F.length)return '';
+  const im=F.filter(ntfPic),ot=F.filter(f=>!ntfPic(f)),ui=U.filter(u=>u.th||u.pic),uo=U.filter(u=>!u.th&&!u.pic);
+  const del=f=>R?'':'<button type="button" class="ntfd" data-ntfx="'+esc(f.id)+'" aria-label="احذف المرفق"><svg class="ic"><use href="#i-x"/></svg></button>';
+  const pr=u=>'<span class="ntpr'+(u.st==='up'&&u.one?' go':'')+'"><i style="width:'+(u.pct||0)+'%"></i></span>';
+  const cx=u=>'<button type="button" class="ntfd" data-ntupx="'+esc(u.id)+'" aria-label="إلغاء الرفع"><svg class="ic"><use href="#i-x"/></svg></button>';
+  let h='<h3><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>المرفقات'+(F.length?' <small>'+F.length+'</small>':'')+'</h3>';
+  if(im.length||ui.length)h+='<div class="ntfg">'+im.map(f=>'<div class="ntft"><button type="button" class="ntfi" data-ntf="'+esc(f.id)+'" aria-label="صورة"><img src="'+ntfTh(f)+'" alt="" loading="lazy"></button>'+del(f)+'</div>').join('')
+    +ui.map(u=>'<div class="ntft up" data-ntup="'+esc(u.id)+'"><span class="ntfi">'+(u.th?'<img src="'+u.th+'" alt="">':'')+'</span>'+pr(u)+cx(u)+'</div>').join('')+'</div>';
+  if(ot.length||uo.length)h+='<ul class="ntfl">'+ot.map(f=>'<li><button type="button" class="ntfr" data-ntf="'+esc(f.id)+'">'+ntfBadge(f)+'<span class="ntfn"><b dir="auto" data-notr>'+esc(f.name)+'</b><small>'+esc(fsz(f.size))+'</small></span></button>'+del(f)+'</li>').join('')
+    +uo.map(u=>'<li class="up" data-ntup="'+esc(u.id)+'"><span class="ntfr">'+ntfBadge(u)+'<span class="ntfn"><b dir="auto" data-notr>'+esc(u.name)+'</b><small class="ntps">'+esc(ntfSt(u))+'</small>'+pr(u)+'</span></span>'+cx(u)+'</li>').join('')+'</ul>';
+  if(!R){
+    const ab=(attr,ic,lb)=>'<button type="button" class="ghost" '+attr+'><svg class="ic" aria-hidden="true"><use href="#'+ic+'"/></svg><span>'+lb+'</span></button>';
+    if(ntRec&&ntRec.note===n.id)h+='<div class="ntrc" role="status"><i aria-hidden="true"></i><b id="ntRt" dir="ltr">'+ntRecT()+'</b><span>جارٍ التسجيل…</span><button type="button" class="ghost" data-ntrec="cancel">إلغاء</button><button type="button" class="pri" data-ntrec="save">إيقاف وحفظ</button></div>';
+    else h+='<div class="ntfa">'+(NTF_TOUCH?ab('data-ntpick="cam"','i-cam','كاميرا'):'')+ab('data-ntpick="img"','i-img','صورة')+ab('data-ntpick="file"','i-clip','ملف')+ab('data-ntrec="start"','i-mic','تسجيل')+'</div>';
+    if(!F.length&&!U.length)h+='<p class="hint">أضف صورة من الكاميرا أو المعرض، أو ملفًا (PDF أو Word أو غيره) حتى 10 ميجابايت، أو سجّل صوتك. الصور تُصغَّر تلقائيًا لتُرفع بسرعة.</p>';
+  }
+  return h;
+}
+// on a card: the first pictures, and the name of the first file
+function ntfCard(n){
+  const F=ntfList(n);if(!F.length)return '';
+  const im=F.filter(ntfPic),ot=F.filter(f=>!ntfPic(f));
+  return (im.length?'<span class="ntim'+(im.length===1?' one':'')+'">'+im.slice(0,3).map((f,i)=>i===2&&im.length>3?'<span class="mo"><img src="'+ntfTh(f)+'" alt="" loading="lazy"><em dir="ltr">+'+(im.length-3)+'</em></span>':'<img src="'+ntfTh(f)+'" alt="" loading="lazy">').join('')+'</span>':'')
+    +(ot.length?'<span class="ntfc"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg><bdi data-notr>'+esc(ot[0].name)+'</bdi>'+(ot.length>1?'<em dir="ltr">+'+(ot.length-1)+'</em>':'')+'</span>':'');
+}
+// only the attachments part of the open note: typing in the note is never disturbed
+function ntfUI(){const el=$('ntFs'),n=notes.find(x=>x.id===ntId);if(el&&n)setH(el,ntfHTML(n,ro||!db))}
+function ntfProg(u){
+  for(const el of document.querySelectorAll('[data-ntup="'+u.id+'"]')){
+    const p=el.querySelector('.ntpr'),s=el.querySelector('.ntps');
+    if(p){p.classList.toggle('go',u.st==='up'&&!!u.one);p.firstElementChild.style.width=(u.pct||0)+'%'}
+    if(s)s.textContent=ntfSt(u);
+  }
+}
+
+// --- every attachment of every note, in one place
+function ntFilesAll(){
+  const q=nrm(ntQ).trim(),L=[];
+  for(const n of notes)for(const f of ntfList(n)){const nt=n.title||String(n.text||'').split('\n')[0].slice(0,40);if(!q||nrm(f.name+' '+nt).includes(q))L.push({nid:n.id,f,nt})}
+  L.sort((a,b)=>(b.f.at||0)-(a.f.at||0));
+  return L.filter(x=>ntfPic(x.f)).concat(L.filter(x=>!ntfPic(x.f)));
+}
+function ntGalHTML(){
+  const L=ntFilesAll();
+  if(!L.length)return '<div class="ibe"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg><b>'+(ntQ?'لا مرفقات بهذا الاسم':'لا مرفقات بعد')+'</b><p>'+(ntQ?'جرّب كلمة أخرى.':'افتح أي ملاحظة وأضف إليها صورة أو ملفًا أو تسجيلًا صوتيًّا، وستجد كل مرفقاتك مجموعة هنا.')+'</p></div>';
+  const im=L.filter(x=>ntfPic(x.f)),ot=L.filter(x=>!ntfPic(x.f)),key=x=>esc(x.nid+'|'+x.f.id);
+  return (im.length?'<h3 class="nth">الصور ('+im.length+')</h3><div class="ntfg all">'+im.map(x=>'<div class="ntft"><button type="button" class="ntfi" data-ntg="'+key(x)+'" aria-label="صورة"><img src="'+ntfTh(x.f)+'" alt="" loading="lazy"></button></div>').join('')+'</div>':'')
+    +(ot.length?'<h3 class="nth">الملفات ('+ot.length+')</h3><ul class="ntfl all">'+ot.map(x=>'<li><button type="button" class="ntfr" data-ntg="'+key(x)+'">'+ntfBadge(x.f)+'<span class="ntfn"><b dir="auto" data-notr>'+esc(x.f.name)+'</b><small>'+esc(fsz(x.f.size))+(x.nt?' · <bdi data-notr>'+esc(x.nt)+'</bdi>':'')+'</small></span></button></li>').join('')+'</ul>':'')
+    +(ntQ?'':'<p class="hint ntsz">حجم المرفقات كلها: '+esc(fsz(L.reduce((a,x)=>a+(Number(x.f.size)||0),0)))+'</p>');
+}
+
+// --- pictures are made smaller before they are sent
+function ntfLoadImg(file){
+  return new Promise(res=>{
+    let u='';try{u=URL.createObjectURL(file)}catch(e){res(null);return}
+    const im=new Image(),end=v=>{clearTimeout(t);if(!v)URL.revokeObjectURL(u);res(v)},t=setTimeout(()=>end(null),20000);
+    im.onload=()=>end(im.naturalWidth&&im.naturalHeight?{im,done:()=>URL.revokeObjectURL(u)}:null);
+    im.onerror=()=>end(null);
+    im.src=u;
+  });
+}
+function ntfCanvas(im,side){
+  const w0=im.naturalWidth,h0=im.naturalHeight,s=Math.min(1,side/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*s)),h=Math.max(1,Math.round(h0*s));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);
+  return c;
+}
+function ntfDraw(im,side,q){
+  const c=ntfCanvas(im,side);
+  return new Promise(res=>{try{c.toBlob(b=>res({blob:b,w:c.width,h:c.height}),'image/jpeg',q)}catch(e){res({blob:null,w:c.width,h:c.height})}});
+}
+// the tiny preview kept inside the note (every note is read when the site opens, so it has to be light):
+// WebP where the browser can make it and it comes out smaller, JPEG otherwise; thirty of them fit in one note
+function ntfThumb(im){
+  const make=(side,q)=>{const c=ntfCanvas(im,side);let a='',b='';try{a=c.toDataURL('image/webp',q)}catch(e){}try{b=c.toDataURL('image/jpeg',q)}catch(e){}
+    if(!/^data:image\/webp;/.test(a))a='';if(!/^data:image\/jpeg;/.test(b))b='';return a&&(!b||a.length<b.length)?a:b};
+  let t=make(NTF_TH,.6);
+  if(!t||t.length>20000)t=make(NTF_TH,.35);
+  if(!t||t.length>20000)t=make(120,.4);
+  return t.length>20000?'':ntfTh({th:t});
+}
+const ntfB64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const s=String(r.result);res(s.slice(s.indexOf(',')+1))};r.onerror=()=>rej(r.error||new Error('read'));r.readAsDataURL(blob)});
+const ntfBytes=s=>{const b=atob(s),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o};
+
+// --- writing: each write tries again when the connection drops for a moment
+async function ntfTry(fn){
+  for(let i=0;;i++){
+    let t=0;
+    try{return await Promise.race([fn(),new Promise((_,rej)=>{t=setTimeout(()=>rej(Object.assign(new Error('slow'),{code:'slow'})),150e3)})])}
+    catch(e){const c=e&&e.code;if(i>=2||c==='permission-denied'||c==='not-found'||c==='slow'||c==='invalid-argument'||c==='resource-exhausted')throw e;await wait(700+i*1200)}
+    finally{clearTimeout(t)}
+  }
+}
+const ntfSet=(path,data)=>ntfTry(()=>db.doc(path).set(data));
+const ntfMark=f=>{try{db.doc('noteTrash/'+f.id).set({n:f.n,at:Date.now()}).catch(()=>{})}catch(e){}};
+// remove a file's parts; quiet, and safe to repeat
+function ntfErase(id,n){
+  if(!db)return Promise.resolve();
+  ntfForget(id);
+  const jobs=[];for(let i=0;i<Math.min(60,Number(n)||0);i++)jobs.push(db.doc('noteFiles/'+id+'_'+i).delete());
+  return Promise.all(jobs).then(()=>db.doc('noteTrash/'+id).delete()).catch(()=>{});
+}
+// erase what was removed and never came back, and what an interrupted upload left behind
+async function ntfSweep(){
+  if(!db||ro||!ntGot||navigator.onLine===false)return;
+  let s=null;try{s=await db.collection('noteTrash').get()}catch(e){return}
+  if(s.metadata&&s.metadata.fromCache)return;
+  const used=new Set();for(const n of notes)for(const f of ntfList(n))used.add(f.id);
+  for(const d of s.docs){
+    const x=d.data()||{},id=d.id,age=Date.now()-(Number(x.at)||0);
+    if(ntUp.has(id)||!/^[a-z0-9]{6,40}$/.test(id))continue;
+    if(used.has(id)){if(age>10*60e3)db.doc('noteTrash/'+id).delete().catch(()=>{});continue}   // it came back («تراجع»), or its upload finished: only the old mark goes
+    if(age<(x.up?15*60e3:NTF_GONE))continue;                                                      // an upload elsewhere may still be going; a «تراجع» may still come
+    await ntfErase(id,x.n);
+  }
+}
+function ntfSweepSoon(){clearTimeout(ntSwT);ntSwT=setTimeout(ntfSweep,NTF_GONE+2000)}
+function ntfSeen(s){if(ntGot||!s||(s.metadata&&s.metadata.fromCache))return;ntGot=true;setTimeout(ntfSweep,6000)}
+
+// --- a copy on this device, so a file opens at once the next time, and without internet
+async function ntfKeep(id,blob){
+  if(blob.size>3*1024*1024)return;
+  try{
+    const c=await caches.open(NTF_CACHE);
+    await c.put('/__nf/'+id,new Response(blob,{headers:{'content-type':blob.type||'application/octet-stream'}}));
+    const ks=await c.keys();if(ks.length>80)for(const k of ks.slice(0,ks.length-60))await c.delete(k);
+  }catch(e){}
+}
+async function ntfKept(id){try{const c=await caches.open(NTF_CACHE),r=await c.match('/__nf/'+id);return r?await r.blob():null}catch(e){return null}}
+function ntfForget(id){
+  const m=ntfMem.get(id);if(m){try{URL.revokeObjectURL(m.url)}catch(e){}ntfMem.delete(id)}
+  try{caches.open(NTF_CACHE).then(c=>c.delete('/__nf/'+id)).catch(()=>{})}catch(e){}
+}
+function ntfRemember(id,blob){
+  const r={blob,url:URL.createObjectURL(blob)};ntfMem.set(id,r);
+  const shown=ntv?ntv.list[ntv.i].f.id:'';let sum=0;for(const v of ntfMem.values())sum+=v.blob.size;
+  for(const [k,o] of ntfMem){if(ntfMem.size<=40&&sum<=60e6)break;if(k===id||k===shown)continue;sum-=o.blob.size;try{URL.revokeObjectURL(o.url)}catch(e){}ntfMem.delete(k)}
+  return r;
+}
+// the whole file: from this session, from this device, or part by part from the database
+function ntfGet(f,onPct){
+  const m=ntfMem.get(f.id);if(m)return Promise.resolve(m);
+  if(ntfJobs.has(f.id))return ntfJobs.get(f.id);
+  const job=(async()=>{
+    const type=String(f.type||'application/octet-stream');
+    let blob=await ntfKept(f.id);
+    if(blob){if(blob.type!==type)blob=new Blob([blob],{type})}
+    else{
+      const n=Math.max(1,Math.min(60,Number(f.n)||1)),parts=new Array(n);let next=0,done=0;
+      const run=async()=>{while(next<n){const i=next++,s=await db.doc('noteFiles/'+f.id+'_'+i).get(),d=s.exists?s.data():null;if(!d||typeof d.d!=='string')throw new Error('missing');parts[i]=ntfBytes(d.d);done++;if(onPct)onPct(Math.round(done/n*100))}};
+      await Promise.all([run(),run(),run()]);
+      blob=new Blob(parts,{type});
+      ntfKeep(f.id,blob);
+    }
+    return ntfRemember(f.id,blob);
+  })();
+  ntfJobs.set(f.id,job);
+  const end=()=>ntfJobs.delete(f.id);job.then(end,end);
+  return job;
+}
+
+// --- adding
+// two files of a note never share a name (camera photos, pasted pictures and recordings often all come with the same one)
+function ntfUniq(noteId,name,but){
+  const used=new Set(ntfList(notes.find(x=>x.id===noteId)).map(f=>f.name));
+  for(const u of ntUp.values())if(u.note===noteId&&u.id!==but)used.add(u.name);
+  if(!used.has(name))return name;
+  const m=/^(.*?)(\.[A-Za-z0-9]{1,5})?$/.exec(name),base=m[1].replace(/ \(\d+\)$/,''),ext=m[2]||'';
+  for(let i=2;i<300;i++){const c=base+' ('+i+')'+ext;if(!used.has(c))return c}
+  return name;
+}
+function ntAttach(noteId,files){
+  if(!db||ro)return;
+  const n=notes.find(x=>x.id===noteId);if(!n)return;
+  files=[...files].filter(f=>f&&typeof f.size==='number');if(!files.length)return;
+  if(navigator.onLine===false){toast('أنت غير متصل بالإنترنت، فلا يمكن رفع المرفقات الآن.',5000);return}
+  let room=NTF_LIM-ntfList(n).length-[...ntUp.values()].filter(u=>u.note===noteId).length;
+  for(const f of files){
+    if(room<=0){toast('أقصى عدد للمرفقات في الملاحظة الواحدة '+NTF_LIM+'.',5000);break}
+    room--;
+    const u={id:ntfId(),note:noteId,name:ntfUniq(noteId,String(f.name||(EN_MODE?'file':'ملف')).slice(0,120)),type:String(f.type||''),th:'',pct:0,st:'wait',one:false,pic:false};
+    u.pic=(/^image\//.test(u.type)&&u.type!=='image/svg+xml')||(!u.type&&/^(jpe?g|png|webp|gif|bmp)$/.test(ntfExt(u.name)));
+    ntUp.set(u.id,u);
+    ntUpQ=ntUpQ.then(()=>ntfUpload(u,f)).catch(()=>{});
+  }
+  ntfUI();
+}
+async function ntfUpload(u,file){
+  let n=0,sent=false;
+  const stop=()=>{if(u.cancel)throw Object.assign(new Error('stop'),{code:'stop'})};   // «×» on a file still uploading
+  const end=(msg,failed)=>{
+    ntUp.delete(u.id);ntfUI();if(msg)toast(msg,6000);
+    const m=failed?ntView(u.note):null;   // a new note that got nothing in the end is not left behind
+    if(m&&ntEmpty(m)&&ntId!==m.id&&!ntBusy(m.id)&&db&&!ro){try{db.doc('notes/'+m.id).delete().catch(()=>{})}catch(e){}}
+  };
+  try{
+    stop();u.st='prep';ntfProg(u);
+    let blob=file,type=String(file.type||''),name=u.name,k='f',w=0,h=0,th='';
+    if(u.pic){
+      const L=await ntfLoadImg(file);
+      if(L){
+        try{
+          const w0=L.im.naturalWidth,h0=L.im.naturalHeight,big=Math.max(w0,h0)>NTF_SIDE,plain=/^image\/(jpeg|png|webp)$/.test(type);
+          th=ntfThumb(L.im);
+          if(th){
+            k='i';w=w0;h=h0;
+            if(type!=='image/gif'&&!(plain&&!big&&file.size<=350000)){
+              const r=await ntfDraw(L.im,NTF_SIDE,.86);
+              if(r.blob&&r.blob.size&&(big||!plain||r.blob.size<file.size)){blob=r.blob;type='image/jpeg';w=r.w;h=r.h;const jn=(name.replace(/\.[A-Za-z0-9]{1,5}$/,'')||'image')+'.jpg';if(jn!==name)name=ntfUniq(u.note,jn,u.id)}
+            }
+          }
+        }finally{L.done()}
+        if(k==='i'){u.th=th;u.name=name;ntfUI()}
+      }
+      if(k!=='i'){u.pic=false;ntfUI()}   // not a picture this browser can show: kept as a file
+    }
+    if(!blob.size)return end('الملف «'+name+'» فارغ، فلم يُرفع.',true);
+    if(blob.size>NTF_MAX)return end('«'+name+'» أكبر من 10 ميجابايت، فلم يُرفع.',true);
+    stop();
+    n=Math.ceil(blob.size/NTF_PART);u.one=n===1;u.st='up';ntfProg(u);
+    let marked=Date.now();
+    await ntfSet('noteTrash/'+u.id,{n,at:marked,up:1});sent=true;
+    for(let i=0;i<n;i++){
+      stop();
+      const d=await ntfB64(blob.slice(i*NTF_PART,(i+1)*NTF_PART));
+      await ntfSet('noteFiles/'+u.id+'_'+i,{f:u.id,note:u.note,i,n,d});
+      u.pct=Math.round((i+1)/n*100);ntfProg(u);
+      if(Date.now()-marked>5*60e3){marked=Date.now();await ntfSet('noteTrash/'+u.id,{n,at:marked,up:1})}   // a long upload says it is still going
+    }
+    stop();
+    if(!notes.some(y=>y.id===u.note))throw Object.assign(new Error('gone'),{code:'gone'});   // the note was deleted meanwhile
+    const meta={id:u.id,name,type:type||'application/octet-stream',size:blob.size,n,k,at:Date.now()};
+    if(k==='i')Object.assign(meta,{w,h,th});
+    await ntfTry(()=>db.doc('notes/'+u.note).update({files:ntfFV().arrayUnion(meta),up:Date.now()}));
+    db.doc('noteTrash/'+u.id).delete().catch(()=>{});
+    const mine=blob.type===meta.type?blob:new Blob([blob],{type:meta.type});
+    ntfRemember(u.id,mine);ntfKeep(u.id,mine);
+    end('');
+  }catch(e){
+    if(sent)ntfErase(u.id,n);
+    const c=e&&e.code;
+    end(c==='gone'||c==='not-found'||c==='stop'?'':c==='permission-denied'?'تعذّر حفظ المرفق: قاعدة البيانات لا تسمح بذلك لهذا الحساب.':c==='resource-exhausted'?'امتلأت المساحة المجانية أو انتهى حدّ اليوم. احذف مرفقات قديمة أو حاول غدًا.':'تعذّر رفع «'+u.name+'». تأكد من الإنترنت ثم حاول مرة أخرى.',true);
+  }
+}
+function ntPick(kind,forId){ntPickFor=forId;const i=$(kind==='cam'?'ntPc':kind==='img'?'ntPi':'ntPf');i.value='';i.click()}
+for(const pid of ['ntPi','ntPc','ntPf'])$(pid).addEventListener('change',async e=>{
+  const fs=[...(e.target.files||[])];e.target.value='';
+  let id=ntPickFor;ntPickFor='';
+  if(!fs.length||!id)return;
+  if(id==='+'){const i=$('ntIn'),v=i?String(i.value||'').trim():'';if(i)i.value='';id=await ntAdd(v?{title:v.slice(0,90)}:{},true);if(!id)return}
+  ntAttach(id,fs);
+});
+addEventListener('beforeunload',e=>{if(ntUp.size){e.preventDefault();e.returnValue=''}});
+
+// --- removing, with «تراجع»
+async function ntfDel(noteId,fid){
+  if(!db||ro)return;
+  const n=notes.find(x=>x.id===noteId);if(!n)return;
+  const f=ntfList(n).find(x=>x.id===fid);if(!f)return;
+  if(navigator.onLine===false){toast('أنت غير متصل بالإنترنت.');return}
+  ntfMark(f);
+  try{await ntfTry(()=>db.doc('notes/'+noteId).update({files:ntfFV().arrayRemove(f),up:Date.now()}))}catch(e){toast('تعذّر الحذف، حاول مرة أخرى.');return}
+  ntfSweepSoon();ntfUI();
+  snack('حُذف المرفق «'+f.name+'».','تراجع',async()=>{
+    const m=notes.find(x=>x.id===noteId);if(!m||ntfList(m).some(x=>x.id===fid))return;
+    try{await ntfTry(()=>db.doc('notes/'+noteId).update({files:ntfFV().arrayUnion(f),up:Date.now()}))}catch(e){toast('تعذّر التراجع.')}
+    ntfUI();
+  });
+}
+
+// --- looking at an attachment
+function ntvItems(n){const F=ntfList(n);return F.filter(ntfPic).concat(F.filter(f=>!ntfPic(f))).map(f=>({nid:n.id,f}))}
+function ntvOpen(list,i,from){
+  if(!list.length)return;
+  ntv={list,i:Math.max(0,Math.min(list.length-1,i)),from:from||'note',z:false};
+  ntvBack=document.activeElement;showEl($('ntV'));ntvShow();
+  try{$('ntVx').focus({preventScroll:true})}catch(e){}
+}
+function ntvClose(){
+  if(!ntv)return;ntv=null;
+  const b=$('ntVb'),back=ntvBack;ntvBack=null;
+  hideEl($('ntV'),()=>{b._h=null;b.innerHTML='';if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true})});   // emptying it also stops a sound or a video
+}
+function ntvGo(d){if(!ntv||ntv.list.length<2)return;ntv.i=(ntv.i+d+ntv.list.length)%ntv.list.length;ntvShow()}
+function ntvShow(){
+  if(!ntv)return;
+  const it=ntv.list[ntv.i],f=it.f,c=ntfCls(f),img=ntfPic(f),many=ntv.list.length>1,R=ro||!db,B=$('ntVb'),A=$('ntVf');
+  ntv.z=false;B.classList.remove('z');
+  $('ntVn').textContent=f.name||'';
+  $('ntVi').textContent=fsz(f.size)+(many?' · '+(ntv.i+1)+' من '+ntv.list.length:'');
+  $('ntVp').hidden=$('ntVq').hidden=!many;
+  B._h=null;
+  setH(B,img?'<img class="ntvi" id="ntVim" src="'+ntfTh(f)+'" alt="" draggable="false"><span class="ntvl" id="ntVl">جارٍ التحميل…</span>'
+    :'<div class="ntvc">'+ntfBadge(f)+'<b dir="auto" data-notr>'+esc(f.name)+'</b><small>'+esc(fsz(f.size))+'</small><div id="ntVm"></div><span class="ntvl" id="ntVl">جارٍ التحميل…</span></div>');
+  const bt=(k,ic,lb,cls)=>'<button type="button" class="tmq'+(cls||'')+'" data-ntva="'+k+'"'+(k==='del'||k==='note'?'':' disabled')+'><span><svg class="ic"><use href="#'+ic+'"/></svg></span>'+lb+'</button>';
+  A._h=null;
+  setH(A,(img&&!R?bt('ocr','i-scan','استخراج النص'):'')+(!img&&NTF_OPEN.test(f.type||'')?bt('open','i-ext','فتح'):'')+bt('save','i-down','تنزيل')+(navigator.share?bt('share','i-share','مشاركة'):'')
+    +(ntv.from==='all'?bt('note','i-edit','الملاحظة'):'')+(R?'':bt('del','i-trash','حذف',' dang')));
+  const mine=()=>ntv&&ntv.list[ntv.i]&&ntv.list[ntv.i].f.id===f.id;
+  ntfGet(f,p=>{if(mine()){const l=$('ntVl');if(l)l.textContent='جارٍ التحميل… '+p+'٪'}}).then(r=>{
+    if(!mine())return;
+    const l=$('ntVl');if(l)l.remove();
+    if(img){const im=$('ntVim');if(im){im.src=r.url;im.classList.add('ok')}}
+    else{const m=$('ntVm');if(m&&(c==='aud'||c==='vid')){const el=document.createElement(c==='aud'?'audio':'video');el.controls=true;el.preload='metadata';if(c==='vid')el.playsInline=true;el.src=r.url;m.appendChild(el)}}
+    for(const x of A.querySelectorAll('button'))x.disabled=false;
+  }).catch(()=>{if(!mine())return;const l=$('ntVl');if(l){l.textContent='تعذّر فتح المرفق. تأكد من الإنترنت ثم حاول مرة أخرى.';l.classList.add('bad')}});
+}
+$('ntVx').addEventListener('click',ntvClose);
+$('ntVp').addEventListener('click',()=>ntvGo(-1));
+$('ntVq').addEventListener('click',()=>ntvGo(1));
+$('ntVb').addEventListener('click',e=>{
+  if(!ntv)return;
+  if(e.target.id==='ntVim'){if(!e.target.classList.contains('ok'))return;const b=$('ntVb');ntv.z=!ntv.z;b.classList.toggle('z',ntv.z);if(ntv.z){b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;b.scrollTop=(b.scrollHeight-b.clientHeight)/2}return}
+  if(e.target===e.currentTarget)ntvClose();
+});
+$('ntVb').addEventListener('touchstart',e=>{ntvT=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
+$('ntVb').addEventListener('touchend',e=>{
+  const s=ntvT;ntvT=null;if(!s||!ntv||ntv.z||!e.changedTouches.length)return;
+  const c=e.changedTouches[0],dx=c.clientX-s.x,dy=c.clientY-s.y;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-s.t<700)ntvGo((dx<0?1:-1)*(document.documentElement.dir==='rtl'?-1:1));
+},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(!ntv||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+  if(e.target&&/^(AUDIO|VIDEO|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  e.preventDefault();ntvGo((e.key==='ArrowLeft'?1:-1)*(document.documentElement.dir==='rtl'?1:-1));
+});
+$('ntVf').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-ntva]');if(!b||b.disabled||!ntv)return;
+  const it=ntv.list[ntv.i],f=it.f,a=b.dataset.ntva;
+  if(a==='del'){ntvClose();ntfDel(it.nid,f.id);return}
+  if(a==='note'){ntvClose();ntOpen(it.nid);return}
+  const r=ntfMem.get(f.id);if(!r)return;
+  if(a==='save'){const l=document.createElement('a');l.href=r.url;l.download=f.name||'file';l.hidden=true;document.body.appendChild(l);l.click();l.remove();return}
+  if(a==='open'){
+    let u=r.url;
+    if(/^text\/plain/.test(f.type||'')){u=URL.createObjectURL(new Blob([r.blob],{type:'text/plain;charset=utf-8'}));setTimeout(()=>URL.revokeObjectURL(u),60e3)}   // so Arabic text reads right
+    window.open(u,'_blank');return;
+  }
+  if(a==='share'){
+    try{const file=new File([r.blob],f.name||'file',{type:f.type||r.blob.type});
+      if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:f.name||''});
+      else toast('هذا المتصفح لا يدعم مشاركة الملفات، استخدم «تنزيل».',5000)}catch(x){}
+    return;
+  }
+  if(a==='ocr')ntfOcr(it.nid,r.blob,b);
+});
+
+// --- the words in a picture, typed out into the note (needs the account's own Gemini key, as the assistant does)
+async function gemSee(prompt,b64,mime){
+  const key=String(aiCfg.key||'').trim(),L=aiModel?[aiModel].concat(AI_MODELS.filter(m=>m!==aiModel)):AI_MODELS;let last=null;
+  for(const m of L){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt},{inlineData:{mimeType:mime,data:b64}}]}],generationConfig:{temperature:0}})});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(r.ok){aiModel=m;return j}
+    last={status:r.status,msg:j&&j.error&&j.error.message||''};
+    if(r.status===404||(r.status===400&&/model|not found|not supported/i.test(last.msg)))continue;
+    break;
+  }
+  const e=new Error(last?last.msg:'failed');e.status=last&&last.status;throw e;
+}
+async function ntfOcr(nid,blob,btn){
+  if(!db||ro)return;
+  if(!aiOn()){toast('لاستخراج النص أضف أولًا مفتاح Gemini المجاني من «الإعدادات» ثم «المساعد الذكي».',7000);return}
+  if(navigator.onLine===false){toast('أنت غير متصل بالإنترنت.');return}
+  btn.disabled=true;toast('جارٍ قراءة النص من الصورة…',20000);
+  try{
+    let src=blob;
+    if(!/^image\/(jpeg|png|webp)$/.test(blob.type)){const L=await ntfLoadImg(blob);if(L){try{src=(await ntfDraw(L.im,NTF_SIDE,.9)).blob||blob}finally{L.done()}}}
+    const j=await gemSee('Read all the text in this picture and write it out exactly as it appears, in its own language, keeping the line breaks. Write equations as plain text. Reply with the text only: no introduction, no comments, no formatting marks. If the picture has no readable text, reply with exactly: NONE',await ntfB64(src),src.type||'image/jpeg');
+    const P=(((j&&j.candidates||[])[0]||{}).content||{}).parts||[],t=P.map(p=>p&&p.text||'').join('').trim();
+    if(!t||/^NONE\.?$/i.test(t)){toast('لم أجد نصًّا واضحًا في هذه الصورة.',5000);return}
+    const open=ntId===nid&&!$('ntS').hidden;if(open)ntFlush();
+    const n=ntView(nid);if(!n)return;
+    const x=$('ntX'),cur=open&&x?String(x.value||''):String(n.text||''),txt=(cur.trim()?cur.replace(/\s+$/,'')+'\n\n':'')+t;
+    const w=ntWrite(nid,{text:txt.slice(0,8000),up:Date.now()});if(open)ntFill(true);
+    if(await w)toast(txt.length>8000?'أُضيف النص إلى الملاحظة، واختُصر لأنه طويل.':'أُضيف النص إلى الملاحظة.',5000);
+  }catch(e){
+    const s=e&&e.status;
+    toast(s===429?'وصلت إلى حدّ الاستخدام المجاني للمفتاح الآن، حاول بعد قليل.':s===400||s===401||s===403?'مفتاح Gemini غير صالح، راجعه من «الإعدادات».':'تعذّر استخراج النص، حاول مرة أخرى.',6000);
+  }finally{btn.disabled=false}
+}
+
+// --- recording your voice into the note
+const ntRecT=()=>{const s=ntRec?Math.floor((Date.now()-ntRec.t0)/1000):0;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+async function ntRecStart(noteId){
+  if(ntRec||!db||ro)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('هذا المتصفح لا يدعم التسجيل الصوتي.',5000);return}
+  let stream=null;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح لهذا الموقع.',6000);return}
+  const off=()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(e){}};
+  if(ntRec||ntId!==noteId||$('ntS').hidden){off();return}
+  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+  let mr=null;
+  try{mr=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:32000},mime?{mimeType:mime}:{}))}catch(e){off();toast('تعذّر بدء التسجيل.');return}
+  const R=ntRec={note:noteId,mr,parts:[],t0:Date.now(),keep:true,tick:0};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)R.parts.push(e.data)};
+  mr.onerror=()=>ntRecStop(true);
+  mr.onstop=()=>{
+    clearInterval(R.tick);off();if(ntRec===R)ntRec=null;
+    if(R.keep&&R.parts.length){
+      const type=String(mr.mimeType||mime||'audio/webm').split(';')[0],c=cairo(R.t0),hh=String(Math.floor(c.min/60)).padStart(2,'0'),mm=String(c.min%60).padStart(2,'0');
+      ntAttach(R.note,[new File(R.parts,(EN_MODE?'Voice recording ':'تسجيل صوتي ')+dmon(c.date)+' '+hh+'.'+mm+'.'+(type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm'),{type})]);
+    }
+    ntfUI();
+  };
+  R.tick=setInterval(()=>{const el=$('ntRt');if(el)el.textContent=ntRecT();if(Date.now()-R.t0>=NTF_REC){toast('وصل التسجيل إلى 30 دقيقة فحُفظ.',6000);ntRecStop(true)}},500);
+  try{mr.start(1000)}catch(e){clearInterval(R.tick);off();ntRec=null;toast('تعذّر بدء التسجيل.');return}
+  buzz();ntfUI();
+}
+function ntRecStop(save){
+  const R=ntRec;if(!R)return;
+  R.keep=!!save;
+  try{if(R.mr.state!=='inactive')R.mr.stop();else R.mr.onstop()}catch(e){try{R.mr.onstop()}catch(x){}}
+}
+
+// --- taps inside the note, on the notes page, and files pasted or dropped on the note
+$('ntB').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ntf],[data-ntfx],[data-ntupx],[data-ntpick],[data-ntrec]');if(!b||b.disabled)return;
+  const d=b.dataset,n=notes.find(x=>x.id===ntId);if(!n)return;
+  if(d.ntupx){const u=ntUp.get(d.ntupx);if(u){u.cancel=true;ntfUI()}return}
+  if(d.ntf){const L=ntvItems(n),i=L.findIndex(x=>x.f.id===d.ntf);if(i>=0)ntvOpen(L,i,'note');return}
+  if(ro||!db)return;
+  if(d.ntfx){ntfDel(n.id,d.ntfx);return}
+  if(d.ntpick){ntPick(d.ntpick,n.id);return}
+  if(d.ntrec==='start'){ntRecStart(n.id);return}
+  if(d.ntrec)ntRecStop(d.ntrec==='save');
+});
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest||!t.closest('#sjB'))return;
+  const q=t.closest('[data-ntq]');if(q){if(!ro&&db)ntPick('img','+');return}
+  const g=t.closest('[data-ntg]');if(g){const L=ntFilesAll(),i=L.findIndex(x=>x.nid+'|'+x.f.id===g.dataset.ntg);if(i>=0)ntvOpen(L,i,'all')}
+});
+$('ntS').addEventListener('paste',e=>{
+  const c=e.clipboardData,fs=c?[...(c.files||[])]:[];
+  if(!fs.length||!ntId||ro||!db||(c.getData&&c.getData('text/plain')))return;
+  e.preventDefault();ntAttach(ntId,fs);
+});
+$('ntS').addEventListener('dragover',e=>{if(e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'))e.preventDefault()});
+$('ntS').addEventListener('drop',e=>{
+  const fs=e.dataTransfer?[...(e.dataTransfer.files||[])]:[];if(!fs.length)return;
+  e.preventDefault();if(ntId&&!ro&&db)ntAttach(ntId,fs);
 });
 
 // ---------- home: what is happening now, and what is next ----------
@@ -5505,6 +6087,7 @@ function planClicks(e){
     if(d.acct==='in'){pick().then(()=>{setForce=true;setPage()}).catch(x=>toast('تعذّر تسجيل الدخول: '+(x&&x.code||'')));return}
     if(d.acct==='copy'){if(oldBusy||!sure(b))return;oldBusy=true;setForce=true;setPage();copyOld().then(n=>{const m=keep.get('mh-moved',[])||[];m.push(UID);keep.put('mh-moved',m);toast('نُقلت البيانات السابقة إلى هذا الحساب ('+n+').',5000);setTimeout(()=>genRoutines(true),1500)},x=>toast('تعذّر النقل: '+(x&&x.code||''))).finally(()=>{oldBusy=false;setForce=true;setPage()});return}
     if(d.acct==='out'&&!sure(b))return;
+    try{caches.delete(NTF_CACHE).catch(()=>{})}catch(x){}   // the copies of this account's attachments kept on this device
     firebase.auth().signOut().then(()=>{if(d.acct==='switch')return pick().then(()=>location.reload(),()=>location.reload());location.reload()});
   }
 }
@@ -5568,10 +6151,10 @@ function md(s){
   return h+(ul?'</ul>':'');
 }
 // ---------- what the site can do, and how ----------
-const AI_FEAT='**مميزات الموقع:**\n- المهام اليومية بأوقاتها، ومنبّه يرنّ في موعد كل مهمة ويقرأ اسمها بالصوت.\n- الجدول الأسبوعي للمحاضرات والمواصلات يُضاف وحده كل أسبوع.\n- صفحة المواد: تقدّم كل مادة وروابطها، والامتحانات بألوان حسب قربها، وأهداف الأسبوع.\n- المراجعة المتباعدة: كل محاضرة تنجزها تعود لك بعد يوم و3 أيام وأسبوع.\n- زر «تأخرت؟» يؤخّر باقي اليوم مع مراعاة أوقات الصلاة، و«نهاية اليوم» ينقل ما لم يكتمل إلى الغد.\n- جلسات تركيز ومؤقّت وساعة إيقاف، ودعاء قبل المذاكرة.\n- مواقيت الصلاة وتنبيه الأذان، وأذكار الصباح والمساء بعدّاد، وآية وقول من أقوال السلف كل يوم.\n- التلاوات والأناشيد من داخل الموقع، وتقرير أسبوعي.\n- لكل حساب مهامه وموادّه الخاصة.';
+const AI_FEAT='**مميزات الموقع:**\n- المهام اليومية بأوقاتها، ومنبّه يرنّ في موعد كل مهمة ويقرأ اسمها بالصوت.\n- الجدول الأسبوعي للمحاضرات والمواصلات يُضاف وحده كل أسبوع.\n- صفحة المواد: تقدّم كل مادة وروابطها، والامتحانات بألوان حسب قربها، وأهداف الأسبوع.\n- المراجعة المتباعدة: كل محاضرة تنجزها تعود لك بعد يوم و3 أيام وأسبوع.\n- زر «تأخرت؟» يؤخّر باقي اليوم مع مراعاة أوقات الصلاة، و«نهاية اليوم» ينقل ما لم يكتمل إلى الغد.\n- جلسات تركيز ومؤقّت وساعة إيقاف، ودعاء قبل المذاكرة.\n- مواقيت الصلاة وتنبيه الأذان، وأذكار الصباح والمساء بعدّاد، وآية وقول من أقوال السلف كل يوم.\n- التلاوات والأناشيد من داخل الموقع، وتقرير أسبوعي.\n- ملاحظات لكل مادة بالنص والقوائم، ومعها صور وملفات وتسجيل صوتي.\n- لكل حساب مهامه وموادّه الخاصة.';
 const AI_GUIDE=[
   [/مميز|ميزات|خصائص|بيعمل ايه|يعمل ايه|ايه فايده|فوائد|تقدر تعمل|بتعمل ايه|features/,AI_FEAT,[['home','الرئيسية']]],
-  [/ملاحظ|ملحوظ|نوت|notes?|اكتب ملاحظه|ملخص الماده/,'**ملاحظات المواد:** في صفحة «المواد» اضغط «الملاحظات» (أو من القائمة: «ملاحظات المواد»، أو زر «ملاحظات» تحت أي مادة). اكتب الملاحظة واضغط +، أو اضغط زر الصح لعمل قائمة بنود تضع عليها علامة. لكل ملاحظة: عنوان، ونص (والروابط تُفتح بالضغط عليها)، وقائمة، ومادتها أو «عامة»، ولون، وتثبيت في الأعلى، ومشاركة على واتساب، و«إلى المؤجلة» لتحويلها إلى مهمة. وفوقها بحث وفلتر لكل مادة. وعند إضافة مادة جديدة من الإعدادات يمكنك كتابة ملاحظة عنها (اختياري). يُحفظ كل ما تكتبه تلقائيًا، والحذف له زر «تراجع».',[['subjects','المواد']]],
+  [/ملاحظ|ملحوظ|نوت|notes?|اكتب ملاحظه|ملخص الماده|مرفق|ارفاق|ارفق|attach/,'**ملاحظات المواد:** في صفحة «المواد» اضغط «الملاحظات» (أو من القائمة: «ملاحظات المواد»، أو زر «ملاحظات» تحت أي مادة). اكتب الملاحظة واضغط +، أو اضغط زر الصح لعمل قائمة بنود تضع عليها علامة. لكل ملاحظة: عنوان، ونص (والروابط تُفتح بالضغط عليها)، وقائمة، ومادتها أو «عامة»، ولون، وتثبيت في الأعلى، ومشاركة على واتساب، و«إلى المؤجلة» لتحويلها إلى مهمة. ولها مرفقات: صورة من الكاميرا أو المعرض، وأي ملف حتى 10 ميجابايت (PDF أو Word أو غيره)، وتسجيل صوتي؛ اضغط المرفق لتكبيره أو تنزيله أو مشاركته أو حذفه، و«استخراج النص» يكتب لك ما في الصورة داخل الملاحظة (ويحتاج مفتاح Gemini المجاني). وزر «المرفقات» أعلى الملاحظات يجمع كل الصور والملفات في مكان واحد. وفوقها بحث وفلتر لكل مادة. وعند إضافة مادة جديدة من الإعدادات يمكنك كتابة ملاحظة عنها (اختياري). يُحفظ كل ما تكتبه تلقائيًا، والحذف له زر «تراجع».',[['subjects','المواد']]],
   [/خلفي|شكل الساع|ساعه شكل|الساعه الكبيره|مظهر|كوكب|كواكب|الارض|زحل|القمر|ثيم|theme|wallpaper/,'**الخلفية وشكل الساعة:** اضغط زر الفرشاة أعلى الصفحة الرئيسية (أو القائمة ثم «المظهر»). في مجموعة «كواكب»: «الأرض الآن» وهي الأرض من الفضاء كما هي الآن بالضبط، نصفها نهار ونصفها ليل وأضواء المدن، ومدينتك في وسطها وتتحدث كل 10 دقائق، و«الأرض من الفضاء»، و«أضواء المدن ليلًا»، و«شروق الأرض من القمر»، و«زحل وحلقاته»، و«المجموعة الشمسية اليوم» والكواكب فيها في أماكنها الحقيقية اليوم. وأشكال الساعة: ذهبية فاخرة، وكلاسيكية بالأرقام، ومزخرفة إسلامية، وبسيطة هادئة، و«شمسية بأوقات الصلاة» تُظهر النهار والليل ومواعيد الصلوات الخمس والشمس تتحرك عليها، و«حلقات دوّارة»، و«مدارات الكواكب»، و«حلقات مضيئة»، و«الكرة الأرضية». اختيارك يُحفظ ويظهر على كل أجهزتك.',[['look','المظهر']]],
   [/منبه|منبة|نبهني|صحيني|فوقني|ذكرني|تنبيه|alarm|رنه|يرن/,'**المنبّه:** يرنّ الموقع في موعد كل مهمة فعّلت لها «ذكّرني»، ويقرأ اسمها بالصوت، والموقع مفتوح والشاشة مضاءة.\n\nلا يسمح المتصفح لأي موقع بضبط منبّه ساعة الهاتف مباشرة، لذلك أضع لك مع كل منبّه زر «أضف إلى تقويم Google»، فيصلك إشعار من الهاتف في الموعد حتى لو كان الموقع مغلقًا.\n\nاكتب لي مثلًا: **منبه 6:30 الصبح بكرة**.',[['al','المنبّهات']]],
   [/(اضيف|اضافه|ازاي اعمل|اعمل|انشئ).*(مهمه|مهام|تاسك)|مهمه جديده/,'**إضافة مهمة:** افتح صفحة «المهام» واضغط زر **+** في الأسفل. اكتب اسم المهمة، واختر اليوم والوقت ونوعها، وفعّل «ذكّرني» ليرنّ المنبّه في موعدها.\n\nومع المساعد الذكي يمكنك أن تطلبها بالكلام، مثل: «أضف مذاكرة Calculus غدًا 7 مساءً».',[['tasks','المهام']]],
@@ -6267,6 +6850,86 @@ body.dragging #fab,body.dragging #aiFab{visibility:hidden}
 #dropBar .dz.bad.droptgt{background:var(--red);color:#fff}
 #dropBar .dz.dropno{outline:none;opacity:.45}
 @media (prefers-reduced-motion:reduce){#dropBar,#dropBar .dz{transition:none}}
+/* ---------- notes: pictures, files and voice recordings ---------- */
+.ntfs{margin:14px 0}.ntfs:empty{display:none}
+.ntfs h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px}.ntfs h3 small{color:var(--mute);font-weight:600}
+.ntfs h3 .ic{width:18px;height:18px}
+.ntfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:10px}
+.ntft{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.ntfi{display:block;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;overflow:hidden}
+button.ntfi{cursor:zoom-in}
+.ntfi img{display:block;width:100%;height:100%;object-fit:cover}
+.ntfd{position:absolute;top:4px;inset-inline-end:4px;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center}
+.ntfd .ic{width:15px;height:15px;stroke-width:2.6}
+.ntft.up img{opacity:.4}
+.ntft.up .ntfi{display:block;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ntft .ntpr{position:absolute;inset-inline:8px;bottom:8px}
+.ntpr{display:block;height:5px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}
+.ntpr i{display:block;height:100%;width:0;border-radius:9px;background:var(--acc);transition:width .3s}
+.ntpr.go i{width:36%!important;transition:none;animation:ntgo 1s ease-in-out infinite alternate}
+@keyframes ntgo{from{margin-inline-start:0}to{margin-inline-start:64%}}
+.ntfl{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.ntfl li{display:flex;align-items:center;gap:4px;min-width:0}
+.ntfr{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:start;color:inherit;font:inherit}
+.ntfl li .ntfd{position:static;flex:none;width:36px;height:36px;background:transparent;color:var(--mute)}
+.ntfl li .ntfd .ic{width:18px;height:18px;stroke-width:2}
+.ntfb{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#6b7280;color:#fff;font:800 11px/1 system-ui,sans-serif;letter-spacing:.3px}
+.ntfb .ic{width:20px;height:20px}
+.ntfb.t-pdf{background:#d64541}.ntfb.t-doc{background:#3b73c8}.ntfb.t-xls{background:#2e9a5b}.ntfb.t-ppt{background:#dd7a32}.ntfb.t-aud{background:#8a63d2}.ntfb.t-vid{background:#1f9aa8}.ntfb.t-zip{background:#8a7a55}
+.ntfn{flex:1;min-width:0;display:grid;gap:3px}
+.ntfn b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntfn small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntfa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.ntfa .ghost{display:grid;justify-items:center;align-content:center;gap:4px;min-height:62px;padding:6px 2px;font-size:13.5px;background:var(--bg);white-space:nowrap}
+.ntfa .ghost .ic{width:22px;height:22px;color:var(--acc)}
+.ntfs .hint{margin:8px 2px 0;line-height:1.7}
+.ntrc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--red) 10%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 40%,transparent)}
+.ntrc i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--red);animation:ntblink 1.1s steps(2,start) infinite}
+.ntrc b{font-variant-numeric:tabular-nums;font-size:17px}.ntrc span{flex:1;min-width:0;font-size:14px;color:var(--mute)}
+.ntrc .ghost,.ntrc .pri{min-height:40px;padding:0 12px;font-size:14px}
+@keyframes ntblink{to{visibility:hidden}}
+.ntim{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:2px 0 8px}
+.ntim img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--bg)}
+.ntim.one img{aspect-ratio:16/10}
+.ntim .mo{position:relative;display:block}
+.ntim .mo em{position:absolute;inset:0;display:grid;place-items:center;border-radius:10px;background:rgba(0,0,0,.52);color:#fff;font-style:normal;font-weight:800;font-size:15px}
+.ntfc{display:flex;align-items:center;gap:5px;margin:0 0 6px;font-size:12.5px;color:var(--mute)}
+.ntfc .ic{flex:none;width:14px;height:14px}
+.ntfc bdi{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntfc em{flex:none;font-style:normal;font-weight:700}
+.ntc.ntca .ic{width:15px;height:15px}
+.ntfg.all{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.ntfl.all .ntfr{background:var(--paper)}
+.ntsz{margin:12px 4px 0;text-align:center}
+.ntv{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:#0b0d12;color:#fff}
+.ntv[hidden]{display:none}
+.ntv:not([hidden]){animation:fin .2s ease-out}.ntv.out{animation:fout .2s ease-in forwards}
+.ntvh{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.ntvh .x{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.ntvh b{flex:1;min-width:0;font-size:15px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir=ltr] .ntvh b{text-align:left}
+.ntvh small{flex:none;font-size:12.5px;opacity:.78}
+.ntvb{position:relative;flex:1;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;direction:ltr}
+.ntvi{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;filter:blur(7px);transition:filter .2s;-webkit-user-select:none;user-select:none}
+.ntvi.ok{filter:none;background:#fff}
+.ntvb.z .ntvi{flex:none;max-width:none;max-height:none;width:240%;cursor:zoom-out}
+.ntvl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:86%;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.66);font-size:13.5px;text-align:center}
+.ntvl.bad{background:#7a1f1f}
+.ntvc{margin:auto;display:grid;justify-items:center;gap:10px;padding:24px;max-width:100%;text-align:center;direction:rtl}
+html[dir=ltr] .ntvc{direction:ltr}
+.ntvc .ntfb{width:84px;height:84px;border-radius:22px;font-size:20px}.ntvc .ntfb .ic{width:38px;height:38px}
+.ntvc b{font-size:17px;overflow-wrap:anywhere}.ntvc small{opacity:.78}
+.ntvc audio{width:min(86vw,420px)}.ntvc video{max-width:100%;max-height:52vh;border-radius:12px;background:#000}
+.ntvc .ntvl{position:static;transform:none}
+.ntvn{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center}
+.ntvn[hidden]{display:none}
+.ntvn.p{inset-inline-start:8px}.ntvn.n{inset-inline-end:8px}
+.ntvf{flex:none;display:flex;gap:2px;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));overflow-x:auto}
+.ntvf>:first-child{margin-inline-start:auto}.ntvf>:last-child{margin-inline-end:auto}
+.ntvf .tmq{flex:1 1 0;min-width:58px;max-width:88px;align-content:start;color:#fff;font-size:12.5px}
+.ntvf .tmq span{width:48px;height:48px;background:rgba(255,255,255,.14);color:#fff}
+.ntvf .tmq.dang{color:#ff9a9a}.ntvf .tmq.dang span{background:rgba(255,90,90,.2);color:#ff9a9a}
+@media (prefers-reduced-motion:reduce){.ntpr.go i{animation:none;width:100%!important;opacity:.5}.ntrc i{animation:none}}
 </style>
 </body>
 </html>
