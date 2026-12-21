@@ -4288,7 +4288,7 @@ function listen(){
   db.collection('inbox').onSnapshot(s=>{inbox=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();if(!$('ibS').hidden)ibFill()},()=>{});
   db.doc('settings/ai').onSnapshot(s=>{aiCfg=s.exists?s.data()||{}:{};rr();if(!$('aiS').hidden)aiRender()},()=>{});
   db.doc('settings/subjects').onSnapshot(s=>{subjCfg=s.exists?s.data()||{}:{};rr()},()=>{});
-  db.collection('routines').onSnapshot(s=>{routines=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();setTimeout(()=>genRoutines(true),400)},()=>{});
+  db.collection('routines').onSnapshot(s=>{routines=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rtGot=true;rr();setTimeout(()=>genRoutines(true),400)},()=>{});
   db.collection('reviews').where('due','>=',addDays(T0,-60)).onSnapshot(s=>{reviews=s.docs.map(x=>Object.assign({},x.data(),{id:x.id}));rr();if(!$('shutS').hidden)shutFill()},()=>{});
   db.collection('goals').where('wk','>=',addDays(T0,-35)).onSnapshot(s=>{const g={};s.docs.forEach(x=>{g[x.id]=x.data()});goalDocs=g;rr()},()=>{});
   db.doc('settings/main').onSnapshot(s=>{cfg=Object.assign({},CFG0,s.exists?s.data():{});if(cfg.siteBg||cfg.clock)applyLook(cfg.siteBg||look.bg,cfg.clock||look.clock);done('g',s)},fail);
@@ -4389,26 +4389,32 @@ async function runAdd(){
   const st=p&&p.s&&typeof p.s==='object'&&!Array.isArray(p.s)?p.s:null;
   const rt=(Array.isArray(p&&p.r)?p.r:[]).filter(x=>x&&okId(x.id)&&typeof x.title==='string'&&Array.isArray(x.days)&&/^\d{2}:\d{2}$/.test(x.start||''));
   const sjp=p&&p.sj&&typeof p.sj==='object'&&!Array.isArray(p.sj)?p.sj:null;
-  if(!ts.length&&!del.length&&!st&&!rt.length&&!sjp){clear();toast('لا يحتوي الرابط على مهام.');return}
+  const rc=(Array.isArray(p&&p.rc)?p.rc:[]).filter(x=>x==='class'||x==='commute');
+  if(!ts.length&&!del.length&&!st&&!rt.length&&!sjp&&!rc.length){clear();toast('لا يحتوي الرابط على مهام.');return}
   const fmt=d=>{try{return new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}catch(e){return d}};
   const days=[...new Set(ts.map(t=>t.date))].sort().map(fmt).join('، ');
   let msg='أرسل Claude تحديثًا للجدول:';
-  if(ts.length)msg+='\n• '+ts.length+(ts.length>2&&ts.length<11?' مهام':' مهمة')+(days?' ('+days+')':'');
-  if(del.length)msg+='\n• حذف '+del.length+(del.length>2&&del.length<11?' مهام':' مهمة');
+  const allOff=rt.length>0&&rt.every(x=>x.on===false),rtDel=del.length>0&&del.every(x=>x.startsWith('rt-'));
+  if(ts.length)msg+='\n• '+(ts.length===1?String(ts[0].title).slice(0,80):ts.length+(ts.length>2&&ts.length<11?' مهام':' مهمة'))+(days?' ('+days+')':'');
+  if(del.length&&!(rtDel&&(allOff||rc.length)))msg+='\n• حذف '+del.length+(del.length>2&&del.length<11?' مهام':' مهمة');
   if(st)msg+='\n• إعدادات المظهر';
-  if(rt.length)msg+=rt.every(x=>x.on===false)?'\n• إيقاف الجدول الأسبوعي ('+rt.length+' موعدًا) حتى تشغّله من الإعدادات':'\n• الجدول الأسبوعي: '+rt.length+' موعدًا (محاضرات ومواصلات)';
+  if(rt.length&&!(allOff&&rc.length))msg+=allOff?'\n• إيقاف الجدول الأسبوعي ('+rt.length+' موعدًا) وحذف مواعيده القادمة، حتى تشغّله من الإعدادات':'\n• الجدول الأسبوعي: '+rt.length+' موعدًا (محاضرات ومواصلات)';
+  if(rc.length)msg+='\n• إيقاف كل '+(rc.length>1?'المحاضرات والمواصلات':rc[0]==='class'?'المحاضرات':'المواصلات')+' في الجدول الأسبوعي وحذف مواعيدها القادمة، حتى تشغّلها من الإعدادات';
   if(sjp)msg+='\n• '+(Array.isArray(sjp.list)?'المواد ('+sjp.list.length+') وروابطها':'روابط المواد وأكوادها');
   msg+='\n\nهل تريد إضافته؟';
   if(!confirm(msg)){clear();return}
-  if(ts.length+del.length+rt.length>40)toast('جارٍ الإضافة… لا تغلق الصفحة حتى تظهر رسالة الانتهاء.',600000);
+  if(ts.length+del.length+rt.length+(rc.length?20:0)>40)toast('جارٍ الإضافة… لا تغلق الصفحة حتى تظهر رسالة الانتهاء.',600000);
   let ok=0,bad=0;
   for(const t of ts){const o=Object.assign({},t);delete o.id;(await put('tasks/'+t.id,r=>r.set(o)))?ok++:bad++}
   for(const id of del)(await put('tasks/'+id,r=>r.delete()))?ok++:bad++;
   if(st)(await put('settings/main',r=>r.set(Object.assign({},cfg,st))))?ok++:bad++;
+  if(rt.length||rc.length)for(let i=0;i<40&&!(rtGot&&ready);i++)await wait(250);
   for(const r of rt){const o=Object.assign({gen:{}},r);delete o.id;const old=routines.find(x=>x.id===r.id);
-    if(old&&old.gen){const same=JSON.stringify(old.days||[])===JSON.stringify(r.days)&&old.start===r.start&&(old.end||'')===(r.end||'')&&old.title===r.title&&old.on!==false;
+    if(old&&old.gen){const same=JSON.stringify(old.days||[])===JSON.stringify(r.days)&&old.start===r.start&&(old.end||'')===(r.end||'')&&old.title===r.title&&(r.on===false||old.on!==false);
       if(same)o.gen=old.gen;else{const T=today();for(const t of tasks.filter(x=>x.rid===r.id&&x.by==='routine'&&x.date>=T&&!isDone(x)))await put('tasks/'+t.id,x=>x.delete());const g={};for(const k in old.gen)if(k<T)g[k]=1;o.gen=g}}
-    (await put('routines/'+r.id,x=>x.set(o)))?ok++:bad++}
+    (await put('routines/'+r.id,x=>x.set(o)))?ok++:bad++;
+    if(r.on===false)await dropRoutine(r.id)}
+  if(rc.length)for(const r of routines.filter(x=>rc.includes(x.cat))){if(r.on!==false)(await put('routines/'+r.id,x=>x.update({on:false})))?ok++:bad++;await dropRoutine(r.id)}
   if(sjp)(await put('settings/subjects',x=>x.set(Array.isArray(sjp.list)?{list:sjp.list}:Object.assign({},subjCfg,sjp))))?ok++:bad++;
   if(rt.length)setTimeout(()=>genRoutines(true),1500);
   clear();
@@ -4417,7 +4423,7 @@ async function runAdd(){
 }
 // ================= planning: weekly timetable, spaced review, exams, subjects, goals, end of day, «late», settings, bottom bar =================
 const FT0={rev:true,cd:true,subj:true,goals:true,shut:true,late:true,rout:true};
-let ft=Object.assign({},FT0),routines=[],reviews=[],goalDocs={},subjCfg={},genAt=0,genBusy=false,shutD='',lateBy=30,lateOver=true,progForce=false,setForce=false;
+let ft=Object.assign({},FT0),rtGot=false,routines=[],reviews=[],goalDocs={},subjCfg={},genAt=0,genBusy=false,shutD='',lateBy=30,lateOver=true,progForce=false,setForce=false;
 const fOn=k=>ft[k]!==false;
 const hmOf=m=>{m=Math.max(0,Math.min(1439,Math.round(m)));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const wdOf=d=>new Date(d+'T12:00:00Z').getUTCDay();
