@@ -4396,10 +4396,11 @@ async function runAdd(){
   if(ts.length)msg+='\n• '+ts.length+(ts.length>2&&ts.length<11?' مهام':' مهمة')+(days?' ('+days+')':'');
   if(del.length)msg+='\n• حذف '+del.length+(del.length>2&&del.length<11?' مهام':' مهمة');
   if(st)msg+='\n• إعدادات المظهر';
-  if(rt.length)msg+='\n• الجدول الأسبوعي: '+rt.length+' موعدًا (محاضرات ومواصلات)';
+  if(rt.length)msg+=rt.every(x=>x.on===false)?'\n• إيقاف الجدول الأسبوعي ('+rt.length+' موعدًا) حتى تشغّله من الإعدادات':'\n• الجدول الأسبوعي: '+rt.length+' موعدًا (محاضرات ومواصلات)';
   if(sjp)msg+='\n• '+(Array.isArray(sjp.list)?'المواد ('+sjp.list.length+') وروابطها':'روابط المواد وأكوادها');
   msg+='\n\nهل تريد إضافته؟';
   if(!confirm(msg)){clear();return}
+  if(ts.length+del.length+rt.length>40)toast('جارٍ الإضافة… لا تغلق الصفحة حتى تظهر رسالة الانتهاء.',600000);
   let ok=0,bad=0;
   for(const t of ts){const o=Object.assign({},t);delete o.id;(await put('tasks/'+t.id,r=>r.set(o)))?ok++:bad++}
   for(const id of del)(await put('tasks/'+id,r=>r.delete()))?ok++:bad++;
@@ -4491,7 +4492,7 @@ async function dropRoutine(rid){
 // ---------- spaced review: a finished lecture comes back after 1, 3 and 7 days ----------
 const RVL={1:'مراجعة بعد يوم',3:'مراجعة بعد 3 أيام',7:'مراجعة بعد أسبوع'};
 async function addReviews(t){
-  if(!fOn('rev')||!db||ro||!t||t.kind!=='study'||t.id==='plan'||t.id==='free'||t.by==='routine')return;
+  if(!fOn('rev')||!db||ro||!t||t.kind!=='study'||t.id==='plan'||t.id==='free'||t.by==='routine'||t.norev)return;
   let n=0;
   for(const st of [1,3,7]){const id='rv-'+t.id+'-'+st;if(reviews.some(x=>x.id===id))continue;
     if(await put('reviews/'+id,r=>r.set({src:t.id,title:String(t.title).slice(0,120),sj:sjKey(t),due:addDays(today(),st),step:st,done:false,doneOn:'',at:Date.now()})))n++}
